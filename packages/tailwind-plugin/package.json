@@ -1,0 +1,27 @@
+{
+  "name": "@glassmorphic-ui/tailwind-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./css": "./glassmorphic.css"
+  },
+  "peerDependencies": {
+    "tailwindcss": ">=4"
+  },
+  "description": "Glassmorphic UI Tailwind CSS v4 material utilities",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/glassmorphic-ui"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "glassmorphic.css"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ]
+}

@@ -193,15 +193,24 @@ import "@glassmorphic-ui/react/styles.css";
 
 ---
 
-## M4 · 控件扩展与公开发布准备（待决策）
+## M4 · 控件扩展与公开发布准备（进行中）
 
-M3 稳定后，按价值和复杂度从以下组件中选择 1–2 个继续：
+基于与 Ant Design 的覆盖度对比（详见 [`docs/component-gap-analysis.md`](./component-gap-analysis.md)），已在本期提前落地以下组件：
+
+| 组件 | 分类 | 状态 |
+|---|---|---|
+| `GlassSwitch` | 表单 | ✅ 已实现 |
+| `GlassCheckbox` | 表单 | ✅ 已实现 |
+| `GlassSelect` | 表单 | ✅ 已实现 |
+
+M3 稳定后，下一阶段候选：
 
 | 候选 | 价值 | 复杂度 | 建议顺序 |
 |---|---|---|---:|
-| `GlassSwitch` | 补齐状态控件，易验证 | 低 | 1 |
-| `GlassToast` | 常用反馈能力，需处理堆叠、自动关闭、`aria-live` | 中 | 2 |
-| `GlassSelect` | 价值高，但无障碍组合框复杂 | 高 | 3 |
+| `GlassRadio` | 补齐单选能力 | 低 | 1 |
+| `GlassSlider` | 数值输入补充 | 低 | 2 |
+| `GlassToast` | 常用反馈能力，需处理堆叠、自动关闭、`aria-live` | 中 | 3 |
+| `GlassAlert` / `GlassProgress` | 状态反馈 | 中 | 4 |
 
 ### 可能的发布前工作
 

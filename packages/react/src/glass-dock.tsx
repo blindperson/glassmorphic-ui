@@ -1,4 +1,5 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { forwardRef, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { join } from './internal.js'
 
 export type GlassDockItem = {
   id: string
@@ -15,26 +16,28 @@ export type GlassDockProps = {
   maxScale?: number
 }
 
-function join(...names: Array<string | undefined | false>) {
-  return names.filter(Boolean).join(' ')
-}
-
 /**
  * A dependency-free dock. Pointer distance is converted to CSS scale; buttons
  * remain ordinary keyboard-accessible buttons and touch never requires hover.
  */
-export function GlassDock({
+export const GlassDock = forwardRef<HTMLElement, GlassDockProps>(function GlassDock({
   items,
   ariaLabel = '应用快捷栏',
   className,
   maxScale = 1.35,
-}: GlassDockProps) {
+}, ref) {
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
   const [scales, setScales] = useState(() => items.map(() => 1))
 
+  useEffect(() => {
+    itemRefs.current.length = items.length
+    setScales(items.map(() => 1))
+  }, [items.length])
+
   const reset = () => setScales(items.map(() => 1))
   const updateScales = (clientX: number) => {
-    setScales(itemRefs.current.map((element) => {
+    setScales(items.map((_, index) => {
+      const element = itemRefs.current[index]
       if (!element) return 1
       const rect = element.getBoundingClientRect()
       const distance = Math.abs(clientX - (rect.left + rect.width / 2))
@@ -44,9 +47,15 @@ export function GlassDock({
   }
 
   return (
-    <nav className={join('gm-dock gm-glass-bar', className)} aria-label={ariaLabel} onPointerLeave={reset} onPointerMove={(event) => {
-      if (event.pointerType === 'mouse') updateScales(event.clientX)
-    }}>
+    <nav
+      ref={ref}
+      className={join('gm-dock gm-glass-bar', className)}
+      aria-label={ariaLabel}
+      onPointerLeave={reset}
+      onPointerMove={(event) => {
+        if (event.pointerType === 'mouse') updateScales(event.clientX)
+      }}
+    >
       {items.map((item, index) => (
         <button
           key={item.id}
@@ -56,7 +65,7 @@ export function GlassDock({
           disabled={item.isDisabled}
           aria-label={item.label}
           title={item.label}
-          style={{ '--gm-dock-scale': scales[index] } as CSSProperties}
+          style={{ '--gm-dock-scale': scales[index] ?? 1 } as CSSProperties}
           onFocus={() => setScales(items.map((_, itemIndex) => itemIndex === index ? Math.min(maxScale, 1.12) : 1))}
           onBlur={reset}
           onClick={item.onPress}
@@ -67,5 +76,4 @@ export function GlassDock({
       ))}
     </nav>
   )
-}
-
+})

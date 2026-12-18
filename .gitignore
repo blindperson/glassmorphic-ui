@@ -6,6 +6,9 @@ node_modules/
 dist/
 build/
 
+# Local tooling / temp outputs
+.playwright-mcp/
+
 # OS files
 .DS_Store
 Thumbs.db

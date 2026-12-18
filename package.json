@@ -4,14 +4,14 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "docs:dev": "vite",
-    "docs:build": "pnpm --filter @glassmorphic-ui/react build && tsc -b && vite build",
+    "dev": "pnpm --filter @glassmorphic-ui/docs dev",
+    "docs:dev": "pnpm --filter @glassmorphic-ui/docs dev",
+    "docs:build": "pnpm --filter @glassmorphic-ui/react build && pnpm --filter @glassmorphic-ui/docs build",
     "build": "pnpm docs:build",
-    "preview": "vite preview",
+    "preview": "pnpm --filter @glassmorphic-ui/docs preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc -b --pretty false",
+    "typecheck": "pnpm --filter @glassmorphic-ui/react typecheck && pnpm --filter @glassmorphic-ui/docs typecheck",
     "check": "pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {
@@ -34,6 +34,7 @@
     "vitest": "^4.1.12"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ]
 }

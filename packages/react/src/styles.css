@@ -462,6 +462,11 @@
   outline: none;
 }
 
+.gm-input-wrap .gm-input:focus,
+.gm-input-wrap .gm-input:focus-visible {
+  outline: none;
+}
+
 .gm-input-sm { min-height: 34px; font-size: 12px; }
 .gm-input-md { min-height: 42px; font-size: 13px; }
 .gm-input-lg { min-height: 50px; font-size: 14px; }

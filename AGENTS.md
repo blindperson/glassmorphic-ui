@@ -23,16 +23,22 @@ Glassmorphic UI 是一个基于 React 与 TypeScript 的玻璃拟态 UI 组件�
 ## 仓库结构
 
 - `packages/react/`：主要 React 组件包 `@glassmorphic-ui/react`
-  - `src/*.tsx`：组件实现
+  - `src/components/*.tsx`：单组件单文件实现（组件名即文件名）
+  - `src/utils/`：内部共享工具（浮层定位、滚动锁、QR 编码等）
   - `src/index.ts`：公共导出入口
-  - `src/styles.css`：组件样式
+  - `src/styles.css`：组件独立样式入口
+  - `test/`：组件单元测试
   - `dist/`：构建产物，不应手工编辑
 - `packages/tokens/tokens.css`：语义设计 Token
 - `packages/tailwind-plugin/glassmorphic.css`：Tailwind CSS v4 材质工具类
-- `src/main.tsx`：文档站、组件说明与 Live Demo
-- `src/styles.css`：文档站样式，不是组件包公共样式
-- `src/components/`：当前存在的组件源码副本；公共包的权威实现位于 `packages/react/src/`。除非任务明确针对这里，否则不要只修改该目录
-- `package.json`：工作区脚本
+- `apps/docs/`：独立文档演示站 `@glassmorphic-ui/docs`
+  - `src/data/components.ts`：组件元数据与 API 表格
+  - `src/pages/`：站点各页面（Home / GettingStarted / Foundations / Playground / Accessibility / ComponentPage）
+  - `src/demos/`：按分类拆分的组件 Live Demo 与示例代码
+  - `src/App.tsx`、`src/main.tsx`：站点壳子与入口
+  - `src/styles.css`：文档站样式，不是组件包公共样式
+- `docs/`：项目路线图与组件覆盖度分析文档
+- `package.json`：Monorepo 工作区根脚本
 
 ## 常用命令
 
@@ -65,11 +71,11 @@ pnpm check        # 依次执行 typecheck、test、build
 - 受控与非受控行为应清晰，回调命名保持现有 API 风格。
 - 保留消费者传入的 `className`、标准 DOM 属性、事件和 ref 能力（适用时）。
 - 新增公共组件或属性时，同步更新：
-  1. `packages/react/src/` 中的实现；
+  1. `packages/react/src/components/` 中的实现；
   2. `packages/react/src/index.ts` 中的值与类型导出；
   3. `packages/react/src/styles.css` 或共享 Token；
-  4. `src/main.tsx` 中的文档、Live Demo、API 与无障碍说明；
-  5. 相关测试。
+  4. `apps/docs/src/data/components.ts` 与 `apps/docs/src/demos/` 中的文档、Live Demo、API 与无障碍说明；
+  5. `packages/react/test/` 中的相关测试。
 - 不要手工修改 `dist/`、`node_modules/` 或生成文件；通过构建命令更新产物。
 - 不要顺手重构与当前任务无关的代码，也不要无说明地破坏已有公共 API。
 - 若公共 API 有破坏性变化，先说明影响并等待主 Agent 或用户确认。

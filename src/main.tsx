@@ -3,57 +3,70 @@ import { createRoot } from 'react-dom/client'
 import {
   GlassAlert,
   GlassBadge,
-  GlassBreadcrumb,
   GlassButton,
   GlassCard,
   GlassCheckbox,
-  GlassColorPicker,
   GlassDivider,
-  GlassDock,
-  GlassDropdown,
   GlassEmpty,
-  GlassMenu,
   GlassInput,
-  GlassList,
-  GlassModal,
-  GlassUpload,
   GlassProgress,
   GlassProvider,
-  GlassQRCode,
   GlassRadio,
   GlassSelect,
   GlassSheet,
-  GlassSkeleton,
   GlassSlider,
   GlassSpace,
-  GlassSteps,
   GlassSwitch,
-  GlassTable,
-  GlassTabs,
   GlassTag,
   GlassText,
   GlassToastProvider,
-  GlassTooltip,
-  GlassTour,
-  GlassWatermark,
-  useGlass,
-  useGlassToast,
   type GlassTheme,
-  type GlassUploadFile,
 } from '@glassmorphic-ui/react'
+import { Code, STAGE_BACKDROPS, join, type StageBackdrop } from './demos/shared'
+import {
+  ButtonDemos,
+  CardDemos,
+  ProviderDemos,
+  TagDemos,
+  TextDemos,
+  UseGlassDemos,
+} from './demos/foundation-demos'
+import { DividerDemos, SpaceDemos } from './demos/layout-demos'
+import {
+  BreadcrumbDemos,
+  DockDemos,
+  DropdownDemos,
+  MenuDemos,
+  StepsDemos,
+  TabsDemos,
+} from './demos/navigation-demos'
+import {
+  CheckboxDemos,
+  ColorPickerDemos,
+  InputDemos,
+  RadioDemos,
+  SelectDemos,
+  SliderDemos,
+  SwitchDemos,
+  UploadDemos,
+} from './demos/form-demos'
+import {
+  BadgeDemos,
+  EmptyDemos,
+  ListDemos,
+  QRCodeDemos,
+  SkeletonDemos,
+  TableDemos,
+  WatermarkDemos,
+} from './demos/data-display-demos'
+import { AlertDemos, ProgressDemos, ToastDemos } from './demos/feedback-demos'
+import { ModalDemos, SheetDemos, TooltipDemos, TourDemos } from './demos/overlay-demos'
 import './styles.css'
 
 type Category = '基础' | '布局' | '导航' | '表单' | '数据展示' | '反馈' | '浮层'
 type ComponentId = 'provider' | 'use-glass' | 'text' | 'tag' | 'card' | 'button' | 'space' | 'divider' | 'dock' | 'tabs' | 'dropdown' | 'menu' | 'steps' | 'breadcrumb' | 'list' | 'color-picker' | 'upload' | 'qrcode' | 'tour' | 'watermark' | 'input' | 'switch' | 'checkbox' | 'radio' | 'slider' | 'select' | 'badge' | 'empty' | 'skeleton' | 'alert' | 'progress' | 'toast' | 'table' | 'tooltip' | 'modal' | 'sheet'
 type PageId = 'home' | 'getting-started' | 'foundations' | 'components' | 'accessibility' | 'playground'
 type Route = PageId | `components/${ComponentId}`
-type StageBackdrop = 'checker' | 'plain' | 'vibrant'
-
-const STAGE_BACKDROPS: Array<{ id: StageBackdrop; label: string; title: string }> = [
-  { id: 'checker', label: '透明棋盘格', title: '透明测试底板，清晰观察毛玻璃穿透与模糊效果' },
-  { id: 'plain', label: '业务纯底', title: '模拟常规纯白/深灰业务页面，所见即所得' },
-  { id: 'vibrant', label: '复杂彩底', title: '高饱和渐变环境，用于压测模糊扩散与可读性' },
-]
 
 const BACKDROP_STORAGE_KEY = 'gm-docs-stage-backdrop'
 
@@ -119,15 +132,6 @@ const componentDocs: ComponentDoc[] = [
   { id: 'sheet', title: 'GlassSheet', category: '浮层', description: '支持四方向与三档宽度的受控抽屉面板。', importName: 'GlassSheet', props: [{ name: 'isOpen', type: 'boolean', description: '受控打开状态。' }, { name: 'onOpenChange', type: '(isOpen: boolean) => void', description: '关闭请求和状态变化回调。' }, { name: 'side', type: "'right' | 'left' | 'top' | 'bottom'", defaultValue: "'right'", description: '出现方位。' }, { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: '面板尺寸档位。' }, { name: 'title', type: 'string', description: '面板可访问名称。' }], a11y: ['采用 dialog 语义、引用计数滚动锁定、焦点约束、Escape 与关闭后焦点恢复。'] },
 ]
 
-const tabs = [
-  { id: 'one', label: '概览', panel: 'GlassTabs 支持受控 selectedKey 与非受控 defaultSelectedKey。' },
-  { id: 'two', label: '键盘', panel: '使用左右方向键、Home 和 End 在标签之间移动。' },
-  { id: 'three', label: '降级', panel: '减少动效时仅取消动效，不改变语义和键盘行为。' },
-]
-
-function join(...names: Array<string | undefined | false>) {
-  return names.filter(Boolean).join(' ')
-}
 function navigate(route: Route) { window.location.hash = `/${route}` }
 function navigateComponent(id?: ComponentId) { navigate(id ? `components/${id}` : 'components') }
 function useRoute() {
@@ -141,1074 +145,55 @@ function useRoute() {
   return route
 }
 
-function Code({ children }: { children: string }) {
-  const [copied, setCopied] = useState(false)
-  const copy = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(children).then(() => {
-        setCopied(true)
-        window.setTimeout(() => setCopied(false), 1500)
-      }).catch(() => {})
-    }
-  }
-  return (
-    <div className="code-wrap">
-      <pre className="code"><code>{children}</code></pre>
-      <button type="button" className="code-copy" onClick={copy} aria-label="复制代码">
-        {copied ? '已复制' : '复制'}
-      </button>
-    </div>
-  )
-}
-
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return <section className="doc-section"><h2>{title}</h2>{children}</section>
 }
 
-function DemoCase({
-  title,
-  description,
-  backdrop,
-  children,
-  code,
-}: {
-  title: string
-  description?: string
-  backdrop: StageBackdrop
-  children: ReactNode
-  code: string
-}) {
-  const [showCode, setShowCode] = useState(false)
-  return (
-    <section className="demo-case">
-      <div className={join('demo-case-preview', `demo-stage-canvas-${backdrop}`)}>
-        {children}
-      </div>
-      <div className="demo-case-footer">
-        <div className="demo-case-title">
-          <h3>{title}</h3>
-          {description && <p>{description}</p>}
-        </div>
-        <button
-          type="button"
-          className={join('demo-case-toggle', showCode && 'demo-case-toggle-active')}
-          onClick={() => setShowCode((prev) => !prev)}
-          aria-expanded={showCode}
-        >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
-          <span>{showCode ? '收起代码' : '查看代码'}</span>
-        </button>
-      </div>
-      {showCode && <div className="demo-case-code"><Code>{code}</Code></div>}
-    </section>
-  )
-}
-
-function MenuDemos({ backdrop }: { backdrop: StageBackdrop }) {
-  const toast = useGlassToast()
-  const [menuKey, setMenuKey] = useState('home')
-  const [lastAction, setLastAction] = useState('点击任意菜单项查看反馈')
-
-  const iconMenuItems = [
-    { key: 'profile', label: '个人资料', icon: '👤', onClick: () => { setLastAction('个人资料'); toast.show({ title: '打开个人资料' }) } },
-    { key: 'settings', label: '系统设置', icon: '⚙', onClick: () => { setLastAction('系统设置'); toast.show({ title: '打开系统设置' }) } },
-    { key: 'help', label: '帮助中心（禁用）', icon: '?', disabled: true },
-    { key: 'logout', label: '退出登录', icon: '→', danger: true, onClick: () => { setLastAction('退出登录'); toast.show({ title: '已触发退出登录', tone: 'warning' }) } },
-  ]
-
-  const navMenuItems = [
-    { key: 'home', label: '首页概览' },
-    { key: 'components', label: '组件规范' },
-    { key: 'tokens', label: '设计 Token' },
-    { key: 'a11y', label: '无障碍基线' },
-  ]
-
-  const actionMenuItems = [
-    { key: 'rename', label: '重命名', icon: '✎', onClick: () => toast.show({ title: '重命名当前文件' }) },
-    { key: 'duplicate', label: '创建副本', icon: '⧉', onClick: () => toast.show({ title: '已创建副本', tone: 'success' }) },
-    { key: 'copy-link', label: '复制链接', icon: '🔗', onClick: () => toast.show({ title: '链接已复制', tone: 'info' }) },
-    { key: 'delete', label: '移至废纸篓', icon: '✕', danger: true, onClick: () => toast.show({ title: '已移至废纸篓', tone: 'danger' }) },
-  ]
-
-  return (
-    <div className="demo-case-list">
-      <DemoCase
-        title="带图标、禁用与危险状态的菜单"
-        description="通过 icon、disabled、danger 区分菜单项语义，菜单按实际内容宽度呈现，不会强行铺满整行。"
-        backdrop={backdrop}
-        code={`import { GlassMenu, type GlassMenuItem } from "@glassmorphic-ui/react"
-
-const items: GlassMenuItem[] = [
-  { key: "profile", label: "个人资料", icon: "👤", onClick: () => console.log("profile") },
-  { key: "settings", label: "系统设置", icon: "⚙", onClick: () => console.log("settings") },
-  { key: "help", label: "帮助中心（禁用）", icon: "?", disabled: true },
-  { key: "logout", label: "退出登录", icon: "→", danger: true, onClick: () => console.log("logout") },
-]
-
-export function UserMenu() {
-  return <GlassMenu items={items} ariaLabel="用户菜单" style={{ width: 248 }} />
-}`}
-      >
-        <GlassMenu items={iconMenuItems} ariaLabel="用户菜单" className="demo-menu" />
-        <div className="demo-menu-aside">
-          <strong>最近触发</strong>
-          <span>{lastAction}</span>
-          <span>挂载时不抢占页面焦点，点击或键盘回车均只触发一次回调。</span>
-        </div>
-      </DemoCase>
-
-      <DemoCase
-        title="受控选中态与键盘导航"
-        description="结合 selectedKey 与 onSelect 用于侧栏或分段导航，自动维护 roving tabindex 与 aria-current。"
-        backdrop={backdrop}
-        code={`import { useState } from "react"
-import { GlassMenu } from "@glassmorphic-ui/react"
-
-const items = [
-  { key: "home", label: "首页概览" },
-  { key: "components", label: "组件规范" },
-  { key: "tokens", label: "设计 Token" },
-  { key: "a11y", label: "无障碍基线" },
-]
-
-export function NavMenu() {
-  const [selectedKey, setSelectedKey] = useState("home")
-  return (
-    <GlassMenu
-      items={items}
-      selectedKey={selectedKey}
-      onSelect={setSelectedKey}
-      ariaLabel="主导航"
-      style={{ width: 248 }}
-    />
-  )
-}`}
-      >
-        <GlassMenu
-          items={navMenuItems}
-          selectedKey={menuKey}
-          onSelect={setMenuKey}
-          ariaLabel="主导航"
-          className="demo-menu"
-        />
-        <div className="demo-menu-aside">
-          <strong>当前选中：<code>{menuKey}</code></strong>
-          <span>按 <kbd>Tab</kbd> 聚焦菜单，用 <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> 移动，按 <kbd>Enter</kbd> 或 <kbd>Space</kbd> 选中。</span>
-        </div>
-      </DemoCase>
-
-      <DemoCase
-        title="文件上下文操作菜单"
-        description="高频对象操作组合示例，危险操作与常规项视觉区分明确。"
-        backdrop={backdrop}
-        code={`import { GlassMenu } from "@glassmorphic-ui/react"
-
-const items = [
-  { key: "rename", label: "重命名", icon: "✎" },
-  { key: "duplicate", label: "创建副本", icon: "⧉" },
-  { key: "copy-link", label: "复制链接", icon: "🔗" },
-  { key: "delete", label: "移至废纸篓", icon: "✕", danger: true },
-]
-
-export function FileActionMenu() {
-  return <GlassMenu items={items} ariaLabel="文件操作" style={{ width: 248 }} />
-}`}
-      >
-        <GlassMenu items={actionMenuItems} ariaLabel="文件操作" className="demo-menu" />
-      </DemoCase>
-    </div>
-  )
-}
-
-function DockDemos({ backdrop }: { backdrop: StageBackdrop }) {
-  const toast = useGlassToast()
-  const [activeApp, setActiveApp] = useState('尚未点击')
-
-  const basicItems = [
-    { id: 'home', label: '首页', icon: '⌂', onPress: () => { setActiveApp('首页'); toast.show({ title: '打开：首页' }) } },
-    { id: 'layers', label: '材质', icon: '◈', onPress: () => { setActiveApp('材质'); toast.show({ title: '打开：材质' }) } },
-    { id: 'palette', label: '主题', icon: '◐', onPress: () => { setActiveApp('主题'); toast.show({ title: '打开：主题' }) } },
-    { id: 'search', label: '搜索', icon: '⌕', onPress: () => { setActiveApp('搜索'); toast.show({ title: '打开：搜索' }) } },
-  ]
-
-  const customItems = [
-    { id: 'files', label: '文件', icon: '▤', onPress: () => toast.show({ title: '打开文件' }) },
-    { id: 'notes', label: '笔记', icon: '✎', onPress: () => toast.show({ title: '打开笔记' }) },
-    { id: 'sync', label: '云同步（维护中）', icon: '☁', isDisabled: true },
-    { id: 'settings', label: '偏好设置', icon: '⚙', onPress: () => toast.show({ title: '打开偏好设置' }) },
-  ]
-
-  return (
-    <div className="demo-case-list">
-      <DemoCase
-        title="基础快捷操作栏"
-        description="鼠标悬停邻近项产生连续缩放，键盘 Tab 聚焦与触控点击均不依赖 hover。"
-        backdrop={backdrop}
-        code={`import { GlassDock, type GlassDockItem } from "@glassmorphic-ui/react"
-
-const items: GlassDockItem[] = [
-  { id: "home", label: "首页", icon: "⌂", onPress: () => console.log("home") },
-  { id: "layers", label: "材质", icon: "◈", onPress: () => console.log("layers") },
-  { id: "palette", label: "主题", icon: "◐", onPress: () => console.log("palette") },
-  { id: "search", label: "搜索", icon: "⌕", onPress: () => console.log("search") },
-]
-
-export function BasicDock() {
-  return <GlassDock items={items} ariaLabel="应用快捷栏" />
-}`}
-      >
-        <GlassDock items={basicItems} ariaLabel="应用快捷栏" />
-        <div className="demo-menu-aside">
-          <strong>最近激活</strong>
-          <span>{activeApp}</span>
-          <span>每个图标均为 44×44px 原生 button，在 <code>prefers-reduced-motion</code> 下自动禁用缩放。</span>
-        </div>
-      </DemoCase>
-
-      <DemoCase
-        title="禁用项与自定义放大倍率"
-        description="通过 isDisabled 禁用单个入口，使用 maxScale 调节鼠标邻近时的最大缩放比例。"
-        backdrop={backdrop}
-        code={`import { GlassDock, type GlassDockItem } from "@glassmorphic-ui/react"
-
-const items: GlassDockItem[] = [
-  { id: "files", label: "文件", icon: "▤" },
-  { id: "notes", label: "笔记", icon: "✎" },
-  { id: "sync", label: "云同步（维护中）", icon: "☁", isDisabled: true },
-  { id: "settings", label: "偏好设置", icon: "⚙" },
-]
-
-export function ScaledDock() {
-  return <GlassDock items={items} maxScale={1.5} ariaLabel="工具栏" />
-}`}
-      >
-        <GlassDock items={customItems} maxScale={1.5} ariaLabel="工具栏" />
-      </DemoCase>
-    </div>
-  )
-}
-
-function TabsDemos({ backdrop }: { backdrop: StageBackdrop }) {
-  const [selected, setSelected] = useState('overview')
-
-  const controlledTabs = [
-    { id: 'overview', label: '概览', panel: '受控模式下由父组件管理 selectedKey，适合联动 URL 或全局状态。' },
-    { id: 'tokens', label: '设计 Token', panel: '所有材质参数通过 CSS 自定义属性透传，便于统一换肤。' },
-    { id: 'legacy', label: '已归档（禁用）', panel: '不可达面板', isDisabled: true },
-    { id: 'a11y', label: '键盘无障碍', panel: '按左右方向键或 Home / End 切换时会自动跳过禁用选项卡。' },
-  ]
-
-  return (
-    <div className="demo-case-list">
-      <DemoCase
-        title="受控选项卡与禁用项跳过"
-        description="传入 selectedKey 与 onSelectionChange，方向键导航自动跳过 isDisabled 选项卡。"
-        backdrop={backdrop}
-        code={`import { useState } from "react"
-import { GlassTabs, type GlassTab } from "@glassmorphic-ui/react"
-
-const tabs: GlassTab[] = [
-  { id: "overview", label: "概览", panel: "受控模式下由父组件管理 selectedKey。" },
-  { id: "tokens", label: "设计 Token", panel: "所有材质参数通过 CSS 变量透传。" },
-  { id: "legacy", label: "已归档（禁用）", panel: "不可达面板", isDisabled: true },
-  { id: "a11y", label: "键盘无障碍", panel: "方向键导航会自动跳过禁用项。" },
-]
-
-export function ControlledTabs() {
-  const [selectedKey, setSelectedKey] = useState("overview")
-  return (
-    <GlassTabs
-      tabs={tabs}
-      selectedKey={selectedKey}
-      onSelectionChange={setSelectedKey}
-      ariaLabel="功能说明"
-    />
-  )
-}`}
-      >
-        <div className="demo-stack">
-          <GlassTabs tabs={controlledTabs} selectedKey={selected} onSelectionChange={setSelected} ariaLabel="功能说明" />
-          <div className="demo-menu-aside">
-            <strong>当前激活 key：<code>{selected}</code></strong>
-            <span>聚焦选项卡后可使用 <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> 切换，自动跳过“已归档”。</span>
-          </div>
-        </div>
-      </DemoCase>
-
-      <DemoCase
-        title="非受控默认选中"
-        description="无需手写状态，仅传入 defaultSelectedKey 即可开箱使用。"
-        backdrop={backdrop}
-        code={`import { GlassTabs } from "@glassmorphic-ui/react"
-
-const tabs = [
-  { id: "one", label: "概览", panel: "GlassTabs 支持受控与非受控两种模式。" },
-  { id: "two", label: "键盘", panel: "默认展示第二个面板。" },
-  { id: "three", label: "降级", panel: "减少动效与降低透明度时语义不变。" },
-]
-
-export function UncontrolledTabs() {
-  return <GlassTabs tabs={tabs} defaultSelectedKey="two" ariaLabel="文档分组" />
-}`}
-      >
-        <GlassTabs tabs={tabs} defaultSelectedKey="two" ariaLabel="文档分组" />
-      </DemoCase>
-    </div>
-  )
-}
-
-function DropdownDemos({ backdrop }: { backdrop: StageBackdrop }) {
-  const toast = useGlassToast()
-  const [controlledOpen, setControlledOpen] = useState(false)
-
-  const items = [
-    { key: 'view', label: '查看详情', icon: '👁', onClick: () => toast.show({ title: '已选择：查看详情', tone: 'info' }) },
-    { key: 'edit', label: '编辑', icon: '✎', onClick: () => toast.show({ title: '已选择：编辑', tone: 'success' }) },
-    { key: 'share', label: '分享（禁用）', icon: '↗', disabled: true },
-    { key: 'delete', label: '删除', icon: '✕', danger: true, onClick: () => toast.show({ title: '已触发：删除', tone: 'danger' }) },
-  ]
-
-  return (
-    <div className="demo-case-list">
-      <DemoCase
-        title="基础下拉操作菜单"
-        description="Portal 挂载防止被父容器裁切，打开自动聚焦首个可用项，关闭后焦点自动还原到触发按钮。"
-        backdrop={backdrop}
-        code={`import { GlassButton, GlassDropdown, type GlassDropdownItem } from "@glassmorphic-ui/react"
-
-const items: GlassDropdownItem[] = [
-  { key: "view", label: "查看详情", icon: "👁", onClick: () => console.log("view") },
-  { key: "edit", label: "编辑", icon: "✎", onClick: () => console.log("edit") },
-  { key: "share", label: "分享（禁用）", icon: "↗", disabled: true },
-  { key: "delete", label: "删除", icon: "✕", danger: true, onClick: () => console.log("delete") },
-]
-
-export function BasicDropdown() {
-  return (
-    <GlassDropdown items={items}>
-      <GlassButton>操作菜单</GlassButton>
-    </GlassDropdown>
-  )
-}`}
-      >
-        <div className="demo-row">
-          <GlassDropdown items={items}><GlassButton>操作菜单</GlassButton></GlassDropdown>
-        </div>
-      </DemoCase>
-
-      <DemoCase
-        title="展开方位与禁用状态"
-        description="支持 bottom-start、bottom-end、top-start、top-end 四种首选方位，视口空间不足时自动翻转。"
-        backdrop={backdrop}
-        code={`import { GlassButton, GlassDropdown } from "@glassmorphic-ui/react"
-
-export function PlacementDropdown({ items }) {
-  return (
-    <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-      <GlassDropdown items={items} placement="bottom-end">
-        <GlassButton variant="ghost">右对齐展开</GlassButton>
-      </GlassDropdown>
-      <GlassDropdown items={items} placement="top-start">
-        <GlassButton variant="ghost">向上展开</GlassButton>
-      </GlassDropdown>
-      <GlassDropdown items={items} disabled>
-        <GlassButton disabled>禁用触发</GlassButton>
-      </GlassDropdown>
-    </div>
-  )
-}`}
-      >
-        <div className="demo-row">
-          <GlassDropdown items={items} placement="bottom-end"><GlassButton variant="ghost">右对齐展开</GlassButton></GlassDropdown>
-          <GlassDropdown items={items} placement="top-start"><GlassButton variant="ghost">向上展开</GlassButton></GlassDropdown>
-          <GlassDropdown items={items} disabled><GlassButton disabled>禁用触发</GlassButton></GlassDropdown>
-        </div>
-      </DemoCase>
-
-      <DemoCase
-        title="受控展开状态"
-        description="通过 open 与 onOpenChange 与外部状态联动，按 Escape 或点击外部区域自动同步关闭。"
-        backdrop={backdrop}
-        code={`import { useState } from "react"
-import { GlassButton, GlassDropdown } from "@glassmorphic-ui/react"
-
-export function ControlledDropdown({ items }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <GlassDropdown items={items} open={open} onOpenChange={setOpen}>
-      <GlassButton variant="filled">{open ? "菜单已展开" : "点击展开菜单"}</GlassButton>
-    </GlassDropdown>
-  )
-}`}
-      >
-        <div className="demo-row">
-          <GlassDropdown items={items} open={controlledOpen} onOpenChange={setControlledOpen}>
-            <GlassButton variant="filled">{controlledOpen ? '菜单已展开' : '点击展开菜单'}</GlassButton>
-          </GlassDropdown>
-          <GlassTag tone={controlledOpen ? 'accent' : 'neutral'}>open: {String(controlledOpen)}</GlassTag>
-        </div>
-      </DemoCase>
-    </div>
-  )
-}
-
-function StepsDemos({ backdrop }: { backdrop: StageBackdrop }) {
-  const [stepIndex, setStepIndex] = useState(1)
-
-  const orderSteps = [
-    { key: 'cart', title: '购物车', description: '确认商品信息' },
-    { key: 'address', title: '收货地址', description: '填写配送地址' },
-    { key: 'payment', title: '支付方式', description: '选择并支付' },
-    { key: 'confirm', title: '确认订单', description: '完成下单' },
-  ]
-
-  const deploySteps = [
-    { key: 'lint', title: '静态检查', description: 'TypeScript 与单测已通过' },
-    { key: 'build', title: '构建产物', description: '打包依赖时校验失败', status: 'error' as const },
-    { key: 'release', title: '发布上线', description: '等待前置步骤修复' },
-  ]
-
-  return (
-    <div className="demo-case-list">
-      <DemoCase
-        title="可点击步骤条与全部完成态"
-        description="传入 onChange 后每个步骤变为原生 button；当 current === items.length 时全部步骤标记为 finish。"
-        backdrop={backdrop}
-        code={`import { useState } from "react"
-import { GlassButton, GlassSteps, type GlassStep } from "@glassmorphic-ui/react"
-
-const steps: GlassStep[] = [
-  { key: "cart", title: "购物车", description: "确认商品信息" },
-  { key: "address", title: "收货地址", description: "填写配送地址" },
-  { key: "payment", title: "支付方式", description: "选择并支付" },
-  { key: "confirm", title: "确认订单", description: "完成下单" },
-]
-
-export function InteractiveSteps() {
-  const [current, setCurrent] = useState(1)
-  return (
-    <>
-      <GlassSteps items={steps} current={current} onChange={setCurrent} />
-      <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
-        <GlassButton size="sm" disabled={current <= 0} onClick={() => setCurrent((i) => i - 1)}>
-          上一步
-        </GlassButton>
-        <GlassButton size="sm" variant="filled" onClick={() => setCurrent((i) => (i >= steps.length ? 0 : i + 1))}>
-          {current >= steps.length ? "重置步骤" : current === steps.length - 1 ? "全部完成" : "下一步"}
-        </GlassButton>
-      </div>
-    </>
-  )
-}`}
-      >
-        <div className="demo-stack">
-          <GlassSteps items={orderSteps} current={stepIndex} onChange={setStepIndex} />
-          <div className="demo-row">
-            <GlassButton size="sm" disabled={stepIndex <= 0} onClick={() => setStepIndex((i) => Math.max(0, i - 1))}>上一步</GlassButton>
-            <GlassButton size="sm" variant="filled" onClick={() => setStepIndex((i) => (i >= orderSteps.length ? 0 : i + 1))}>
-              {stepIndex >= orderSteps.length ? '重置步骤' : stepIndex === orderSteps.length - 1 ? '全部完成' : '下一步'}
-            </GlassButton>
-            <GlassTag tone={stepIndex >= orderSteps.length ? 'success' : 'accent'}>
-              {stepIndex >= orderSteps.length ? '全部步骤已完成' : `当前第 ${stepIndex + 1} / ${orderSteps.length} 步`}
-            </GlassTag>
-          </div>
-        </div>
-      </DemoCase>
-
-      <DemoCase
-        title="垂直方向与错误状态"
-        description="direction='vertical' 适合侧栏或移动端流程展示，单步可通过 status='error' 覆盖默认推导状态。"
-        backdrop={backdrop}
-        code={`import { GlassSteps, type GlassStep } from "@glassmorphic-ui/react"
-
-const steps: GlassStep[] = [
-  { key: "lint", title: "静态检查", description: "TypeScript 与单测已通过" },
-  { key: "build", title: "构建产物", description: "打包依赖时校验失败", status: "error" },
-  { key: "release", title: "发布上线", description: "等待前置步骤修复" },
-]
-
-export function VerticalErrorSteps() {
-  return <GlassSteps items={steps} current={1} direction="vertical" size="sm" />
-}`}
-      >
-        <GlassSteps items={deploySteps} current={1} direction="vertical" size="sm" />
-      </DemoCase>
-    </div>
-  )
-}
-
-function BreadcrumbDemos({ backdrop }: { backdrop: StageBackdrop }) {
-  const toast = useGlassToast()
-  const allPath = ['工作区', '设计系统', '导航组件', 'GlassBreadcrumb']
-  const [depth, setDepth] = useState(allPath.length)
-
-  const linkItems = [
-    { key: 'home', title: '首页', href: '#/home' },
-    { key: 'components', title: '组件', href: '#/components' },
-    { key: 'breadcrumb', title: 'GlassBreadcrumb' },
-  ]
-
-  const interactiveItems = allPath.slice(0, depth).map((label, index) => {
-    const isLast = index === depth - 1
-    return {
-      key: label,
-      title: label,
-      onClick: isLast
-        ? undefined
-        : () => {
-            setDepth(index + 1)
-            toast.show({ title: `返回层级：${label}`, tone: 'info' })
-          },
-    }
-  })
-
-  return (
-    <div className="demo-case-list">
-      <DemoCase
-        title="基础链接路径与自定义分隔符"
-        description="带 href 的节点保留原生 <a> 跳转行为，末项纯文本自动渲染为带 aria-current='page' 的 <span>。"
-        backdrop={backdrop}
-        code={`import { GlassBreadcrumb, type GlassBreadcrumbItem } from "@glassmorphic-ui/react"
-
-const items: GlassBreadcrumbItem[] = [
-  { key: "home", title: "首页", href: "#/home" },
-  { key: "components", title: "组件", href: "#/components" },
-  { key: "breadcrumb", title: "GlassBreadcrumb" },
-]
-
-export function BasicBreadcrumb() {
-  return <GlassBreadcrumb items={items} separator=">" ariaLabel="页面路径" />
-}`}
-      >
-        <GlassBreadcrumb items={linkItems} separator=">" ariaLabel="页面路径" />
-      </DemoCase>
-
-      <DemoCase
-        title="受控层级回退（onClick 回调）"
-        description="不传 href、仅传 onClick 时渲染原生 <button>，适合 SPA 内部视图层级切换。"
-        backdrop={backdrop}
-        code={`import { useState } from "react"
-import { GlassBreadcrumb, GlassButton } from "@glassmorphic-ui/react"
-
-const path = ["工作区", "设计系统", "导航组件", "GlassBreadcrumb"]
-
-export function InteractiveBreadcrumb() {
-  const [depth, setDepth] = useState(path.length)
-  const items = path.slice(0, depth).map((label, index) => ({
-    key: label,
-    title: label,
-    onClick: index === depth - 1 ? undefined : () => setDepth(index + 1),
-  }))
-
-  return (
-    <div>
-      <GlassBreadcrumb items={items} />
-      {depth < path.length && (
-        <GlassButton size="sm" onClick={() => setDepth(path.length)}>恢复完整路径</GlassButton>
-      )}
-    </div>
-  )
-}`}
-      >
-        <div className="demo-stack">
-          <GlassBreadcrumb items={interactiveItems} ariaLabel="层级路径" />
-          {depth < allPath.length && (
-            <div><GlassButton size="sm" onClick={() => setDepth(allPath.length)}>恢复完整路径</GlassButton></div>
-          )}
-        </div>
-      </DemoCase>
-    </div>
-  )
-}
-
-function MultiCaseDemo({ id, backdrop }: { id: ComponentId; backdrop: StageBackdrop }) {
+function ComponentDemos({ id, backdrop }: { id: ComponentId; backdrop: StageBackdrop }) {
+  // 基础
+  if (id === 'use-glass') return <UseGlassDemos backdrop={backdrop} />
+  if (id === 'provider') return <ProviderDemos backdrop={backdrop} />
+  if (id === 'text') return <TextDemos backdrop={backdrop} />
+  if (id === 'tag') return <TagDemos backdrop={backdrop} />
+  if (id === 'card') return <CardDemos backdrop={backdrop} />
+  if (id === 'button') return <ButtonDemos backdrop={backdrop} />
+  // 布局
+  if (id === 'space') return <SpaceDemos backdrop={backdrop} />
+  if (id === 'divider') return <DividerDemos backdrop={backdrop} />
+  // 导航
   if (id === 'dock') return <DockDemos backdrop={backdrop} />
   if (id === 'tabs') return <TabsDemos backdrop={backdrop} />
   if (id === 'dropdown') return <DropdownDemos backdrop={backdrop} />
   if (id === 'menu') return <MenuDemos backdrop={backdrop} />
   if (id === 'steps') return <StepsDemos backdrop={backdrop} />
   if (id === 'breadcrumb') return <BreadcrumbDemos backdrop={backdrop} />
+  // 表单
+  if (id === 'input') return <InputDemos backdrop={backdrop} />
+  if (id === 'switch') return <SwitchDemos backdrop={backdrop} />
+  if (id === 'checkbox') return <CheckboxDemos backdrop={backdrop} />
+  if (id === 'radio') return <RadioDemos backdrop={backdrop} />
+  if (id === 'slider') return <SliderDemos backdrop={backdrop} />
+  if (id === 'select') return <SelectDemos backdrop={backdrop} />
+  if (id === 'color-picker') return <ColorPickerDemos backdrop={backdrop} />
+  if (id === 'upload') return <UploadDemos backdrop={backdrop} />
+  // 数据展示
+  if (id === 'list') return <ListDemos backdrop={backdrop} />
+  if (id === 'qrcode') return <QRCodeDemos backdrop={backdrop} />
+  if (id === 'watermark') return <WatermarkDemos backdrop={backdrop} />
+  if (id === 'badge') return <BadgeDemos backdrop={backdrop} />
+  if (id === 'empty') return <EmptyDemos backdrop={backdrop} />
+  if (id === 'skeleton') return <SkeletonDemos backdrop={backdrop} />
+  if (id === 'table') return <TableDemos backdrop={backdrop} />
+  // 反馈
+  if (id === 'alert') return <AlertDemos backdrop={backdrop} />
+  if (id === 'progress') return <ProgressDemos backdrop={backdrop} />
+  if (id === 'toast') return <ToastDemos backdrop={backdrop} />
+  // 浮层
+  if (id === 'tooltip') return <TooltipDemos backdrop={backdrop} />
+  if (id === 'modal') return <ModalDemos backdrop={backdrop} />
+  if (id === 'sheet') return <SheetDemos backdrop={backdrop} />
+  if (id === 'tour') return <TourDemos backdrop={backdrop} />
   return null
-}
-
-const MULTI_CASE_IDS = new Set<ComponentId>(['dock', 'tabs', 'dropdown', 'menu', 'steps', 'breadcrumb'])
-
-function ToastDemo() {
-  const toast = useGlassToast()
-  const [progressId, setProgressId] = useState<string | null>(null)
-
-  return (
-    <div className="demo-stack">
-      <div className="demo-row">
-        <GlassButton onClick={() => toast.show({ title: '同步完成', description: '所有组件设置已保存到本地。', tone: 'info' })}>Info 通知</GlassButton>
-        <GlassButton variant="filled" onClick={() => toast.show({ title: '发布成功', description: '@glassmorphic-ui/react 已完成构建。', tone: 'success' })}>Success 通知</GlassButton>
-        <GlassButton onClick={() => toast.show({ title: '注意检查', description: '部分背景对比度偏低，建议使用 thick 材质。', tone: 'warning' })}>Warning 通知</GlassButton>
-        <GlassButton danger onClick={() => toast.show({ title: '连接中断', description: '请检查网络后重试。', tone: 'danger', priority: 'assertive' })}>Danger 通知</GlassButton>
-      </div>
-      <div className="demo-row">
-        <GlassButton
-          size="sm"
-          onClick={() => {
-            const id = toast.show({
-              id: progressId ?? undefined,
-              title: '正在打包构建…',
-              description: '常驻通知，直到手动更新或关闭。',
-              duration: null,
-              action: <GlassButton size="sm" variant="ghost" onClick={() => toast.dismiss(id)}>撤销</GlassButton>,
-            })
-            setProgressId(id)
-          }}
-        >
-          常驻 + 操作通知
-        </GlassButton>
-        <GlassButton
-          size="sm"
-          disabled={!progressId}
-          onClick={() => {
-            if (!progressId) return
-            toast.update(progressId, { title: '打包已完成', description: '已通过 update() 原地更新，3 秒后关闭。', tone: 'success', duration: 3000 })
-          }}
-        >
-          更新常驻通知
-        </GlassButton>
-        <GlassButton size="sm" variant="ghost" onClick={() => toast.dismissAll()}>清空全部</GlassButton>
-      </div>
-    </div>
-  )
-}
-
-function Demo({ id }: { id: ComponentId }) {
-  const toast = useGlassToast()
-  const [modal, setModal] = useState(false)
-  const [sheet, setSheet] = useState(false)
-  const [tour, setTour] = useState(false)
-  const [email, setEmail] = useState('')
-  const [error, setError] = useState('')
-  const [enabled, setEnabled] = useState(false)
-  const [accepted, setAccepted] = useState(false)
-  const [fruit, setFruit] = useState('apple')
-  const [plan, setPlan] = useState('daily')
-  const [volume, setVolume] = useState(65)
-  const [color, setColor] = useState('#81e3df')
-  const [uploadFiles, setUploadFiles] = useState<GlassUploadFile[]>([])
-  const [alertOpen, setAlertOpen] = useState(true)
-  const [skeletonLoading, setSkeletonLoading] = useState(true)
-  const [loading, setLoading] = useState(false)
-  const [tags, setTags] = useState(['React', 'TypeScript', 'A11y'])
-  const [selectedRows, setSelectedRows] = useState<string[]>([])
-
-  if (id === 'use-glass' || id === 'provider') return <GlassCard className="demo-card"><ProviderStatus /></GlassCard>
-  if (id === 'toast') return <ToastDemo />
-  if (id === 'text') {
-    return (
-      <div className="demo-stack text-demo">
-        <GlassText as="h2" variant="title" effect="shimmer">Depth without the weight.</GlassText>
-        <GlassText variant="heading" tone="accent" effect="glow">环境光正在穿过文字</GlassText>
-        <GlassText tone="muted">正文保持稳定清晰，效果只用于需要区分的重点信息。</GlassText>
-        <div className="demo-row">
-          <GlassText variant="label" tone="success">A11y Ready</GlassText>
-          <GlassText variant="label" tone="danger">Attention</GlassText>
-        </div>
-      </div>
-    )
-  }
-  if (id === 'tag') {
-    return (
-      <div className="demo-stack tag-demo">
-        <div className="tag-demo-group"><GlassText variant="label" tone="muted">Tone</GlassText><div className="demo-row"><GlassTag tone="neutral">Neutral</GlassTag><GlassTag tone="accent">New</GlassTag><GlassTag tone="success">Stable</GlassTag><GlassTag tone="warning">Beta</GlassTag><GlassTag tone="danger">Deprecated</GlassTag></div></div>
-        <div className="tag-demo-group"><GlassText variant="label" tone="muted">Variant</GlassText><div className="demo-row"><GlassTag variant="tinted" tone="accent">Tinted</GlassTag><GlassTag variant="outline" tone="accent">Outline</GlassTag><GlassTag variant="solid" tone="accent">Solid</GlassTag></div></div>
-        <div className="tag-demo-group"><GlassText variant="label" tone="muted">Size</GlassText><div className="demo-row"><GlassTag size="sm">Small</GlassTag><GlassTag size="md">Medium</GlassTag><GlassTag size="lg">Large</GlassTag></div></div>
-        <div className="tag-demo-group"><GlassText variant="label" tone="muted">Closable</GlassText><div className="demo-row">{tags.map((tag) => <GlassTag key={tag} closable onClose={() => setTags((prev) => prev.filter((item) => item !== tag))}>{tag}</GlassTag>)}</div></div>
-      </div>
-    )
-  }
-  if (id === 'card') {
-    const variants = [
-      { id: 'thin', blur: '12px', fill: '9%', usage: '轻量浮层' },
-      { id: 'regular', blur: '20px', fill: '15%', usage: '默认内容卡片' },
-      { id: 'thick', blur: '32px', fill: '23%', usage: '高可读性面板' },
-      { id: 'bar', blur: '24px', fill: '18%', usage: '导航与工具栏' },
-      { id: 'solid', blur: 'None', fill: 'Solid', usage: '透明度降级' },
-    ] as const
-    return (
-      <div className="demo-stack">
-        <div className="card-variant-grid">
-          {variants.map((item) => (
-            <GlassCard key={item.id} variant={item.id} interactive className="variant-card">
-              <div className="variant-card-head"><GlassText variant="label" tone="accent">{item.id}</GlassText><span>{item.usage}</span></div>
-              <GlassText as="strong" variant="heading">GlassCard</GlassText>
-              <p>切换上方画布（棋盘格 / 纯底 / 彩底），观察背景穿透时的清晰度与扩散范围。</p>
-              <dl><div><dt>Blur</dt><dd>{item.blur}</dd></div><div><dt>Fill</dt><dd>{item.fill}</dd></div></dl>
-            </GlassCard>
-          ))}
-        </div>
-        <div className="demo-row">
-          <GlassCard size="sm" radius="sm"><b>SM · sm</b></GlassCard>
-          <GlassCard size="md" radius="md" edgeHighlight={false}><b>MD · 无高光</b></GlassCard>
-          <GlassCard size="lg" radius="lg"><b>LG · lg</b></GlassCard>
-        </div>
-      </div>
-    )
-  }
-  if (id === 'button') {
-    return (
-      <div className="demo-stack">
-        <div className="demo-row">
-          <GlassButton variant="filled">主要操作</GlassButton>
-          <GlassButton>次要操作</GlassButton>
-          <GlassButton variant="ghost">幽灵按钮</GlassButton>
-          <GlassButton variant="filled" danger>危险操作</GlassButton>
-          <GlassButton disabled>禁用按钮</GlassButton>
-        </div>
-        <div className="demo-row">
-          <GlassButton size="sm">小尺寸</GlassButton>
-          <GlassButton size="md">中尺寸</GlassButton>
-          <GlassButton size="lg">大尺寸</GlassButton>
-        </div>
-        <div className="demo-row">
-          <GlassButton loading>加载中</GlassButton>
-          <GlassButton variant="filled" loading>加载中</GlassButton>
-          <GlassButton variant="filled" onClick={() => { setLoading(true); window.setTimeout(() => setLoading(false), 1500) }}>{loading ? '提交中…' : '提交'}</GlassButton>
-        </div>
-      </div>
-    )
-  }
-  if (id === 'space') {
-    return (
-      <div className="demo-stack">
-        <GlassSpace className="demo-space-narrow" size="sm"><GlassButton size="sm">按钮</GlassButton><GlassTag>Small gap</GlassTag></GlassSpace>
-        <GlassSpace className="demo-space-narrow" size="md"><GlassButton>按钮</GlassButton><GlassTag tone="accent">Medium gap</GlassTag></GlassSpace>
-        <GlassSpace className="demo-space-narrow" size="lg"><GlassButton size="lg">按钮</GlassButton><GlassTag size="lg">Large gap</GlassTag></GlassSpace>
-        <GlassSpace direction="vertical"><GlassText variant="label">垂直排列</GlassText><GlassText tone="muted">子项保持自身语义。</GlassText></GlassSpace>
-      </div>
-    )
-  }
-  if (id === 'divider') {
-    return (
-      <div className="demo-stack">
-        <GlassText>无标签分隔线</GlassText>
-        <GlassDivider />
-        <GlassDivider label="基础设置" />
-        <GlassDivider label="起始标签" labelPosition="start" spacing="lg" />
-        <div className="divider-inline-demo"><span>左侧</span><GlassDivider orientation="vertical" /><span>右侧</span></div>
-      </div>
-    )
-  }
-  if (id === 'list') {
-    const listItems = [
-      {
-        key: '1',
-        title: 'Ant Design 5.x',
-        description: '企业级 UI 设计语言',
-        avatar: <span style={{ fontSize: 20 }}>🐜</span>,
-        actions: [<GlassButton key="view" size="sm" variant="ghost" onClick={() => toast.show({ title: '点击了独立操作按钮：查看' })}>查看</GlassButton>],
-        onClick: () => toast.show({ title: '点击了列表项：Ant Design 5.x' }),
-      },
-      {
-        key: '2',
-        title: 'Glassmorphic UI',
-        description: '玻璃拟态 React 组件库',
-        avatar: <span style={{ fontSize: 20 }}>💎</span>,
-        actions: [<GlassButton key="edit" size="sm" variant="ghost" onClick={() => toast.show({ title: '点击了独立操作按钮：编辑' })}>编辑</GlassButton>],
-      },
-      { key: '3', title: 'Material UI', description: 'Google Material Design', avatar: <span style={{ fontSize: 20 }}>📐</span> },
-    ]
-    return <div className="demo-stack"><GlassList items={listItems} bordered /></div>
-  }
-  if (id === 'color-picker') {
-    return (
-      <div className="demo-stack">
-        <GlassColorPicker label="主题色（支持自由编辑 Hex）" value={color} onChange={setColor} />
-        <div className="demo-row">
-          <GlassColorPicker label="禁用状态" value={color} disabled />
-          <GlassColorPicker label="自定义预设" defaultValue="#ff8fa3" presets={['#FF0000', '#00FF00', '#0000FF', '#FFD188', '#81E3DF', '#FFFFFF']} />
-        </div>
-      </div>
-    )
-  }
-  if (id === 'upload') {
-    return (
-      <div className="demo-stack">
-        <GlassUpload
-          fileList={uploadFiles}
-          onChange={(files) => {
-            setUploadFiles(files.map((file, index) => ({ uid: `f-${Date.now()}-${index}`, name: file.name, status: 'ready' })))
-          }}
-          onRemove={(uid) => {
-            setUploadFiles((prev) => prev.filter((f) => f.uid !== uid))
-          }}
-          dragText="点击或拖拽文件到此处上传"
-          hint="支持 JPG、PNG、SVG，单个文件不超过 5MB"
-          accept=".jpg,.jpeg,.png,.svg,image/*"
-          multiple
-        />
-        <div className="demo-row">
-          <GlassButton size="sm" onClick={() => { setUploadFiles((prev) => prev.map((f, i) => ({ ...f, status: i === 0 ? 'uploading' : 'done', percent: i === 0 ? 45 : 100 }))) }}>模拟上传中</GlassButton>
-          <GlassButton size="sm" variant="ghost" onClick={() => { setUploadFiles((prev) => prev.map((f) => ({ ...f, status: 'error' }))) }}>模拟失败</GlassButton>
-        </div>
-      </div>
-    )
-  }
-  if (id === 'qrcode') {
-    return (
-      <div className="demo-stack">
-        <div className="demo-row">
-          <GlassQRCode value="https://glassmorphic-ui.example.com" size={160} level="M" />
-          <GlassQRCode value="https://glassmorphic-ui.example.com" size={140} level="H" bgColor="#101a37" fgColor="#81e3df" />
-        </div>
-      </div>
-    )
-  }
-  if (id === 'tour') {
-    return (
-      <div className="demo-stack">
-        <div className="demo-row"><GlassButton id="tour-target" onClick={() => setTour(true)}>开始 Tour</GlassButton></div>
-        <GlassTour
-          open={tour}
-          onClose={() => setTour(false)}
-          steps={[
-            { key: 'welcome', title: '欢迎使用 GlassTour', description: '这是一个支持主题同步、Escape 关闭与焦点管理的分步引导组件。' },
-            { key: 'target', title: '目标高亮与定位', description: '当前步骤高亮了触发按钮，卡片会自动相对目标元素定位。', target: '#tour-target' },
-            { key: 'finish', title: '完成', description: '点击完成或按 Escape 关闭引导，焦点会自动回到触发按钮。' },
-          ]}
-        />
-      </div>
-    )
-  }
-  if (id === 'watermark') {
-    return (
-      <div className="demo-stack" style={{ minHeight: 180 }}>
-        <GlassWatermark content="Confidential" rotate={-30} gap={[120, 80]}>
-          <div style={{ padding: 48, textAlign: 'center' }}><GlassText>被水印覆盖的内容区域（明暗主题自动适配）</GlassText></div>
-        </GlassWatermark>
-      </div>
-    )
-  }
-  if (id === 'input') {
-    return (
-      <div className="demo-stack">
-        <GlassInput label="邮箱地址" value={email} onChange={(event) => { setEmail(event.target.value); setError('') }} hint="仅用于发送组件库更新。" error={error} placeholder="you@example.com" />
-        <div className="demo-row">
-          <GlassInput size="sm" label="搜索" prefix="🔍" placeholder="小尺寸 + 前缀" />
-          <GlassInput size="lg" label="金额" prefix="¥" suffix="CNY" placeholder="大尺寸 + 前后缀" />
-        </div>
-        <div><GlassButton size="sm" onClick={() => setError(email ? '' : '请输入邮箱地址。')}>验证输入</GlassButton></div>
-      </div>
-    )
-  }
-  if (id === 'switch') {
-    return (
-      <div className="demo-stack">
-        <div className="demo-row">
-          <GlassSwitch label="小尺寸" checked={enabled} onCheckedChange={setEnabled} size="sm" />
-          <GlassSwitch label="中尺寸" checked={enabled} onCheckedChange={setEnabled} size="md" />
-          <GlassSwitch label="大尺寸" checked={enabled} onCheckedChange={setEnabled} size="lg" />
-        </div>
-        <div className="demo-row">
-          <GlassSwitch checked={enabled} onCheckedChange={setEnabled} checkedLabel="开" uncheckedLabel="关" aria-label="玻璃动效状态" />
-          <GlassSwitch label="禁用状态" disabled checked />
-        </div>
-      </div>
-    )
-  }
-  if (id === 'checkbox') {
-    return (
-      <div className="demo-stack">
-        <div className="demo-row">
-          <GlassCheckbox label="我同意使用条款" checked={accepted} onCheckedChange={setAccepted} />
-          <GlassCheckbox label="父级选择（半选）" indeterminate />
-        </div>
-        <div className="demo-row">
-          <GlassCheckbox label="未选中" size="sm" />
-          <GlassCheckbox label="已选中" size="md" checked readOnly />
-          <GlassCheckbox label="禁用且已选中" size="lg" checked disabled />
-        </div>
-      </div>
-    )
-  }
-  if (id === 'radio') {
-    return (
-      <div className="demo-stack">
-        <fieldset className="gm-radio-demo">
-          <legend>通知频率</legend>
-          <GlassRadio name="notification-plan" value="realtime" label="实时" checked={plan === 'realtime'} onCheckedChange={(next) => { if (next) setPlan('realtime') }} />
-          <GlassRadio name="notification-plan" value="daily" label="每日摘要" checked={plan === 'daily'} onCheckedChange={(next) => { if (next) setPlan('daily') }} />
-          <GlassRadio name="notification-plan" value="never" label="从不" checked={plan === 'never'} onCheckedChange={(next) => { if (next) setPlan('never') }} />
-        </fieldset>
-        <div className="demo-row">
-          <GlassRadio name="radio-size-sm" label="小" size="sm" />
-          <GlassRadio name="radio-size-md" label="中" size="md" />
-          <GlassRadio name="radio-size-lg" label="大" size="lg" />
-          <GlassRadio name="radio-disabled" label="禁用" disabled />
-        </div>
-        <GlassRadio name="radio-invalid-example" label="无效示例" aria-invalid="true" aria-describedby="radio-demo-error" />
-        <p id="radio-demo-error" className="demo-error">请选择一个有效通知频率。</p>
-      </div>
-    )
-  }
-  if (id === 'slider') {
-    return (
-      <div className="demo-stack">
-        <GlassSlider label="透明度" value={volume} onValueChange={setVolume} min={0} max={100} formatValue={(value) => `${value}%`} hint="调整玻璃表面的视觉强度。" />
-        <GlassSlider label="步进示例" defaultValue={30} step={5} size="sm" />
-        <GlassSlider label="高风险值" value={85} size="lg" error="当前值超过建议范围。" />
-        <GlassSlider label="禁用范围" defaultValue={45} disabled />
-      </div>
-    )
-  }
-  if (id === 'select') {
-    const options = [
-      { value: 'apple', label: 'Apple' },
-      { value: 'banana', label: 'Banana — 较长选项用于验证窄屏换行' },
-      { value: 'cherry', label: 'Cherry（禁用）', disabled: true },
-    ]
-    return (
-      <div className="demo-stack">
-        <div className="demo-row">
-          <GlassSelect label="默认" options={options} value={fruit} onChange={setFruit} hint="Portal 浮层不会被容器裁切。" />
-          <GlassSelect label="可清空" options={options} value={fruit} onChange={setFruit} clearable />
-        </div>
-        <div className="demo-row">
-          <GlassSelect label="大尺寸" options={options} value={fruit} onChange={setFruit} size="lg" clearable />
-          <GlassSelect label="禁用状态" options={options} value="cherry" disabled />
-        </div>
-      </div>
-    )
-  }
-  if (id === 'badge') {
-    return (
-      <div className="demo-stack">
-        <div className="demo-row"><GlassBadge content={8} /><GlassBadge content={100} max={99} tone="warning" /><GlassBadge content={0} showZero tone="neutral" /><GlassBadge dot label="服务在线" tone="success" /></div>
-        <div className="demo-row"><GlassBadge content={5} label="5 封未读邮件"><GlassButton>收件箱</GlassButton></GlassBadge></div>
-        <div className="demo-row"><GlassBadge content={2} size="sm" tone="accent" /><GlassBadge content={12} size="md" tone="success" /><GlassBadge content={88} size="lg" tone="danger" /></div>
-      </div>
-    )
-  }
-  if (id === 'empty') {
-    return (
-      <div className="demo-stack">
-        <GlassEmpty />
-        <GlassEmpty variant="contained" title="没有匹配结果" description="尝试调整筛选条件、清除搜索关键词，或稍后重新加载当前数据集合。" />
-        <GlassEmpty tone="error" title="内容加载失败" description="网络连接中断，请检查后重试。" action={<GlassButton>重试</GlassButton>} />
-        <GlassEmpty icon={false} size="sm" title="暂无通知" />
-      </div>
-    )
-  }
-  if (id === 'skeleton') {
-    return (
-      <div className="demo-stack">
-        <div><GlassButton onClick={() => setSkeletonLoading((current) => !current)}>{skeletonLoading ? '显示真实内容' : '重新加载'}</GlassButton></div>
-        <GlassSkeleton loading={skeletonLoading} lines={3} label="正在加载内容">
-          <GlassCard><b>真实内容已加载</b><p>切换 loading 后恢复完整内容语义。</p></GlassCard>
-        </GlassSkeleton>
-        {skeletonLoading && (
-          <>
-            <GlassSkeleton variant="rectangular" width="100%" height={100} animation="wave" label="正在加载预览" />
-            <GlassSkeleton variant="circular" size="lg" label="正在加载头像" />
-          </>
-        )}
-      </div>
-    )
-  }
-  if (id === 'table') {
-    type TableRow = { id: string; name: string; category: string; status: 'stable' | 'new' }
-    const tableData: TableRow[] = [
-      { id: '1', name: 'GlassButton', category: '基础', status: 'stable' },
-      { id: '2', name: 'GlassCard', category: '基础', status: 'stable' },
-      { id: '3', name: 'GlassInput', category: '表单', status: 'stable' },
-      { id: '4', name: 'GlassSelect', category: '表单', status: 'stable' },
-      { id: '5', name: 'GlassAlert', category: '反馈', status: 'new' },
-      { id: '6', name: 'GlassTable', category: '数据展示', status: 'new' },
-    ]
-    const tableColumns = [
-      { key: 'name', title: '组件', dataIndex: 'name' as const, sorter: (a: TableRow, b: TableRow) => a.name.localeCompare(b.name) },
-      { key: 'category', title: '分类', dataIndex: 'category' as const },
-      {
-        key: 'status',
-        title: '状态',
-        dataIndex: 'status' as const,
-        render: (value: unknown) => {
-          const status = value as 'stable' | 'new'
-          return <GlassTag size="sm" tone={status === 'stable' ? 'success' : 'accent'}>{status === 'stable' ? '稳定' : '新增'}</GlassTag>
-        },
-      },
-    ]
-    return (
-      <div className="demo-stack">
-        <GlassTable
-          columns={tableColumns}
-          dataSource={tableData}
-          rowKey="id"
-          rowSelection={{ selectedRowKeys: selectedRows, onChange: (keys: string[]) => setSelectedRows(keys) }}
-          pagination={{ pageSize: 4 }}
-          size="md"
-        />
-      </div>
-    )
-  }
-  if (id === 'alert') {
-    return (
-      <div className="demo-stack">
-        {alertOpen ? <GlassAlert tone="info" title="同步提示" closable open={alertOpen} onOpenChange={setAlertOpen}>设置已同步到当前设备。</GlassAlert> : <div><GlassButton onClick={() => setAlertOpen(true)}>恢复提示</GlassButton></div>}
-        <GlassAlert tone="success" title="保存成功">所有更改均已保存。</GlassAlert>
-        <GlassAlert tone="warning" variant="solid" title="需要确认">该操作会影响公开配置。</GlassAlert>
-        <GlassAlert tone="danger" title="无法连接" action={<GlassButton>重试</GlassButton>}>请检查网络连接。</GlassAlert>
-        <GlassAlert live="polite" icon={false}>后台检查已经完成。</GlassAlert>
-      </div>
-    )
-  }
-  if (id === 'progress') {
-    return (
-      <div className="demo-stack">
-        <GlassProgress label="尚未开始" value={0} size="sm" formatValue={(value) => `${value}%`} />
-        <GlassProgress label="上传中" value={46} size="md" formatValue={(value) => `${value}%`} />
-        <GlassProgress label="已完成" value={100} tone="success" size="lg" formatValue={(value) => `${value}%`} />
-        <GlassProgress label="等待服务器响应" tone="warning" />
-        <GlassProgress label="存在失败项目" value={72} tone="danger" />
-      </div>
-    )
-  }
-  if (id === 'tooltip') {
-    return (
-      <div className="demo-stack">
-        <div className="demo-row">
-          <GlassTooltip content="上方提示，按 Escape 可立即关闭。" placement="top"><GlassButton>上方</GlassButton></GlassTooltip>
-          <GlassTooltip content="下方提示" placement="bottom"><GlassButton variant="ghost">下方</GlassButton></GlassTooltip>
-          <GlassTooltip content="左侧提示" placement="left"><GlassButton variant="ghost">左侧</GlassButton></GlassTooltip>
-          <GlassTooltip content="右侧提示" placement="right"><GlassButton variant="ghost">右侧</GlassButton></GlassTooltip>
-        </div>
-      </div>
-    )
-  }
-  if (id === 'modal') {
-    return (
-      <div className="demo-stack">
-        <div><GlassButton variant="filled" onClick={() => setModal(true)}>打开 Modal</GlassButton></div>
-        <GlassModal isOpen={modal} onOpenChange={setModal} title="确认更改" footer={<GlassButton variant="filled" onClick={() => setModal(false)}>确认</GlassButton>}>
-          <p>这是一个可读性优先的模态对话框示例。</p>
-        </GlassModal>
-      </div>
-    )
-  }
-  if (id === 'sheet') {
-    return (
-      <div className="demo-stack">
-        <div><GlassButton variant="filled" onClick={() => setSheet(true)}>打开 Sheet</GlassButton></div>
-        <GlassSheet isOpen={sheet} onOpenChange={setSheet} title="材质策略" footer={<GlassButton variant="filled" onClick={() => setSheet(false)}>完成</GlassButton>}>
-          <p>Sheet 用于不离开当前页面的补充信息或设置。</p>
-        </GlassSheet>
-      </div>
-    )
-  }
-  return null
-}
-
-function ProviderStatus() {
-  const { theme, reduceTransparency } = useGlass()
-  return <><b>当前 Provider 状态</b><p>theme: {theme} · reduceTransparency: {String(reduceTransparency)}</p></>
 }
 
 function ComponentPage({
@@ -1232,55 +217,26 @@ function ComponentPage({
       <p className="lead">{doc.description}</p>
       <Section title="导入"><Code>{snippet}</Code></Section>
       <Section title="Live Demo">
-        {MULTI_CASE_IDS.has(doc.id) ? (
-          <>
-            <div className="demo-case-toolbar">
-              <div className="demo-stage-meta">
-                <span className="demo-stage-label">LIVE · {doc.title}</span>
-                <span className="demo-stage-note">预览画布（非组件自带背景）</span>
-              </div>
-              <div className="demo-stage-switch" role="group" aria-label="切换预览画布背景">
-                {STAGE_BACKDROPS.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    title={option.title}
-                    aria-pressed={backdrop === option.id}
-                    onClick={() => onBackdropChange(option.id)}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <MultiCaseDemo key={doc.id} id={doc.id} backdrop={backdrop} />
-          </>
-        ) : (
-          <div className="demo-stage">
-            <div className="demo-stage-bar">
-              <div className="demo-stage-meta">
-                <span className="demo-stage-label">LIVE · {doc.title}</span>
-                <span className="demo-stage-note">预览画布（非组件自带背景）</span>
-              </div>
-              <div className="demo-stage-switch" role="group" aria-label="切换预览画布背景">
-                {STAGE_BACKDROPS.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    title={option.title}
-                    aria-pressed={backdrop === option.id}
-                    onClick={() => onBackdropChange(option.id)}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className={join('demo-stage-canvas', `demo-stage-canvas-${backdrop}`)}>
-              <Demo key={doc.id} id={doc.id} />
-            </div>
+        <div className="demo-case-toolbar">
+          <div className="demo-stage-meta">
+            <span className="demo-stage-label">LIVE · {doc.title}</span>
+            <span className="demo-stage-note">预览画布（非组件自带背景）</span>
           </div>
-        )}
+          <div className="demo-stage-switch" role="group" aria-label="切换预览画布背景">
+            {STAGE_BACKDROPS.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                title={option.title}
+                aria-pressed={backdrop === option.id}
+                onClick={() => onBackdropChange(option.id)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ComponentDemos key={doc.id} id={doc.id} backdrop={backdrop} />
       </Section>
       <Section title="API">
         {doc.props.length ? (
@@ -1300,12 +256,6 @@ function ComponentPage({
         )}
       </Section>
       <Section title="无障碍与降级"><ul>{doc.a11y.map((item) => <li key={item}>{item}</li>)}</ul></Section>
-      <Section title="设计指引">
-        <div className="do-dont">
-          <p><b>Do</b> 根据背景复杂度选择材质，并在真实主题与降低透明度状态下验证。</p>
-          <p><b>Don't</b> 让装饰性玻璃效果取代原生语义、键盘操作或内容可读性。</p>
-        </div>
-      </Section>
       {(prevDoc || nextDoc) && (
         <nav className="doc-pager" aria-label="组件上下页">
           {prevDoc && (
@@ -1352,7 +302,10 @@ function Home() {
         <div className="home-showcase" aria-label="玻璃组件预览">
           <GlassCard variant="thin" className="floating-card floating-card-back"><span>THIN SURFACE</span><b>Ambient layer</b></GlassCard>
           <GlassCard variant="thick" className="floating-card floating-card-main" edgeHighlight>
-            <span>LIVE MATERIAL</span>
+            <div className="floating-card-head">
+              <img src="/brand/glassmorphic-ui-logo.svg" alt="" width={40} height={40} className="floating-card-logo" />
+              <span>LIVE MATERIAL</span>
+            </div>
             <h2>Depth without<br />the weight.</h2>
             <p>环境色穿透表面，同时让正文保持清晰。</p>
             <GlassButton variant="filled" onClick={() => navigateComponent()}>Explore components</GlassButton>
@@ -1414,44 +367,209 @@ function ComponentsIndex({ missingSlug }: { missingSlug?: string }) {
 }
 
 function GettingStarted() {
+  const [pm, setPm] = useState<'pnpm' | 'npm' | 'yarn'>('pnpm')
+  const installCmd = pm === 'pnpm'
+    ? 'pnpm add @glassmorphic-ui/react'
+    : pm === 'npm'
+      ? 'npm install @glassmorphic-ui/react'
+      : 'yarn add @glassmorphic-ui/react'
+
   return (
     <article className="doc-page">
-      <p className="eyebrow">开始使用</p>
-      <h1>安装与初始化</h1>
-      <p className="lead">导入组件包及其独立 CSS 样式（不强制要求 Tailwind CSS），并使用 GlassProvider 建立主题和透明度策略。</p>
-      <Section title="最小示例">
-        <Code>{`import { GlassButton, GlassProvider } from "@glassmorphic-ui/react"\nimport "@glassmorphic-ui/react/styles.css"\n\nexport function App() {\n  return <GlassProvider theme="dark"><GlassButton>保存</GlassButton></GlassProvider>\n}`}</Code>
+      <p className="eyebrow">GETTING STARTED</p>
+      <h1>三步快速接入</h1>
+      <p className="lead">导入组件包与独立 CSS 样式（不强制要求 Tailwind CSS），在应用根部包裹 <code>GlassProvider</code> 即可统一控制明暗主题与透明度降级。</p>
+
+      <Section title="1. 安装组件包">
+        <div className="guide-toolbar">
+          <span className="demo-stage-note">支持 React 18+ 与 TypeScript 严格模式</span>
+          <div className="demo-stage-switch" role="group" aria-label="选择包管理器">
+            {(['pnpm', 'npm', 'yarn'] as const).map((tool) => (
+              <button key={tool} type="button" aria-pressed={pm === tool} onClick={() => setPm(tool)}>
+                {tool}
+              </button>
+            ))}
+          </div>
+        </div>
+        <Code>{installCmd}</Code>
       </Section>
-      <Section title="使用提示">
-        <ul>
-          <li>复杂背景上的阅读容器优先使用 <code>thick</code> 或 <code>solid</code>。</li>
-          <li>Modal / Sheet / Select / Dropdown / Tour / Toast 通过 Portal 渲染；SSR 项目请置于客户端边界。</li>
-          <li>通过 <code>reduceTransparency</code> 让用户或应用关闭透明效果。</li>
-        </ul>
+
+      <Section title="2. 根部初始化与最小示例">
+        <Code>{`import { GlassButton, GlassCard, GlassProvider, GlassToastProvider } from "@glassmorphic-ui/react"
+import "@glassmorphic-ui/react/styles.css"
+
+export function App() {
+  return (
+    <GlassProvider theme="dark">
+      <GlassToastProvider>
+        <GlassCard variant="thick">
+          <GlassButton variant="filled">开始使用</GlassButton>
+        </GlassCard>
+      </GlassToastProvider>
+    </GlassProvider>
+  )
+}`}</Code>
       </Section>
+
+      <Section title="3. 接入要点">
+        <div className="guide-cards">
+          <GlassCard variant="regular" size="md">
+            <GlassText variant="label" tone="accent">01 · 独立样式</GlassText>
+            <h3 className="guide-card-title">无需依赖 Tailwind</h3>
+            <p className="guide-card-text"><code>@glassmorphic-ui/react/styles.css</code> 已内置全部标准 CSS 材质类；若项目使用 Tailwind v4，可额外导入 <code>@glassmorphic-ui/tailwind-plugin/css</code>。</p>
+          </GlassCard>
+          <GlassCard variant="regular" size="md">
+            <GlassText variant="label" tone="accent">02 · SSR 与 Portal</GlassText>
+            <h3 className="guide-card-title">浮层主题自动同步</h3>
+            <p className="guide-card-text">Modal、Sheet、Select、Dropdown、Tour、Toast 均通过 Portal 渲染并自动继承 Provider 状态；SSR 项目请将其置于客户端边界。</p>
+          </GlassCard>
+          <GlassCard variant="regular" size="md">
+            <GlassText variant="label" tone="accent">03 · 可靠降级</GlassText>
+            <h3 className="guide-card-title">默认响应系统偏好</h3>
+            <p className="guide-card-text">传入 <code>reduceTransparency</code> 可手动切换实色表面，同时自动遵循系统 <code>prefers-reduced-transparency</code> 与 <code>prefers-reduced-motion</code>。</p>
+          </GlassCard>
+        </div>
+      </Section>
+
+      <div className="hero-actions">
+        <GlassButton variant="filled" onClick={() => navigate('foundations')}>查看设计基础 →</GlassButton>
+        <GlassButton onClick={() => navigateComponent()}>浏览全部 {componentDocs.length} 个组件</GlassButton>
+      </div>
     </article>
   )
 }
 
 function Foundations() {
+  const [backdrop, setBackdrop] = useState<StageBackdrop>('vibrant')
+  const [localReduce, setLocalReduce] = useState(false)
+
+  const materials = [
+    { id: 'thin', blur: '12px', fill: '9%', usage: '轻量角标、浮标与辅助装饰层' },
+    { id: 'regular', blur: '20px', fill: '15%', usage: '默认内容卡片与常规容器' },
+    { id: 'thick', blur: '32px', fill: '23%', usage: '复杂背景上的正文阅读与浮层面板' },
+    { id: 'bar', blur: '24px', fill: '18%', usage: '顶栏、底栏与 Dock 快捷操作条' },
+    { id: 'solid', blur: 'None', fill: 'Solid', usage: '深层嵌套或降低透明度时的实色表面' },
+  ] as const
+
+  const colorTokens = [
+    { name: '--ink', label: '主文本', swatch: 'var(--ink)' },
+    { name: '--muted', label: '次文本', swatch: 'var(--muted)' },
+    { name: '--solid', label: '实色降级底', swatch: 'var(--solid)' },
+    { name: '--gm-control-accent', label: '交互强调色', swatch: 'var(--gm-control-accent)' },
+    { name: '--gm-feedback-info-ink', label: 'Info 语义', swatch: 'var(--gm-feedback-info-ink)' },
+    { name: '--gm-feedback-success-ink', label: 'Success 语义', swatch: 'var(--gm-feedback-success-ink)' },
+    { name: '--gm-feedback-warning-ink', label: 'Warning 语义', swatch: 'var(--gm-feedback-warning-ink)' },
+    { name: '--gm-feedback-danger-ink', label: 'Danger 语义', swatch: 'var(--gm-feedback-danger-ink)' },
+  ]
+
+  const radiiTokens = [
+    { name: '--gm-radius-sm', value: '8px', usage: '小徽章、按钮内元素' },
+    { name: '--gm-radius-md', value: '12px', usage: '输入框、下拉项、提示条' },
+    { name: '--gm-radius-lg', value: '16px', usage: '常规卡片、表格、菜单' },
+    { name: '--gm-radius-xl', value: '24px', usage: '模态框、抽屉、主视觉容器' },
+  ]
+
   return (
     <article className="doc-page">
-      <p className="eyebrow">设计基础</p>
+      <p className="eyebrow">FOUNDATIONS</p>
       <h1>以可读性约束玻璃感</h1>
-      <div className="demo-grid">
-        {(['thin', 'regular', 'thick', 'bar', 'solid'] as const).map((variant) => (
-          <GlassCard key={variant} variant={variant} className="demo-card">
-            <b>{variant}</b>
-            <span>{variant === 'solid' ? '透明度降级表面' : '语义材质层'}</span>
+      <p className="lead">玻璃效果必须服务于层级与可读性。通过五档标准材质、语义 Token 与降级边界，确保组件在明暗主题和复杂背景下都保持清晰。</p>
+
+      <Section title="五档材质层级">
+        <div className="demo-case-toolbar">
+          <div className="demo-stage-meta">
+            <span className="demo-stage-label">MATERIAL SCALE</span>
+            <GlassSwitch label="模拟降低透明度" size="sm" checked={localReduce} onCheckedChange={setLocalReduce} />
+          </div>
+          <div className="demo-stage-switch" role="group" aria-label="切换材质预览画布">
+            {STAGE_BACKDROPS.map((option) => (
+              <button key={option.id} type="button" aria-pressed={backdrop === option.id} onClick={() => setBackdrop(option.id)}>
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className={join('foundations-stage', `demo-stage-canvas-${backdrop}`, localReduce && 'gm-reduce-transparency')}>
+          <div className="card-variant-grid">
+            {materials.map((item) => (
+              <GlassCard key={item.id} variant={item.id} className="variant-card">
+                <div className="variant-card-head">
+                  <GlassText variant="label" tone="accent">{item.id}</GlassText>
+                  <GlassTag size="sm" tone={item.id === 'solid' ? 'neutral' : 'accent'}>
+                    {item.blur === 'None' ? '实色' : `Blur ${item.blur}`}
+                  </GlassTag>
+                </div>
+                <GlassText as="strong" variant="heading">gm-glass-{item.id}</GlassText>
+                <p>{item.usage}</p>
+                <dl>
+                  <div><dt>Blur</dt><dd>{item.blur}</dd></div>
+                  <div><dt>Fill Alpha</dt><dd>{item.fill}</dd></div>
+                </dl>
+              </GlassCard>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section title="语义设计 Token（实时跟随明暗主题）">
+        <div className="token-grid">
+          {colorTokens.map((token) => (
+            <div className="token-card" key={token.name}>
+              <span className="token-swatch" style={{ background: token.swatch }} aria-hidden="true" />
+              <div className="token-meta">
+                <b>{token.label}</b>
+                <code>{token.name}</code>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="radius-grid">
+          {radiiTokens.map((token) => (
+            <div className="radius-card" key={token.name}>
+              <span className="radius-box" style={{ borderRadius: token.value }} aria-hidden="true" />
+              <div className="token-meta">
+                <b>{token.value}</b>
+                <code>{token.name}</code>
+                <small>{token.usage}</small>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="自定义主题 Token">
+        <Code>{`/* 在项目全局样式中覆盖语义变量即可定制品牌色与圆角 */
+.gm-theme-light {
+  --gm-control-accent: #2563eb;
+  --gm-control-accent-fill: #bfdbfe;
+  --gm-control-accent-ink: #1e3a8a;
+}
+
+.gm-theme-dark {
+  --gm-control-accent: #60a5fa;
+  --gm-control-accent-fill: #93c5fd;
+  --gm-control-accent-ink: #0f172a;
+}`}</Code>
+      </Section>
+
+      <Section title="三条材质红线">
+        <div className="guide-cards">
+          <GlassCard variant="regular" size="md">
+            <GlassText variant="label" tone="accent">RULE 01</GlassText>
+            <h3 className="guide-card-title">玻璃最多嵌套两层</h3>
+            <p className="guide-card-text">多层叠加透明模糊会导致画面发灰、层次混浊，第三层起应切换为 <code>solid</code> 实色表面。</p>
           </GlassCard>
-        ))}
-      </div>
-      <Section title="材质规则">
-        <ul>
-          <li>玻璃最多嵌套两层；更深层级使用实色表面。</li>
-          <li>动画只改变 transform / opacity，不动画 backdrop-filter。</li>
-          <li>降低透明度时，组件以实色表面可靠降级。</li>
-        </ul>
+          <GlassCard variant="regular" size="md">
+            <GlassText variant="label" tone="accent">RULE 02</GlassText>
+            <h3 className="guide-card-title">禁止动画 backdrop-filter</h3>
+            <p className="guide-card-text">过渡动效仅操作 <code>transform</code> 与 <code>opacity</code>，避免每帧重算高斯模糊引发掉帧与闪烁。</p>
+          </GlassCard>
+          <GlassCard variant="regular" size="md">
+            <GlassText variant="label" tone="accent">RULE 03</GlassText>
+            <h3 className="guide-card-title">正文可读性优先</h3>
+            <p className="guide-card-text">不可控或高饱和背景上的长文与弹窗容器优先采用 <code>thick</code> 或 <code>solid</code>，并确保降透明时无损降级。</p>
+          </GlassCard>
+        </div>
       </Section>
     </article>
   )
@@ -1682,7 +800,10 @@ function App() {
                 ☰ 目录
               </button>
             )}
-            <button type="button" className="brand" onClick={() => navigate('home')} aria-label="Glassmorphic UI 首页">glassmorphic-ui</button>
+            <button type="button" className="brand" onClick={() => navigate('home')} aria-label="Glassmorphic UI 首页">
+              <img src="/brand/glassmorphic-ui-logo.svg" alt="" width={28} height={28} className="brand-logo" />
+              <span>glassmorphic-ui</span>
+            </button>
           </div>
           <div className="site-header-end">
             <nav aria-label="主导航">
@@ -1753,10 +874,13 @@ function App() {
           <main id="main-content" tabIndex={-1} className={route === 'home' ? 'home-main' : 'standalone-main'}>{page}</main>
         )}
 
-        <footer className="site-footer">
-          <span>Glassmorphic UI · React + TypeScript 动态玻璃组件库</span>
+        {/* <footer className="site-footer">
+          <span className="site-footer-brand">
+            <img src="/brand/glassmorphic-ui-logo.svg" alt="" width={20} height={20} className="site-footer-logo" />
+            Glassmorphic UI · React + TypeScript 动态玻璃组件库
+          </span>
           <span>支持亮暗主题、降低透明度与减少动效降级</span>
-        </footer>
+        </footer> */}
       </GlassToastProvider>
     </GlassProvider>
   )

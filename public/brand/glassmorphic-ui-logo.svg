@@ -1,0 +1,86 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Glassmorphic UI logo</title>
+  <desc>A refracted letter G formed inside layered translucent glass panels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="110" y1="80" x2="900" y2="950" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071126"/>
+      <stop offset="0.52" stop-color="#152B59"/>
+      <stop offset="1" stop-color="#4C3473"/>
+    </linearGradient>
+    <radialGradient id="cyanOrb" cx="0" cy="0" r="1" gradientTransform="translate(226 212) rotate(48) scale(390)">
+      <stop stop-color="#BFFEF4" stop-opacity="0.95"/>
+      <stop offset="0.27" stop-color="#66E5D7" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#66E5D7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetOrb" cx="0" cy="0" r="1" gradientTransform="translate(820 258) rotate(132) scale(430)">
+      <stop stop-color="#D8CCFF" stop-opacity="0.92"/>
+      <stop offset="0.3" stop-color="#8B6BFF" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#8B6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinkOrb" cx="0" cy="0" r="1" gradientTransform="translate(728 840) rotate(-125) scale(390)">
+      <stop stop-color="#FFD1E4" stop-opacity="0.8"/>
+      <stop offset="0.32" stop-color="#FF96C4" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#FF96C4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="298" y1="230" x2="740" y2="805" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0.3"/>
+      <stop offset="0.42" stop-color="#DAF9FF" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#B9A7FF" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="310" y1="244" x2="724" y2="790" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0.84"/>
+      <stop offset="0.28" stop-color="#CFFFF7" stop-opacity="0.36"/>
+      <stop offset="0.72" stop-color="#9B87FF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFD1E5" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="glyph" x1="330" y1="300" x2="700" y2="730" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6FFFF"/>
+      <stop offset="0.38" stop-color="#A9FFF2"/>
+      <stop offset="0.7" stop-color="#B7ABFF"/>
+      <stop offset="1" stop-color="#FFD0E4"/>
+    </linearGradient>
+    <filter id="shadow" x="160" y="130" width="740" height="780" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="38" stdDeviation="45" flood-color="#020716" flood-opacity="0.5"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="glyphGlow" x="230" y="220" width="560" height="590" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0.4 0 0 0 0.3  0 0.9 0 0 0.8  0 0 1 0 1  0 0 0 0.36 0" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="8" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.07"/></feComponentTransfer>
+    </filter>
+    <clipPath id="iconClip"><rect x="32" y="32" width="960" height="960" rx="228"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#iconClip)">
+    <rect x="32" y="32" width="960" height="960" rx="228" fill="url(#bg)"/>
+    <circle cx="222" cy="210" r="380" fill="url(#cyanOrb)"/>
+    <circle cx="826" cy="254" r="420" fill="url(#violetOrb)"/>
+    <circle cx="742" cy="856" r="390" fill="url(#pinkOrb)"/>
+    <path d="M44 760C222 622 297 614 452 672C608 730 730 682 991 480V1000H44V760Z" fill="#7ADFD6" fill-opacity="0.08"/>
+    <rect x="32" y="32" width="960" height="960" rx="228" filter="url(#noise)" opacity="0.55"/>
+
+    <g filter="url(#shadow)">
+      <rect x="261" y="220" width="520" height="598" rx="154" transform="rotate(-8 261 220)" fill="#FFFFFF" fill-opacity="0.055" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="3"/>
+      <rect x="244" y="225" width="536" height="588" rx="154" transform="rotate(6 244 225)" fill="#C4EFFF" fill-opacity="0.055" stroke="#DDFBFF" stroke-opacity="0.2" stroke-width="3"/>
+      <rect x="250" y="219" width="524" height="594" rx="154" fill="url(#glass)" stroke="url(#edge)" stroke-width="4"/>
+      <path d="M294 326C320 264 370 237 435 237H594" stroke="white" stroke-opacity="0.52" stroke-width="12" stroke-linecap="round"/>
+      <path d="M706 707C685 759 646 787 592 796" stroke="#FFDDF0" stroke-opacity="0.34" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="384" cy="318" rx="104" ry="74" fill="#DFFFFA" fill-opacity="0.08" filter="url(#soft)"/>
+    </g>
+
+    <g filter="url(#glyphGlow)">
+      <path d="M664 392C626 333 568 302 501 302C383 302 302 393 302 512C302 631 385 722 507 722C575 722 637 697 681 650V518H524" stroke="url(#glyph)" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M536 519H681V650" stroke="white" stroke-opacity="0.44" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="680" cy="650" r="18" fill="#FFD5E7"/>
+    <circle cx="680" cy="650" r="38" fill="#FF9BC8" fill-opacity="0.18"/>
+  </g>
+  <rect x="33.5" y="33.5" width="957" height="957" rx="226.5" stroke="white" stroke-opacity="0.2" stroke-width="3"/>
+</svg>

@@ -1,3 +1,5 @@
+'use client'
+
 import { forwardRef, type ElementType, type HTMLAttributes } from 'react'
 import { join } from '../utils/internal.js'
 

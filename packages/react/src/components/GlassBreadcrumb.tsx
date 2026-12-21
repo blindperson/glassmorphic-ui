@@ -1,3 +1,5 @@
+'use client'
+
 import { forwardRef, type MouseEvent, type ReactNode } from 'react'
 import { join } from '../utils/internal.js'
 

@@ -1,3 +1,5 @@
+'use client'
+
 import { GlassButton, GlassDivider, GlassSpace, GlassTag, GlassText } from '@glassmorphic-ui/react'
 import { DemoCase, type StageBackdrop } from './shared'
 

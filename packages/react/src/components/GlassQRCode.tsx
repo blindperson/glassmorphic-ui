@@ -1,3 +1,5 @@
+'use client'
+
 import { forwardRef, useMemo, type SVGAttributes } from 'react'
 import { join } from '../utils/internal.js'
 import { encodeQRMatrix, type QRLevel } from '../utils/qr-encode.js'

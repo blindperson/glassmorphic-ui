@@ -1,32 +1,64 @@
-# glassmorphic-ui · Component Docs
+# Glassmorphic UI
 
-面向 React 的动态玻璃材质组件库与组件文档站。文档站提供按类别浏览的组件入口、可运行 Demo、API、键盘 / ARIA / 降级说明，并保留 Playground 用于在主题、背景和透明度偏好下整体验证。
+面向 React 18+ / Next.js App Router 的动态玻璃材质 UI 组件库（TypeScript 严格模式）。不仅追求透明、模糊、环境取色与边缘高光，更把可读性、原生语义、键盘交互、响应式布局与透明度降级作为组件契约。
 
-> 项目阶段、已交付能力和下一步计划请看：[路线图](docs/roadmap.md)。
+> 项目演进阶段与路线图见：[`docs/roadmap.md`](docs/roadmap.md) · 贡献规范见：[`CONTRIBUTING.md`](CONTRIBUTING.md)
 
-## 启动
+## 特性亮点
+
+- **45 个公开 API（43 个组件 + 2 个 Hook）**：覆盖基础、布局、导航、表单、数据展示、反馈与浮层（含 `GlassCommandPalette`、`GlassSegmented`、`GlassPopover`/`GlassPopconfirm`、`GlassAvatar`、`GlassCollapse`、`GlassTable`、标准 ISO `GlassQRCode`、`GlassToastProvider` 等）。
+- **独立标准 CSS**：`@glassmorphic-ui/react/styles.css` 不强制依赖 Tailwind CSS；同时提供 `@glassmorphic-ui/tokens` 与 `@glassmorphic-ui/tailwind-plugin`（Tailwind v4 CSS-first）。
+- **Next.js App Router & SSR 就绪**：所有组件已声明 `'use client'` 与 `forwardRef`，Portal 浮层内置 `document` 守卫、滚动锁引用计数与明暗/降透明主题同步。
+- **默认无障碍与可靠降级**：全键盘操作、44px 触控基线、同时支持手动 `reduceTransparency` 与系统 `prefers-reduced-transparency` / `prefers-reduced-motion`。
+- **完整文档站（`apps/docs`）**：基于 Next.js 16 App Router（SSR/SSG），内置 `⌘K` 全局搜索、在线主题 Token 定制器（支持实时调参导出 CSS）、可切换预览画布与真实场景模板 `/showcase`。
+
+## 快速启动
 
 ```bash
 pnpm install
-pnpm docs:dev
+pnpm dev          # 启动文档站（Next.js App Router）
+pnpm check        # 运行 API-文档一致性校验、typecheck、Vitest 单测与全量构建
 ```
 
-浏览器打开 Vite 输出的本地地址（通常为 `http://localhost:5173`）。
+## 仓库结构
 
-## 构成
+```text
+glassmorphic-ui/
+├── apps/
+│   └── docs/                     # Next.js 16 App Router 文档站 (@glassmorphic-ui/docs)
+├── packages/
+│   ├── react/                    # React 组件包 (@glassmorphic-ui/react)
+│   │   ├── src/components/       # 单组件单文件实现
+│   │   ├── src/utils/            # 浮层定位、滚动锁、ISO QR 编码等内部工具
+│   │   ├── src/styles.css        # 独立组件样式入口
+│   │   └── test/                 # 按分类拆分的 Vitest 单元测试
+│   ├── tokens/                   # 语义设计 Token (@glassmorphic-ui/tokens)
+│   └── tailwind-plugin/          # Tailwind CSS v4 材质插件 (@glassmorphic-ui/tailwind-plugin)
+├── scripts/verify-docs.mjs       # 公开 API ↔ 文档 ↔ Demo ↔ 测试一致性防漂移校验
+├── docs/                         # 路线图与组件覆盖度分析
+└── .github/workflows/ci.yml      # GitHub Actions CI
+```
 
-- `packages/react/src/index.ts`：React 包的唯一公开导出面；文档 Demo 仅从该入口消费组件。
-- `packages/react/src/glass*.tsx`：`GlassProvider`、`GlassCard`、`GlassButton`、`GlassDock`、`GlassTabs`、`GlassInput`、`GlassTooltip`、`GlassModal`、`GlassSheet` 及类型实现。
-- `packages/tokens/tokens.css`：可独立导入的语义 Token 单一来源。
-- `packages/tailwind-plugin/glassmorphic.css`：Tailwind v4 CSS-first 插件，提供 `gm-glass-*` 与 `gm-glass-edge` 工具类及透明度降级。
-- `src/main.tsx`：Vite 文档站入口，包含 hash 路由、组件索引、逐组件 Live Demo / API / 无障碍内容和 Playground。
-- `src/styles.css`：文档站壳层样式；组件样式来自 React 包的 `styles.css`。
+## 在项目中使用
 
-> 根目录 `src/components/*` 是历史演示镜像，不是文档或发布 API 的来源。
+```tsx
+import { GlassButton, GlassCard, GlassProvider, GlassToastProvider } from '@glassmorphic-ui/react'
+import '@glassmorphic-ui/react/styles.css'
 
-## 在其他项目中使用 Token 与 Tailwind v4 插件
+export function App() {
+  return (
+    <GlassProvider theme="dark">
+      <GlassToastProvider>
+        <GlassCard variant="thick">
+          <GlassButton variant="filled">开始使用</GlassButton>
+        </GlassCard>
+      </GlassToastProvider>
+    </GlassProvider>
+  )
+}
+```
 
-安装发布后的两个包后，在应用的全局 CSS 中按以下顺序导入：
+### 配合 Tailwind CSS v4 插件（可选）
 
 ```css
 @import "tailwindcss";
@@ -34,35 +66,20 @@ pnpm docs:dev
 @import "@glassmorphic-ui/tailwind-plugin/css";
 ```
 
-之后即可使用 `gm-glass-thin`、`gm-glass-regular`、`gm-glass-thick`、`gm-glass-bar`、`gm-glass-solid` 与 `gm-glass-edge`。插件在 `prefers-reduced-transparency` 下自动降级；应用级别也可在 Provider 根节点添加 `gm-reduce-transparency`。
-
-## 已覆盖的降级
-
-- `prefers-reduced-transparency: reduce`：关闭 backdrop blur，改用实色表面。
-- `prefers-reduced-motion: reduce`：取消动画/过渡。
-- 小屏响应式布局。
-
-> 本版为 M1 基础组件交付，不是完整组件库。Tokens 与 Tailwind v4 CSS-first 插件已拆出为工作区包；下一阶段可补充测试、独立发布配置与更丰富的复合组件。
-
-## 开发质量检查
+## 常用脚本
 
 ```bash
-pnpm test       # Vitest + Testing Library：键盘、焦点、ARIA 与 Portal 生命周期
-pnpm typecheck  # TypeScript 检查
-pnpm docs:build # 先构建 @glassmorphic-ui/react，再构建文档站
-pnpm build      # docs:build 的兼容别名
-pnpm check      # 连续执行 typecheck、test、build
+pnpm dev           # 启动文档站开发服务器
+pnpm preview       # 启动文档站生产 SSR 服务（需先 build）
+pnpm verify:docs   # 校验公开 API、文档、Demo 与测试覆盖一致性
+pnpm typecheck     # 对 React 包与文档站运行 TypeScript 严格检查
+pnpm test          # 运行 Vitest 单元测试
+pnpm build         # 依次构建 @glassmorphic-ui/react 与 @glassmorphic-ui/docs
+pnpm check         # 依次执行 verify:docs、typecheck、test、build
 ```
 
-仓库使用 Changesets 记录将来的包版本变化。当前所有包都保持 `private: true`：工程具备发布布局，但不会自动发布 npm，也不会创建远程仓库。
+> 仓库使用 Changesets 管理版本；当前工作区包保持 `private: true`，在正式发布前由维护者确认放开。
 
-## React 组件包
+## License
 
-演示站通过工作区中的 `@glassmorphic-ui/react` 消费组件。发布后，应用可使用：
-
-```tsx
-import { GlassButton, GlassCard, GlassProvider } from "@glassmorphic-ui/react";
-import "@glassmorphic-ui/react/styles.css";
-```
-
-`react` 和 `react-dom` 是 peer dependencies。服务端渲染时 Modal/Sheet 不访问 `document`；它们仅在客户端打开后创建 Portal。仍建议将交互式 Overlay 放在客户端组件边界中。
+[MIT](./LICENSE)

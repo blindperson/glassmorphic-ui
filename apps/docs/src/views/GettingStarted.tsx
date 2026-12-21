@@ -1,9 +1,13 @@
+'use client'
+
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { GlassButton, GlassCard, GlassText } from '@glassmorphic-ui/react'
-import { componentDocs, navigate, navigateComponent } from '../data/components'
+import { componentDocs } from '../data/components'
 import { Code } from '../demos/shared'
 
 export function GettingStarted() {
+  const router = useRouter()
   const [pm, setPm] = useState<'pnpm' | 'npm' | 'yarn'>('pnpm')
   const installCmd = pm === 'pnpm'
     ? 'pnpm add @glassmorphic-ui/react'
@@ -20,7 +24,7 @@ export function GettingStarted() {
       <section className="doc-section">
         <h2>1. 安装组件包</h2>
         <div className="guide-toolbar">
-          <span className="demo-stage-note">支持 React 18+ 与 TypeScript 严格模式</span>
+          <span className="demo-stage-note">支持 React 18+、Next.js App Router 与 TypeScript 严格模式</span>
           <div className="demo-stage-switch" role="group" aria-label="选择包管理器">
             {(['pnpm', 'npm', 'yarn'] as const).map((tool) => (
               <button key={tool} type="button" aria-pressed={pm === tool} onClick={() => setPm(tool)}>
@@ -60,8 +64,8 @@ export function App() {
           </GlassCard>
           <GlassCard variant="regular" size="md">
             <GlassText variant="label" tone="accent">02 · SSR 与 Portal</GlassText>
-            <h3 className="guide-card-title">浮层主题自动同步</h3>
-            <p className="guide-card-text">Modal、Sheet、Select、Dropdown、Tour、Toast 均通过 Portal 渲染并自动继承 Provider 状态；SSR 项目请将其置于客户端边界。</p>
+            <h3 className="guide-card-title">内置 &apos;use client&apos; 与 SSR 防护</h3>
+            <p className="guide-card-text">组件包已声明 <code>&apos;use client&apos;</code>，Portal 浮层内置 <code>document</code> 守卫与主题同步，可直接用于 Next.js App Router。</p>
           </GlassCard>
           <GlassCard variant="regular" size="md">
             <GlassText variant="label" tone="accent">03 · 可靠降级</GlassText>
@@ -72,8 +76,8 @@ export function App() {
       </section>
 
       <div className="hero-actions">
-        <GlassButton variant="filled" onClick={() => navigate('foundations')}>查看设计基础 →</GlassButton>
-        <GlassButton onClick={() => navigateComponent()}>浏览全部 {componentDocs.length} 个组件</GlassButton>
+        <GlassButton variant="filled" onClick={() => router.push('/foundations')}>查看设计基础 →</GlassButton>
+        <GlassButton onClick={() => router.push('/components')}>浏览全部 {componentDocs.length} 个组件</GlassButton>
       </div>
     </article>
   )

@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import {
   GlassBreadcrumb,
@@ -451,8 +453,8 @@ export function BreadcrumbDemos({ backdrop }: { backdrop: StageBackdrop }) {
   const [depth, setDepth] = useState(allPath.length)
 
   const linkItems = [
-    { key: 'home', title: '首页', href: '#/home' },
-    { key: 'components', title: '组件', href: '#/components' },
+    { key: 'home', title: '首页', href: '/' },
+    { key: 'components', title: '组件', href: '/components' },
     { key: 'breadcrumb', title: 'GlassBreadcrumb' },
   ]
 
@@ -479,8 +481,8 @@ export function BreadcrumbDemos({ backdrop }: { backdrop: StageBackdrop }) {
         code={`import { GlassBreadcrumb, type GlassBreadcrumbItem } from "@glassmorphic-ui/react"
 
 const items: GlassBreadcrumbItem[] = [
-  { key: "home", title: "首页", href: "#/home" },
-  { key: "components", title: "组件", href: "#/components" },
+  { key: "home", title: "首页", href: "/" },
+  { key: "components", title: "组件", href: "/components" },
   { key: "breadcrumb", title: "GlassBreadcrumb" },
 ]
 

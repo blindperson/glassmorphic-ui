@@ -13,7 +13,7 @@ Glassmorphic UI 是一个基于 React 与 TypeScript 的玻璃拟态 UI 组件�
 - pnpm workspace
 - React 19；组件包的 peer dependency 支持 React 18+
 - TypeScript，严格模式
-- Vite
+- Next.js 16（App Router，文档站 SSR/SSG）
 - Tailwind CSS v4
 - Vitest、Testing Library、jsdom
 - Changesets
@@ -23,7 +23,7 @@ Glassmorphic UI 是一个基于 React 与 TypeScript 的玻璃拟态 UI 组件�
 ## 仓库结构
 
 - `packages/react/`：主要 React 组件包 `@glassmorphic-ui/react`
-  - `src/components/*.tsx`：单组件单文件实现（组件名即文件名）
+  - `src/components/*.tsx`：单组件单文件实现（组件名即文件名，已标记 `'use client'`）
   - `src/utils/`：内部共享工具（浮层定位、滚动锁、QR 编码等）
   - `src/index.ts`：公共导出入口
   - `src/styles.css`：组件独立样式入口
@@ -31,12 +31,12 @@ Glassmorphic UI 是一个基于 React 与 TypeScript 的玻璃拟态 UI 组件�
   - `dist/`：构建产物，不应手工编辑
 - `packages/tokens/tokens.css`：语义设计 Token
 - `packages/tailwind-plugin/glassmorphic.css`：Tailwind CSS v4 材质工具类
-- `apps/docs/`：独立文档演示站 `@glassmorphic-ui/docs`
-  - `src/data/components.ts`：组件元数据与 API 表格
-  - `src/pages/`：站点各页面（Home / GettingStarted / Foundations / Playground / Accessibility / ComponentPage）
+- `apps/docs/`：独立文档演示站 `@glassmorphic-ui/docs`（Next.js App Router）
+  - `src/app/`：App Router 路由（`layout.tsx`、`page.tsx`、`getting-started/`、`foundations/`、`components/`、`components/[id]/`、`playground/`、`accessibility/`、`globals.css`）
+  - `src/components/DocsShell.tsx`：站点壳子（Provider、顶栏、侧栏、移动抽屉、页脚与画布偏好上下文）
+  - `src/data/components.ts`：服务端安全的组件元数据与 API 表格
+  - `src/views/`：各页面视图组件
   - `src/demos/`：按分类拆分的组件 Live Demo 与示例代码
-  - `src/App.tsx`、`src/main.tsx`：站点壳子与入口
-  - `src/styles.css`：文档站样式，不是组件包公共样式
 - `docs/`：项目路线图与组件覆盖度分析文档
 - `package.json`：Monorepo 工作区根脚本
 

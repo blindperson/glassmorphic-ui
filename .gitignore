@@ -5,6 +5,10 @@ node_modules/
 # Build output
 dist/
 build/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
 
 # Local tooling / temp outputs
 .playwright-mcp/

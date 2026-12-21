@@ -1,4 +1,6 @@
-import { useState, type ReactNode } from 'react'
+'use client'
+
+import { useId, useState, type ReactNode } from 'react'
 
 export type StageBackdrop = 'checker' | 'plain' | 'vibrant'
 
@@ -46,8 +48,14 @@ export function DemoCase({
   code: string
 }) {
   const [showCode, setShowCode] = useState(false)
+  const caseId = `demo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   return (
-    <section className="demo-case">
+    <section
+      id={caseId}
+      data-toc-label={title}
+      data-toc-level="3"
+      className="demo-case"
+    >
       <div className={join('demo-case-preview', `demo-stage-canvas-${backdrop}`)}>
         {children}
       </div>

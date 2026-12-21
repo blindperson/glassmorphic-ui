@@ -1,3 +1,5 @@
+'use client'
+
 import { forwardRef, useId, useState, type CSSProperties, type InputHTMLAttributes, type ReactNode } from 'react'
 import { join } from '../utils/internal.js'
 

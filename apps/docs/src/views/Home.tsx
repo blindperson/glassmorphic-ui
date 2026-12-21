@@ -1,7 +1,12 @@
+'use client'
+
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { GlassButton, GlassCard, GlassText } from '@glassmorphic-ui/react'
-import { componentDocs, navigate, navigateComponent } from '../data/components'
+import { componentDocs, componentHref } from '../data/components'
 
 export function Home() {
+  const router = useRouter()
   return (
     <article className="home-page">
       <section className="home-hero">
@@ -15,11 +20,11 @@ export function Home() {
           </GlassText>
           <p className="lead">一套以可读性和无障碍为边界的动态玻璃组件库。真实透明、环境取色、边缘高光，并在不支持透明效果时可靠降级。</p>
           <div className="hero-actions">
-            <GlassButton variant="filled" size="lg" onClick={() => navigate('getting-started')}>开始使用 <span aria-hidden="true">→</span></GlassButton>
-            <GlassButton size="lg" onClick={() => navigateComponent()}>浏览组件</GlassButton>
+            <GlassButton variant="filled" size="lg" onClick={() => router.push('/getting-started')}>开始使用 <span aria-hidden="true">→</span></GlassButton>
+            <GlassButton size="lg" onClick={() => router.push('/components')}>浏览组件</GlassButton>
           </div>
           <div className="home-metrics">
-            <span><b>37</b> 公开 API</span>
+            <span><b>45</b> 公开 API</span>
             <span><b>5</b> 材质层级</span>
             <span><b>A11y</b> 默认内建</span>
           </div>
@@ -33,7 +38,7 @@ export function Home() {
             </div>
             <h2>Depth without<br />the weight.</h2>
             <p>环境色穿透表面，同时让正文保持清晰。</p>
-            <GlassButton variant="filled" onClick={() => navigateComponent()}>Explore components</GlassButton>
+            <GlassButton variant="filled" onClick={() => router.push('/components')}>Explore components</GlassButton>
           </GlassCard>
           <GlassCard variant="bar" className="floating-bar"><i /><span>Accessible fallback ready</span></GlassCard>
         </div>
@@ -49,13 +54,13 @@ export function Home() {
           <h2>从表面到完整交互</h2>
           <p>所有组件都在真实复杂背景中提供 Live Demo、API 和无障碍说明。</p>
         </div>
-        <GlassButton onClick={() => navigateComponent()}>查看全部组件</GlassButton>
+        <GlassButton onClick={() => router.push('/components')}>查看全部组件</GlassButton>
         <div className="home-component-strip">
           {componentDocs.filter((doc) => doc.id !== 'use-glass').slice(0, 6).map((doc) => (
-            <button key={doc.id} onClick={() => navigateComponent(doc.id)}>
+            <Link key={doc.id} href={componentHref(doc.id)}>
               <span>{doc.category}</span>
               <b>{doc.title}</b>
-            </button>
+            </Link>
           ))}
         </div>
       </section>

@@ -1,3 +1,5 @@
+'use client'
+
 import { forwardRef, useEffect, useState, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
 import { useGlass } from './GlassProvider.js'
 import { join } from '../utils/internal.js'

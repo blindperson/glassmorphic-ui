@@ -97,19 +97,19 @@ Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API 37 个（35 个�
 
 | 组件 | Ant Design | Glassmorphic UI | 状态 |
 |---|---|---|---|
-| Avatar 头像 | `Avatar` | — | ❌ |
-| Badge 徽标数 | `Badge` | `GlassBadge`（本期新增） | ✅ |
+| Avatar 头像 | `Avatar` | `GlassAvatar` / `GlassAvatarGroup` | ✅ |
+| Badge 徽标数 | `Badge` | `GlassBadge` | ✅ |
 | Calendar 日历 | `Calendar` | — | ❌ |
 | Card 卡片 | `Card` | `GlassCard` | ✅ |
 | Carousel 走马灯 | `Carousel` | — | ❌ |
-| Collapse 折叠面板 | `Collapse` | — | ❌ |
+| Collapse 折叠面板 | `Collapse` | `GlassCollapse` | ✅ |
 | Descriptions 描述列表 | `Descriptions` | — | ❌ |
-| Empty 空状态 | `Empty` | `GlassEmpty`（本期新增） | ✅ |
+| Empty 空状态 | `Empty` | `GlassEmpty` | ✅ |
 | Image 图片 | `Image` | — | ❌ |
 | List 列表 | `List` | `GlassList` | ✅ |
-| Popover 气泡卡片 | `Popover` | — | ❌ |
+| Popover 气泡卡片 | `Popover` | `GlassPopover` | ✅ |
 | QRCode 二维码 | `QRCode` | `GlassQRCode` | ✅ |
-| Segmented 分段控制器 | `Segmented` | — | ❌ |
+| Segmented 分段控制器 | `Segmented` | `GlassSegmented` | ✅ |
 | Statistic 统计数值 | `Statistic` | — | ❌ |
 | Table 表格 | `Table` | `GlassTable`（本期新增） | ✅ |
 | Tag 标签 | `Tag` | `GlassTag` | ✅ |
@@ -127,7 +127,7 @@ Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API 37 个（35 个�
 | Message 全局提示 | `Message` | `GlassToastProvider` / `useGlassToast` | ✅ |
 | Modal 对话框 | `Modal` | `GlassModal` | ✅ |
 | Notification 通知提醒框 | `Notification` | — | ❌ |
-| Popconfirm 气泡确认框 | `Popconfirm` | — | ❌ |
+| Popconfirm 气泡确认框 | `Popconfirm` | `GlassPopconfirm` | ✅ |
 | Progress 进度条 | `Progress` | `GlassProgress`（本期新增） | ✅ |
 | Result 结果 | `Result` | — | ❌ |
 | Skeleton 骨架屏 | `Skeleton` | `GlassSkeleton`（本期新增） | ✅ |

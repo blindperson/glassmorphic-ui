@@ -1,3 +1,5 @@
+'use client'
+
 // Foundation
 export { GlassProvider, useGlass } from './components/GlassProvider.js'
 export type { GlassProviderProps, GlassTheme, GlassVariant } from './components/GlassProvider.js'
@@ -29,10 +31,14 @@ export { GlassSteps } from './components/GlassSteps.js'
 export type { GlassStep, GlassStepsProps } from './components/GlassSteps.js'
 export { GlassBreadcrumb } from './components/GlassBreadcrumb.js'
 export type { GlassBreadcrumbItem, GlassBreadcrumbProps } from './components/GlassBreadcrumb.js'
+export { GlassSegmented } from './components/GlassSegmented.js'
+export type { GlassSegmentedOption, GlassSegmentedProps } from './components/GlassSegmented.js'
 
 // Form Controls
 export { GlassInput } from './components/GlassInput.js'
 export type { GlassInputProps } from './components/GlassInput.js'
+export { GlassTextarea } from './components/GlassTextarea.js'
+export type { GlassTextareaProps } from './components/GlassTextarea.js'
 export { GlassSwitch } from './components/GlassSwitch.js'
 export type { GlassSwitchProps } from './components/GlassSwitch.js'
 export { GlassCheckbox } from './components/GlassCheckbox.js'
@@ -49,6 +55,10 @@ export { GlassUpload } from './components/GlassUpload.js'
 export type { GlassUploadFile, GlassUploadProps } from './components/GlassUpload.js'
 
 // Data Display
+export { GlassAvatar, GlassAvatarGroup } from './components/GlassAvatar.js'
+export type { GlassAvatarGroupProps, GlassAvatarProps, GlassAvatarShape, GlassAvatarSize, GlassAvatarStatus } from './components/GlassAvatar.js'
+export { GlassCollapse } from './components/GlassCollapse.js'
+export type { GlassCollapseItem, GlassCollapseProps } from './components/GlassCollapse.js'
 export { GlassList } from './components/GlassList.js'
 export type { GlassListItem, GlassListProps } from './components/GlassList.js'
 export { GlassQRCode } from './components/GlassQRCode.js'
@@ -75,9 +85,15 @@ export type { GlassToastApi, GlassToastId, GlassToastInput, GlassToastPlacement,
 // Overlay
 export { GlassTooltip } from './components/GlassTooltip.js'
 export type { GlassTooltipPlacement, GlassTooltipProps } from './components/GlassTooltip.js'
+export { GlassPopover } from './components/GlassPopover.js'
+export type { GlassPopoverProps } from './components/GlassPopover.js'
+export { GlassPopconfirm } from './components/GlassPopconfirm.js'
+export type { GlassPopconfirmProps } from './components/GlassPopconfirm.js'
 export { GlassModal } from './components/GlassModal.js'
 export type { GlassModalProps } from './components/GlassModal.js'
 export { GlassSheet } from './components/GlassSheet.js'
 export type { GlassSheetProps } from './components/GlassSheet.js'
 export { GlassTour } from './components/GlassTour.js'
 export type { GlassTourProps, GlassTourStep } from './components/GlassTour.js'
+export { GlassCommandPalette } from './components/GlassCommandPalette.js'
+export type { GlassCommandItem, GlassCommandPaletteProps } from './components/GlassCommandPalette.js'

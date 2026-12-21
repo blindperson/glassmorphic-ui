@@ -11,8 +11,9 @@
     "preview": "pnpm --filter @glassmorphic-ui/docs preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify:docs": "node scripts/verify-docs.mjs",
     "typecheck": "pnpm --filter @glassmorphic-ui/react typecheck && pnpm --filter @glassmorphic-ui/docs typecheck",
-    "check": "pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm verify:docs && pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {
     "@glassmorphic-ui/react": "workspace:*",

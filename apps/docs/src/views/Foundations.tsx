@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 import { GlassCard, GlassSwitch, GlassTag, GlassText } from '@glassmorphic-ui/react'
 import { Code, STAGE_BACKDROPS, join, type StageBackdrop } from '../demos/shared'

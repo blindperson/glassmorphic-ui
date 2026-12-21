@@ -8,9 +8,10 @@
 |---|---|---:|---|
 | M0 | 材质配方验证 | ✅ 已完成 | 可调材质实验场、5 档玻璃、主题/背景/降级验证 |
 | M1 | 基础组件与交互 | ✅ 已完成 | Provider、Card、Button、Dock、Input、Tooltip、Modal、Tabs、Sheet |
-| M2 | 包工程化与质量门禁 | ✅ 已完成 | React 包、Tokens、Tailwind v4 插件、单测、Changesets、发布准备 |
-| M3 | 视觉回归与文档站 | ⏳ 下一步 | Playwright 截图基线、组件文档、CI 质量门禁 |
-| M4 | 控件扩展与发布准备 | ⏸ 待 M3 完成后决定 | Switch / Toast / Select、CI、npm 发布决策 |
+| M2 | 包工程化与质量门禁 | ✅ 已完成 | React 包、Tokens、Tailwind v4 插件、单测、Changesets、独立 CSS 样式 |
+| M3 | 文档站与 Monorepo 重构 | ✅ 已完成 | `apps/docs`（Next.js 16 App Router SSR/SSG）、一组件一文件、全组件 DemoCase 与画布切换器 |
+| M4 | 表单与数据组件扩展 | ✅ 已完成 | 35+ 组件 + 2 Hook、标准 ISO QR 编码器、`forwardRef`、RSC `'use client'` |
+| M5 | 能力深化、体验升级与发布闭环 | 🚧 进行中 | 方向 A（高频组件扩充）→ 方向 B（⌘K 与主题定制器）→ 方向 C（CI、视觉回归与发布准备） |
 
 ---
 
@@ -193,31 +194,38 @@ import "@glassmorphic-ui/react/styles.css";
 
 ---
 
-## M4 · 控件扩展与公开发布准备（进行中）
+## M5 · 能力深化、站点体验与工程闭环（进行中）
 
-基于与 Ant Design 的覆盖度对比（详见 [`docs/component-gap-analysis.md`](./component-gap-analysis.md)），已在本期提前落地以下组件：
+基于当前 35 个组件 + Next.js App Router 文档站基线，后续演进拆分为 **三个并行可追踪方向**，按 **A → B → C** 依次推进：
 
-| 组件 | 分类 | 状态 |
-|---|---|---|
-| `GlassSwitch` | 表单 | ✅ 已实现 |
-| `GlassCheckbox` | 表单 | ✅ 已实现 |
-| `GlassSelect` | 表单 | ✅ 已实现 |
+### 方向 A · 高频刚需组件扩充（✅ 已完成）
 
-M3 稳定后，下一阶段候选：
+补齐业务高频交互组件与玻璃美学特色组件，所有新组件统一满足 `'use client'`、`forwardRef`、明暗主题 + 降透明 + 减少动效、完整键盘与 ARIA、多场景 `DemoCase` 文档及单测覆盖：
 
-| 候选 | 价值 | 复杂度 | 建议顺序 |
-|---|---|---|---:|
-| `GlassRadio` | 补齐单选能力 | 低 | 1 |
-| `GlassSlider` | 数值输入补充 | 低 | 2 |
-| `GlassToast` | 常用反馈能力，需处理堆叠、自动关闭、`aria-live` | 中 | 3 |
-| `GlassAlert` / `GlassProgress` | 状态反馈 | 中 | 4 |
+| 组件 | 分类 | 核心能力 | 状态 |
+|---|---|---|---|
+| `GlassSegmented` | 导航 / 数据展示 | 分段控制器（液态玻璃胶囊选中态、roving tabindex、方向键切换、禁用项跳过、sm/md/lg/block） | ✅ 已完成 |
+| `GlassAvatar` / `GlassAvatarGroup` | 数据展示 | 头像与叠层头像组（图片失败自动降级首字母、圆/方形状、在线状态点、`max` 折叠 `+N`） | ✅ 已完成 |
+| `GlassPopover` | 浮层 | 交互式气泡卡片（Portal、主题同步、视口自适应定位、click/hover、Escape 与焦点恢复） | ✅ 已完成 |
+| `GlassPopconfirm` | 反馈 / 浮层 | 气泡二次确认框（基于 `GlassPopover`、确认/取消按钮、`danger`、`confirmLoading`） | ✅ 已完成 |
+| `GlassTextarea` | 表单 | 多行文本输入（复用 `GlassInput` 无障碍契约、字数统计 `showCount`、自适应高度 `autoResize`） | ✅ 已完成 |
+| `GlassCollapse` | 数据展示 | 折叠面板 / 手风琴（受控/非受控、`accordion`、键盘方向键与 Home/End、标准 region 语义） | ✅ 已完成 |
 
-### 可能的发布前工作
+后续组件候选池：
+- `GlassPagination`（从 `GlassTable` 抽离复用）、`GlassInputNumber`、`GlassRadioGroup` / `GlassCheckboxGroup`、`GlassSpin`、`GlassStatistic`、`GlassDescriptions`、`GlassDatePicker`。
 
-- GitHub Actions 或其他 CI 平台配置。
-- Playwright 多浏览器策略（在 Chromium 基线稳定后评估）。
-- LICENSE、贡献指南、版本策略、npm scope 可用性确认。
-- 将 `private: true` 改为可发布前，必须由项目负责人显式确认；本路线图不包含实际发布动作。
+### 方向 B · 文档站交互与视觉体验升级（✅ 已完成）
+
+- ✅ **`GlassCommandPalette`（`⌘K` 全局命令面板）**：已作为公开组件落地，并集成进 `apps/docs` 顶栏，支持任意页面 `⌘K` / `Ctrl+K` 快捷检索全部组件、文档页面、切换明暗主题、切换实色降级与打开定制器。
+- ✅ **在线主题 Token 实时定制器（Theme Customizer）**：基于自家 `GlassSheet` + `GlassSlider` + `GlassColorPicker` + `GlassSegmented` 实时调节强调色、环境饱和度、全局模糊半径与圆角体系，支持一键复制导出 CSS Token 代码。
+- ✅ **真实场景组合模板（`/showcase`）**：已上线 SaaS 控制台仪表盘与工作区设置中心两套完整交互模板，直观展示两层玻璃嵌套边界与 `thick`/`solid` 可读性实践。
+
+### 方向 C · 工程化质量门禁与开源发布闭环（✅ 核心落地）
+
+- ✅ **API ↔ 文档 ↔ 测试一致性校验脚本（`scripts/verify-docs.mjs`）**：已接入 `pnpm verify:docs` 与 `pnpm check`，自动校验 `packages/react/src/index.ts` 的全部公开导出均在文档数据、Live Demo 路由与单测文件中存在，防止遗漏或漂移。
+- ✅ **单元测试按分类拆分（`packages/react/test/`）**：已将原近千行单文件拆分为 `foundation` / `layout` / `navigation` / `form` / `data-display` / `feedback` / `toast` / `overlay` 8 个独立测试套件。
+- ✅ **CI 与开源发布文档**：已补齐 `.github/workflows/ci.yml`（Push/PR 自动运行 `pnpm check`）、`LICENSE`（MIT）、`CONTRIBUTING.md` 并同步更新 `README.md`；包配置保持 `private: true`，待维护者确认后再开放 npm 发布。
+- ⏳ **Playwright 视觉回归基线（`pnpm test:visual`）**：因当前环境浏览器 profile 占用，待人工在本地审阅 Chromium 桌面（1440px）与窄屏（375px）× Light / Dark / 降透明截图后固化基线。
 
 ---
 

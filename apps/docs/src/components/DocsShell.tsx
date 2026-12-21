@@ -19,6 +19,7 @@ import {
   type ComponentId,
 } from '../data/components'
 import { join, type StageBackdrop } from '../demos/shared'
+import { withBasePath } from '../lib/paths'
 import { DEFAULT_THEME_CONFIG, ThemeCustomizer, type ThemeCustomConfig } from './ThemeCustomizer'
 
 const BACKDROP_STORAGE_KEY = 'gm-docs-stage-backdrop'
@@ -235,7 +236,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
                 </button>
               )}
               <Link href="/" className="brand" aria-label="Glassmorphic UI 首页">
-                <img src="/brand/glassmorphic-ui-logo.svg" alt="" width={28} height={28} className="brand-logo" />
+                <img src={withBasePath('/brand/glassmorphic-ui-logo.svg')} alt="" width={28} height={28} className="brand-logo" />
                 <span>glassmorphic-ui</span>
               </Link>
             </div>
@@ -329,7 +330,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
 
           <footer className="site-footer">
             <span className="site-footer-brand">
-              <img src="/brand/glassmorphic-ui-logo.svg" alt="" width={20} height={20} className="site-footer-logo" />
+              <img src={withBasePath('/brand/glassmorphic-ui-logo.svg')} alt="" width={20} height={20} className="site-footer-logo" />
               Glassmorphic UI · React + TypeScript 动态玻璃组件库
             </span>
             <span>支持亮暗主题、降低透明度与减少动效降级</span>

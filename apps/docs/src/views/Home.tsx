@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { GlassButton, GlassCard, GlassText } from '@glassmorphic-ui/react'
 import { componentDocs, componentHref } from '../data/components'
+import { withBasePath } from '../lib/paths'
 
 export function Home() {
   const router = useRouter()
@@ -33,7 +34,7 @@ export function Home() {
           <GlassCard variant="thin" className="floating-card floating-card-back"><span>THIN SURFACE</span><b>Ambient layer</b></GlassCard>
           <GlassCard variant="thick" className="floating-card floating-card-main" edgeHighlight>
             <div className="floating-card-head">
-              <img src="/brand/glassmorphic-ui-logo.svg" alt="" width={40} height={40} className="floating-card-logo" />
+              <img src={withBasePath('/brand/glassmorphic-ui-logo.svg')} alt="" width={40} height={40} className="floating-card-logo" />
               <span>LIVE MATERIAL</span>
             </div>
             <h2>Depth without<br />the weight.</h2>

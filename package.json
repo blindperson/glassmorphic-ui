@@ -7,6 +7,7 @@
     "dev": "pnpm --filter @glassmorphic-ui/docs dev",
     "docs:dev": "pnpm --filter @glassmorphic-ui/docs dev",
     "docs:build": "pnpm --filter @glassmorphic-ui/react build && pnpm --filter @glassmorphic-ui/docs build",
+    "docs:export": "pnpm --filter @glassmorphic-ui/react build && STATIC_EXPORT=true pnpm --filter @glassmorphic-ui/docs build",
     "build": "pnpm docs:build",
     "preview": "pnpm --filter @glassmorphic-ui/docs preview",
     "test": "vitest run",

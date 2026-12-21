@@ -3,6 +3,8 @@ import { componentDocs } from '../../../data/components'
 import { ComponentPage } from '../../../views/ComponentPage'
 import { ComponentsIndex } from '../../../views/ComponentsIndex'
 
+export const dynamicParams = false
+
 type PageProps = {
   params: Promise<{ id: string }>
 }

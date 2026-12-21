@@ -16,6 +16,7 @@ import {
   useGlassToast,
 } from '@glassmorphic-ui/react'
 import { DemoCase, type StageBackdrop } from './shared'
+import { withBasePath } from '../lib/paths'
 
 export function SegmentedDemos({ backdrop }: { backdrop: StageBackdrop }) {
   const [view, setView] = useState('grid')
@@ -145,7 +146,7 @@ export function BasicAvatarDemo() {
           <GlassAvatar name="Bob Chen" size="md" status="busy" />
           <GlassAvatar name="Clara Wu" size="lg" status="away" />
           <GlassAvatar name="Design Team" shape="square" status="offline" />
-          <GlassAvatar src="/brand/glassmorphic-ui-logo-180.png" alt="Glassmorphic UI" size={48} shape="square" />
+          <GlassAvatar src={withBasePath('/brand/glassmorphic-ui-logo-180.png')} alt="Glassmorphic UI" size={48} shape="square" />
         </div>
       </DemoCase>
 

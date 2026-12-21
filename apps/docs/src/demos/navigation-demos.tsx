@@ -13,6 +13,7 @@ import {
   useGlassToast,
 } from '@glassmorphic-ui/react'
 import { DemoCase, type StageBackdrop } from './shared'
+import { withBasePath } from '../lib/paths'
 
 const tabs = [
   { id: 'one', label: '概览', panel: 'GlassTabs 支持受控 selectedKey 与非受控 defaultSelectedKey。' },
@@ -453,8 +454,8 @@ export function BreadcrumbDemos({ backdrop }: { backdrop: StageBackdrop }) {
   const [depth, setDepth] = useState(allPath.length)
 
   const linkItems = [
-    { key: 'home', title: '首页', href: '/' },
-    { key: 'components', title: '组件', href: '/components' },
+    { key: 'home', title: '首页', href: withBasePath('/') },
+    { key: 'components', title: '组件', href: withBasePath('/components') },
     { key: 'breadcrumb', title: 'GlassBreadcrumb' },
   ]
 

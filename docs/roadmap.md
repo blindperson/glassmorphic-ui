@@ -211,8 +211,25 @@ import "@glassmorphic-ui/react/styles.css";
 | `GlassTextarea` | 表单 | 多行文本输入（复用 `GlassInput` 无障碍契约、字数统计 `showCount`、自适应高度 `autoResize`） | ✅ 已完成 |
 | `GlassCollapse` | 数据展示 | 折叠面板 / 手风琴（受控/非受控、`accordion`、键盘方向键与 Home/End、标准 region 语义） | ✅ 已完成 |
 
-后续组件候选池：
-- `GlassPagination`（从 `GlassTable` 抽离复用）、`GlassInputNumber`、`GlassRadioGroup` / `GlassCheckboxGroup`、`GlassSpin`、`GlassStatistic`、`GlassDescriptions`、`GlassDatePicker`。
+后续组件扩充（第二批 · ✅ 已完成）：
+- ✅ `GlassPagination`（独立分页导航，支持省略号、每页条数切换、快速跳页与精简模式）
+- ✅ `GlassInputNumber`（数字步进输入框，支持定点精度、边界裁剪与键盘快捷键）
+- ✅ `GlassRadioGroup` / `GlassCheckboxGroup`（原生 `fieldset`/`legend` 成组管理 + 玻璃卡片选项）
+- ✅ `GlassSpin`（独立加载指示器与容器毛玻璃遮罩，支持防闪烁 `delay`）
+- ✅ `GlassStatistic`（仪表盘 KPI 指标卡，千分位格式化、趋势徽章与骨架加载态）
+- ✅ `GlassDescriptions`（`dl`/`dt`/`dd` 键值详情列表，支持多列跨列与带边框表格态）
+
+第三批进阶组件（✅ 已完成）：
+- ✅ `GlassDatePicker`（零依赖玻璃日历日期选择器，支持 Portal 视口自适应、日期范围限制、今天快捷跳转与 Escape 焦点恢复）
+- ✅ `GlassNotification`（富内容通知卡片，支持时间戳、操作区、倒计时进度条与四角 Portal 悬浮）
+- ✅ `GlassTimeline`（语义 `ol`/`li` 时间轴，支持状态色节点、交替布局与进行中状态）
+- ✅ `GlassResult`（高可读状态结果页，内置 `success`/`info`/`warning`/`error`/`404`/`403`/`500`）
+- ✅ `GlassImage`（玻璃画框与全屏缩放/旋转灯箱预览，支持加载失败回退）
+- ✅ `GlassFloatButton` / `GlassFloatButtonGroup`（悬浮按钮与四方向可折叠工具组）
+
+文档站体验深化（✅ 已完成）：
+- ✅ `/showcase` SaaS 控制台已升级使用 `GlassStatistic`、`GlassDescriptions`、`GlassSpin` 与 `GlassTimeline`
+- ✅ 核心组件页已新增「交互属性调节（Props Playground）」面板，支持实时切换 Props 并同步生成可复制 TSX 代码
 
 ### 方向 B · 文档站交互与视觉体验升级（✅ 已完成）
 
@@ -225,7 +242,7 @@ import "@glassmorphic-ui/react/styles.css";
 - ✅ **API ↔ 文档 ↔ 测试一致性校验脚本（`scripts/verify-docs.mjs`）**：已接入 `pnpm verify:docs` 与 `pnpm check`，自动校验 `packages/react/src/index.ts` 的全部公开导出均在文档数据、Live Demo 路由与单测文件中存在，防止遗漏或漂移。
 - ✅ **单元测试按分类拆分（`packages/react/test/`）**：已将原近千行单文件拆分为 `foundation` / `layout` / `navigation` / `form` / `data-display` / `feedback` / `toast` / `overlay` 8 个独立测试套件。
 - ✅ **CI 与开源发布文档**：已补齐 `.github/workflows/ci.yml`（Push/PR 自动运行 `pnpm check`）、`LICENSE`（MIT）、`CONTRIBUTING.md` 并同步更新 `README.md`；包配置保持 `private: true`，待维护者确认后再开放 npm 发布。
-- ⏳ **Playwright 视觉回归基线（`pnpm test:visual`）**：因当前环境浏览器 profile 占用，待人工在本地审阅 Chromium 桌面（1440px）与窄屏（375px）× Light / Dark / 降透明截图后固化基线。
+- ✅ **`agent-browser` 自动化视觉与布局巡检（`pnpm audit:visual` / `scripts/visual-audit.mjs`）**：自动在本地静态导出产物上遍历桌面 `1440×900`（Dark / Light / ThemeCustomizer 实时强调色覆写）与移动端 `375×812`、`320×568`，断言 0 控制台报错、0 横向滚动溢出与顶栏高度合规并输出截图。
 
 ---
 

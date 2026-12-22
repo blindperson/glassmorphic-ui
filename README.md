@@ -2,15 +2,38 @@
 
 面向 React 18+ / Next.js App Router 的动态玻璃材质 UI 组件库（TypeScript 严格模式）。不仅追求透明、模糊、环境取色与边缘高光，更把可读性、原生语义、键盘交互、响应式布局与透明度降级作为组件契约。
 
-> 项目演进阶段与路线图见：[`docs/roadmap.md`](docs/roadmap.md) · 贡献规范见：[`CONTRIBUTING.md`](CONTRIBUTING.md)
+- 在线文档与交互预览：**[https://blindperson.github.io/glassmorphic-ui/](https://blindperson.github.io/glassmorphic-ui/)**
+- 演进路线图：[`docs/roadmap.md`](docs/roadmap.md) · 组件覆盖度：[`docs/component-gap-analysis.md`](docs/component-gap-analysis.md) · 贡献规范：[`CONTRIBUTING.md`](CONTRIBUTING.md)
+
+## 界面预览与使用案例
+
+### 首页概览（深色动态玻璃材质）
+
+![Glassmorphic UI 首页概览](docs/screenshots/home-dark.png)
+
+### 真实场景模板 · SaaS 控制台（`/showcase`）
+
+> 组合使用 `GlassStatistic`、`GlassAlert`、`GlassAvatarGroup`、`GlassPopconfirm`、`GlassProgress`、`GlassTable`、`GlassDescriptions`、`GlassSpin` 与 `GlassTimeline`，示范“最多两层玻璃嵌套”与高对比阅读衬底。
+
+![SaaS 控制台场景模板](docs/screenshots/showcase-dashboard.png)
+
+### 组件文档、多主题与实时定制
+
+| 深色模式组件文档（侧栏检索 · 画布切换 · 右侧固定目录） | 浅色模式组件文档（Light 主题自适应高对比） |
+| --- | --- |
+| ![深色模式组件文档](docs/screenshots/component-docs-dark.png) | ![浅色模式组件文档](docs/screenshots/component-docs-light.png) |
+
+| 在线主题 Token 定制器（实时换肤 · 一键导出 CSS） | 交互属性调节面板（实时调参生成 TSX · 右下角返回顶部） |
+| --- | --- |
+| ![在线主题 Token 定制器](docs/screenshots/theme-customizer.png) | ![交互属性调节面板](docs/screenshots/props-playground.png) |
 
 ## 特性亮点
 
-- **45 个公开 API（43 个组件 + 2 个 Hook）**：覆盖基础、布局、导航、表单、数据展示、反馈与浮层（含 `GlassCommandPalette`、`GlassSegmented`、`GlassPopover`/`GlassPopconfirm`、`GlassAvatar`、`GlassCollapse`、`GlassTable`、标准 ISO `GlassQRCode`、`GlassToastProvider` 等）。
+- **59 个公开 API（57 个组件 + 2 个 Hook，覆盖 54 个组件文档页与 224 个可交互 Live Demo）**：覆盖基础、布局、导航、表单、数据展示、反馈与浮层（含 `GlassCommandPalette`、`GlassDatePicker`、`GlassPagination`、`GlassInputNumber`、`GlassStatistic`、`GlassDescriptions`、`GlassTimeline`、`GlassImage`、`GlassResult`、`GlassNotification`、`GlassFloatButton`、`GlassSegmented`、`GlassPopover`/`GlassPopconfirm`、`GlassAvatar`、`GlassCollapse`、`GlassTable`、零依赖标准 ISO `GlassQRCode`、`GlassToastProvider` 等）。
 - **独立标准 CSS**：`@glassmorphic-ui/react/styles.css` 不强制依赖 Tailwind CSS；同时提供 `@glassmorphic-ui/tokens` 与 `@glassmorphic-ui/tailwind-plugin`（Tailwind v4 CSS-first）。
-- **Next.js App Router & SSR 就绪**：所有组件已声明 `'use client'` 与 `forwardRef`，Portal 浮层内置 `document` 守卫、滚动锁引用计数与明暗/降透明主题同步。
+- **Next.js App Router & SSR 就绪**：所有组件均声明 `'use client'` 与 `forwardRef`，Portal 浮层内置 `document` 守卫、滚动锁引用计数与明暗/降透明主题同步。
 - **默认无障碍与可靠降级**：全键盘操作、44px 触控基线、同时支持手动 `reduceTransparency` 与系统 `prefers-reduced-transparency` / `prefers-reduced-motion`。
-- **完整文档站（`apps/docs`）**：基于 Next.js 16 App Router（SSR/SSG），内置 `⌘K` 全局搜索、在线主题 Token 定制器（支持实时调参导出 CSS）、可切换预览画布与真实场景模板 `/showcase`。
+- **完整文档站（`apps/docs`）**：基于 Next.js 16 App Router（支持 SSR 与静态导出），内置 `⌘K` 全局命令面板、在线主题 Token 定制器、核心组件交互属性调节面板、可切换预览画布（透明棋盘格 / 业务纯底 / 复杂彩底）与真实场景模板 `/showcase`。
 
 ## 快速启动
 
@@ -34,15 +57,26 @@ glassmorphic-ui/
 │   │   └── test/                 # 按分类拆分的 Vitest 单元测试
 │   ├── tokens/                   # 语义设计 Token (@glassmorphic-ui/tokens)
 │   └── tailwind-plugin/          # Tailwind CSS v4 材质插件 (@glassmorphic-ui/tailwind-plugin)
-├── scripts/verify-docs.mjs       # 公开 API ↔ 文档 ↔ Demo ↔ 测试一致性防漂移校验
-├── docs/                         # 路线图与组件覆盖度分析
-└── .github/workflows/ci.yml      # GitHub Actions CI
+├── scripts/
+│   ├── verify-docs.mjs           # 公开 API ↔ 文档 ↔ Demo ↔ 测试一致性防漂移校验
+│   └── visual-audit.mjs          # 基于 agent-browser 的桌面/移动端自动化视觉巡检
+├── docs/
+│   ├── screenshots/              # README 展示截图
+│   ├── roadmap.md                # 项目路线图
+│   └── component-gap-analysis.md # 组件覆盖度分析
+└── .github/workflows/            # CI 质量门禁与 GitHub Pages 自动部署
 ```
 
 ## 在项目中使用
 
 ```tsx
-import { GlassButton, GlassCard, GlassProvider, GlassToastProvider } from '@glassmorphic-ui/react'
+import {
+  GlassButton,
+  GlassCard,
+  GlassProvider,
+  GlassStatistic,
+  GlassToastProvider,
+} from '@glassmorphic-ui/react'
 import '@glassmorphic-ui/react/styles.css'
 
 export function App() {
@@ -50,6 +84,13 @@ export function App() {
     <GlassProvider theme="dark">
       <GlassToastProvider>
         <GlassCard variant="thick">
+          <GlassStatistic
+            title="活跃节点"
+            value="24 / 24"
+            trend="up"
+            trendLabel="99.98% SLA"
+            variant="plain"
+          />
           <GlassButton variant="filled">开始使用</GlassButton>
         </GlassCard>
       </GlassToastProvider>
@@ -71,11 +112,13 @@ export function App() {
 ```bash
 pnpm dev           # 启动文档站开发服务器
 pnpm preview       # 启动文档站生产 SSR 服务（需先 build）
+pnpm docs:export   # 生成静态导出产物（apps/docs/out/）
 pnpm verify:docs   # 校验公开 API、文档、Demo 与测试覆盖一致性
 pnpm typecheck     # 对 React 包与文档站运行 TypeScript 严格检查
 pnpm test          # 运行 Vitest 单元测试
 pnpm build         # 依次构建 @glassmorphic-ui/react 与 @glassmorphic-ui/docs
 pnpm check         # 依次执行 verify:docs、typecheck、test、build
+pnpm audit:visual  # 使用 agent-browser 执行桌面/移动端视觉与布局巡检
 ```
 
 > 仓库使用 Changesets 管理版本；当前工作区包保持 `private: true`，在正式发布前由维护者确认放开。

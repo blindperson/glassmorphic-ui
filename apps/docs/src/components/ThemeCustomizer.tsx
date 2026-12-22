@@ -50,11 +50,11 @@ export function applyThemeConfigToRoot(config: ThemeCustomConfig) {
   const root = document.documentElement
   const isDefaultAccent = config.accent.toLowerCase() === DEFAULT_THEME_CONFIG.accent
   if (isDefaultAccent) {
-    root.style.removeProperty('--gm-control-accent')
-    root.style.removeProperty('--gm-control-accent-fill')
+    root.style.removeProperty('--gm-accent-override')
+    root.style.removeProperty('--gm-accent-fill-override')
   } else {
-    root.style.setProperty('--gm-control-accent', config.accent)
-    root.style.setProperty('--gm-control-accent-fill', config.accent)
+    root.style.setProperty('--gm-accent-override', config.accent)
+    root.style.setProperty('--gm-accent-fill-override', config.accent)
   }
 
   if (config.saturate === DEFAULT_THEME_CONFIG.saturate) {
@@ -103,6 +103,8 @@ export function ThemeCustomizer({
   const cssOutput = useMemo(() => {
     const lines: string[] = [':root {']
     const [sm, md, lg, xl] = RADIUS_SCALES[config.radius]
+    lines.push(`  --gm-accent-override: ${config.accent};`)
+    lines.push(`  --gm-accent-fill-override: ${config.accent};`)
     lines.push(`  --gm-saturate: ${config.saturate}%;`)
     if (config.useCustomBlur) {
       lines.push(`  --gm-custom-blur: ${config.blur}px;`)
@@ -111,11 +113,6 @@ export function ThemeCustomizer({
     lines.push(`  --gm-radius-md: ${md};`)
     lines.push(`  --gm-radius-lg: ${lg};`)
     lines.push(`  --gm-radius-xl: ${xl};`)
-    lines.push('}')
-    lines.push('')
-    lines.push('.gm-theme-light, .gm-theme-dark {')
-    lines.push(`  --gm-control-accent: ${config.accent};`)
-    lines.push(`  --gm-control-accent-fill: ${config.accent};`)
     lines.push('}')
     return lines.join('\n')
   }, [config])
@@ -150,7 +147,7 @@ export function ThemeCustomizer({
             size="sm"
             block
             ariaLabel="快捷强调色预设"
-            value={ACCENT_PRESETS.some((p) => p.value === config.accent) ? config.accent : ''}
+            value={ACCENT_PRESETS.find((p) => p.value.toLowerCase() === config.accent.toLowerCase())?.value ?? ''}
             onChange={(val) => onChange({ ...config, accent: val })}
             options={ACCENT_PRESETS}
           />

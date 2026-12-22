@@ -10,8 +10,8 @@
 | 品牌 Hero + 标语 + CTA | 有 | 有 | ✅ |
 | 数据指标展示 | 无 | 有（组件数 / 材质层级 / A11y） | ✅ |
 | 赞助商 / 合作伙伴 Logo | 有 | 无 | ❌ |
-| 主题定制器 + 多种风格预设 + 实时预览 | 有 | light/dark、3 种背景与降低透明度实时预览；缺 Token 级编辑 | 🟡 |
-| 组件能力展示区 | 丰富（Dropdown、Steps、Progress、QRCode、表单等） | 首页为精选入口，完整 24 API 目录位于组件页 | 🟡 |
+| 主题定制器 + 多种风格预设 + 实时预览 | 有 | 已上线在线 `ThemeCustomizer`（强调色、饱和度、模糊半径、圆角实时调节与 CSS 导出）+ `⌘K` 全局命令面板 + 3 种预览画布与明暗/降透明切换 | ✅ |
+| 组件能力展示区 | 丰富（Dropdown、Steps、Progress、QRCode、表单等） | 首页精选 + `/showcase` 真实场景模板 + 54 个组件页（59 个公开 API）多场景 DemoCase + 交互属性调节面板 | ✅ |
 | 设计语言 / 生态资源入口 | 有 | 已有设计基础入口，缺生态资源专区 | 🟡 |
 | 组件搜索 | 有 | 侧栏支持输入、标题/描述过滤、清空与空态 | ✅ |
 | 多语言切换 | 有 | 无 | ❌ |
@@ -19,7 +19,7 @@
 
 ## 二、组件覆盖度总览
 
-Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API 37 个（35 个组件 + 2 个 Hook；`GlassProvider` 按基础设施不计入 UI 组件统计时则为 34 + 2；Tag 在 Ant 分类对照中跨 General / Data Display 复用）。
+Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API **59 个**（57 个组件 + 2 个 Hook，对应 54 个组件文档页）。
 
 | Ant Design 分类 | Ant Design 数量 | Glassmorphic UI 已有 | 覆盖率 |
 |---|---:|---:|---:|
@@ -41,7 +41,7 @@ Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API 37 个（35 个�
 | 组件 | Ant Design | Glassmorphic UI | 状态 |
 |---|---|---|---|
 | Button 按钮 | `Button` | `GlassButton` | ✅ |
-| FloatButton 悬浮按钮 | `FloatButton` | — | ❌ |
+| FloatButton 悬浮按钮 | `FloatButton` | `GlassFloatButton` / `GlassFloatButtonGroup` | ✅ |
 | Icon 图标 | `Icon` | — | ❌ |
 | Typography 排版 | `Typography` | `GlassText` | ✅ |
 
@@ -65,7 +65,7 @@ Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API 37 个（35 个�
 | Breadcrumb 面包屑 | `Breadcrumb` | `GlassBreadcrumb` | ✅ |
 | Dropdown 下拉菜单 | `Dropdown` | `GlassDropdown` | ✅ |
 | Menu 导航菜单 | `Menu` | `GlassMenu` | ✅ |
-| Pagination 分页 | `Pagination` | — | ❌ |
+| Pagination 分页 | `Pagination` | `GlassPagination` | ✅ |
 | Steps 步骤条 | `Steps` | `GlassSteps` | ✅ |
 | Tabs 标签页 | `Tabs` | `GlassTabs` | ✅ |
 | （特色）快捷操作栏 | — | `GlassDock` | ✅ |
@@ -78,10 +78,10 @@ Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API 37 个（35 个�
 | Cascader 级联选择 | `Cascader` | — | ❌ |
 | Checkbox 多选框 | `Checkbox` | `GlassCheckbox`（本期新增） | ✅ |
 | ColorPicker 颜色选择器 | `ColorPicker` | `GlassColorPicker` | ✅ |
-| DatePicker 日期选择框 | `DatePicker` | — | ❌ |
+| DatePicker 日期选择框 | `DatePicker` | `GlassDatePicker` | ✅ |
 | Form 表单 | `Form` | — | ❌ |
 | Input 输入框 | `Input` | `GlassInput` | ✅ |
-| InputNumber 数字输入框 | `InputNumber` | — | ❌ |
+| InputNumber 数字输入框 | `InputNumber` | `GlassInputNumber` | ✅ |
 | Mentions 提及 | `Mentions` | — | ❌ |
 | Radio 单选框 | `Radio` | `GlassRadio`（本期新增） | ✅ |
 | Rate 评分 | `Rate` | — | ❌ |
@@ -103,17 +103,17 @@ Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API 37 个（35 个�
 | Card 卡片 | `Card` | `GlassCard` | ✅ |
 | Carousel 走马灯 | `Carousel` | — | ❌ |
 | Collapse 折叠面板 | `Collapse` | `GlassCollapse` | ✅ |
-| Descriptions 描述列表 | `Descriptions` | — | ❌ |
+| Descriptions 描述列表 | `Descriptions` | `GlassDescriptions` | ✅ |
 | Empty 空状态 | `Empty` | `GlassEmpty` | ✅ |
-| Image 图片 | `Image` | — | ❌ |
+| Image 图片 | `Image` | `GlassImage` | ✅ |
 | List 列表 | `List` | `GlassList` | ✅ |
 | Popover 气泡卡片 | `Popover` | `GlassPopover` | ✅ |
 | QRCode 二维码 | `QRCode` | `GlassQRCode` | ✅ |
 | Segmented 分段控制器 | `Segmented` | `GlassSegmented` | ✅ |
-| Statistic 统计数值 | `Statistic` | — | ❌ |
+| Statistic 统计数值 | `Statistic` | `GlassStatistic` | ✅ |
 | Table 表格 | `Table` | `GlassTable`（本期新增） | ✅ |
 | Tag 标签 | `Tag` | `GlassTag` | ✅ |
-| Timeline 时间轴 | `Timeline` | — | ❌ |
+| Timeline 时间轴 | `Timeline` | `GlassTimeline` | ✅ |
 | Tooltip 文字提示 | `Tooltip` | `GlassTooltip` | ✅ |
 | Tour 漫游式引导 | `Tour` | `GlassTour` | ✅ |
 | Tree 树形控件 | `Tree` | — | ❌ |
@@ -126,12 +126,12 @@ Ant Design 组件约 70+ 个，Glassmorphic UI 当前公开 API 37 个（35 个�
 | Drawer 抽屉 | `Drawer` | `GlassSheet`（右侧/底部面板） | ✅ |
 | Message 全局提示 | `Message` | `GlassToastProvider` / `useGlassToast` | ✅ |
 | Modal 对话框 | `Modal` | `GlassModal` | ✅ |
-| Notification 通知提醒框 | `Notification` | — | ❌ |
+| Notification 通知提醒框 | `Notification` | `GlassNotification` | ✅ |
 | Popconfirm 气泡确认框 | `Popconfirm` | `GlassPopconfirm` | ✅ |
 | Progress 进度条 | `Progress` | `GlassProgress`（本期新增） | ✅ |
-| Result 结果 | `Result` | — | ❌ |
+| Result 结果 | `Result` | `GlassResult` | ✅ |
 | Skeleton 骨架屏 | `Skeleton` | `GlassSkeleton`（本期新增） | ✅ |
-| Spin 加载中 | `Spin` | — | ❌ |
+| Spin 加载中 | `Spin` | `GlassSpin` | ✅ |
 | Watermark 水印 | `Watermark` | `GlassWatermark` | ✅ |
 
 ### 其他 Other

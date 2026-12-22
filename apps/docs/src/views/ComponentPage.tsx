@@ -10,6 +10,7 @@ import {
 } from '../data/components'
 import { useDocsBackdrop } from '../components/DocsShell'
 import { PageToc } from '../components/PageToc'
+import { hasPropsPlayground, PropsPlayground } from '../components/PropsPlayground'
 import { STAGE_BACKDROPS, type StageBackdrop } from '../demos/shared'
 import {
   ButtonDemos,
@@ -58,6 +59,21 @@ import {
   SegmentedDemos,
   TextareaDemos,
 } from '../demos/direction-a-demos'
+import {
+  DescriptionsDemos,
+  InputNumberDemos,
+  PaginationDemos,
+  SpinDemos,
+  StatisticDemos,
+} from '../demos/batch-b-demos'
+import {
+  DatePickerDemos,
+  FloatButtonDemos,
+  ImageDemos,
+  NotificationDemos,
+  ResultDemos,
+  TimelineDemos,
+} from '../demos/batch-c-demos'
 
 function ComponentDemos({ id, backdrop }: { id: ComponentId; backdrop: StageBackdrop }) {
   if (id === 'use-glass') return <UseGlassDemos backdrop={backdrop} />
@@ -75,7 +91,11 @@ function ComponentDemos({ id, backdrop }: { id: ComponentId; backdrop: StageBack
   if (id === 'steps') return <StepsDemos backdrop={backdrop} />
   if (id === 'breadcrumb') return <BreadcrumbDemos backdrop={backdrop} />
   if (id === 'segmented') return <SegmentedDemos backdrop={backdrop} />
+  if (id === 'pagination') return <PaginationDemos backdrop={backdrop} />
+  if (id === 'float-button') return <FloatButtonDemos backdrop={backdrop} />
   if (id === 'input') return <InputDemos backdrop={backdrop} />
+  if (id === 'input-number') return <InputNumberDemos backdrop={backdrop} />
+  if (id === 'date-picker') return <DatePickerDemos backdrop={backdrop} />
   if (id === 'textarea') return <TextareaDemos backdrop={backdrop} />
   if (id === 'switch') return <SwitchDemos backdrop={backdrop} />
   if (id === 'checkbox') return <CheckboxDemos backdrop={backdrop} />
@@ -93,8 +113,15 @@ function ComponentDemos({ id, backdrop }: { id: ComponentId; backdrop: StageBack
   if (id === 'empty') return <EmptyDemos backdrop={backdrop} />
   if (id === 'skeleton') return <SkeletonDemos backdrop={backdrop} />
   if (id === 'table') return <TableDemos backdrop={backdrop} />
+  if (id === 'statistic') return <StatisticDemos backdrop={backdrop} />
+  if (id === 'descriptions') return <DescriptionsDemos backdrop={backdrop} />
+  if (id === 'timeline') return <TimelineDemos backdrop={backdrop} />
+  if (id === 'image') return <ImageDemos backdrop={backdrop} />
   if (id === 'alert') return <AlertDemos backdrop={backdrop} />
   if (id === 'progress') return <ProgressDemos backdrop={backdrop} />
+  if (id === 'spin') return <SpinDemos backdrop={backdrop} />
+  if (id === 'notification') return <NotificationDemos backdrop={backdrop} />
+  if (id === 'result') return <ResultDemos backdrop={backdrop} />
   if (id === 'toast') return <ToastDemos backdrop={backdrop} />
   if (id === 'tooltip') return <TooltipDemos backdrop={backdrop} />
   if (id === 'popover') return <PopoverDemos backdrop={backdrop} />
@@ -143,6 +170,13 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
           </div>
           <ComponentDemos key={doc.id} id={doc.id} backdrop={backdrop} />
         </section>
+
+        {hasPropsPlayground(doc.id) && (
+          <section id="props-playground" data-toc-label="交互属性调节" data-toc-level="2" className="doc-section">
+            <h2>交互属性调节</h2>
+            <PropsPlayground key={doc.id} id={doc.id} backdrop={backdrop} />
+          </section>
+        )}
 
         <section id="api" data-toc-label="API 属性" data-toc-level="2" className="doc-section">
           <h2>API</h2>

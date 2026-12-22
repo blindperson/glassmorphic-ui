@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
   GlassCommandPalette,
+  GlassFloatButton,
   GlassProvider,
   GlassSheet,
   GlassToastProvider,
@@ -124,6 +125,19 @@ export function DocsShell({ children }: { children: ReactNode }) {
   const [customizerOpen, setCustomizerOpen] = useState(false)
   const [themeConfig, setThemeConfig] = useState<ThemeCustomConfig>(DEFAULT_THEME_CONFIG)
   const [searchQuery, setSearchQuery] = useState('')
+  const [showBackTop, setShowBackTop] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setShowBackTop(window.scrollY > 240)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const scrollToTop = () => {
+    const prefersReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' })
+  }
 
   const isHome = pathname === '/'
   const isComponentArea = pathname === '/components' || pathname.startsWith('/components/')
@@ -232,7 +246,8 @@ export function DocsShell({ children }: { children: ReactNode }) {
                   aria-label="打开组件目录"
                   onClick={() => setMobileDrawerOpen(true)}
                 >
-                  ☰ 目录
+                  <span aria-hidden="true">☰</span>
+                  <span className="mobile-menu-label">目录</span>
                 </button>
               )}
               <Link href="/" className="brand" aria-label="Glassmorphic UI 首页">
@@ -255,27 +270,33 @@ export function DocsShell({ children }: { children: ReactNode }) {
                   className="header-icon-btn header-cmd-btn"
                   onClick={() => setCmdOpen(true)}
                   aria-label="打开全局命令搜索（⌘K）"
+                  title="全局命令搜索（⌘K）"
                 >
-                  <span>搜索</span>
+                  <span className="header-btn-icon" aria-hidden="true">⌕</span>
+                  <span className="header-btn-label">搜索</span>
                   <kbd className="header-kbd">⌘K</kbd>
                 </button>
                 <button
                   type="button"
                   className="header-icon-btn"
                   aria-pressed={customizerOpen}
+                  aria-label="打开在线主题 Token 定制器"
                   onClick={() => setCustomizerOpen(true)}
                   title="打开在线主题 Token 定制器"
                 >
-                  主题定制
+                  <span className="header-btn-icon" aria-hidden="true">◈</span>
+                  <span className="header-btn-label">主题定制</span>
                 </button>
                 <button
                   type="button"
                   className="header-icon-btn"
                   aria-pressed={siteReduceTransparency}
+                  aria-label={siteReduceTransparency ? '切换为透明玻璃模式' : '切换为实色降级模式'}
                   onClick={() => setSiteReduceTransparency((v) => !v)}
                   title="切换全局降低透明度降级效果"
                 >
-                  {siteReduceTransparency ? '实色降级' : '透明玻璃'}
+                  <span className="header-btn-icon" aria-hidden="true">◐</span>
+                  <span className="header-btn-label">{siteReduceTransparency ? '实色降级' : '透明玻璃'}</span>
                 </button>
                 <ThemeToggle theme={siteTheme} onToggle={() => setSiteTheme((c) => (c === 'dark' ? 'light' : 'dark'))} />
               </div>
@@ -340,7 +361,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
             isOpen={cmdOpen}
             onOpenChange={setCmdOpen}
             items={commandItems}
-            placeholder="搜索 43 个组件、页面或快捷操作…"
+            placeholder={`搜索 ${componentDocs.length} 个组件、页面或快捷操作…`}
           />
 
           <ThemeCustomizer
@@ -349,6 +370,24 @@ export function DocsShell({ children }: { children: ReactNode }) {
             config={themeConfig}
             onChange={setThemeConfig}
           />
+
+          {showBackTop && (
+            <GlassFloatButton
+              position="fixed"
+              offset={{ right: 24, bottom: 24 }}
+              shape="circle"
+              variant="tinted"
+              label="返回顶部"
+              className="back-to-top-fab"
+              onClick={scrollToTop}
+              icon={
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 19V5" />
+                  <path d="m5 12 7-7 7 7" />
+                </svg>
+              }
+            />
+          )}
         </DocsBackdropContext.Provider>
       </GlassToastProvider>
     </GlassProvider>

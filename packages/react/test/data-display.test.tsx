@@ -6,12 +6,16 @@ import {
   GlassAvatarGroup,
   GlassBadge,
   GlassCollapse,
+  GlassDescriptions,
   GlassEmpty,
+  GlassImage,
   GlassList,
   GlassProvider,
   GlassQRCode,
   GlassSkeleton,
+  GlassStatistic,
   GlassTable,
+  GlassTimeline,
   GlassWatermark,
 } from '../src/index'
 
@@ -216,5 +220,79 @@ describe('Data display components', () => {
     expect(overlay).toHaveAttribute('aria-hidden', 'true')
     expect(overlay.style.backgroundSize).toMatch(/^\d+px \d+px$/)
     expect(screen.getByTestId('content')).toHaveTextContent('Body')
+  })
+
+  it('GlassStatistic formats numbers with precision, trend badges, and loading skeleton', () => {
+    const { rerender } = render(
+      <GlassStatistic
+        title="月活开发者"
+        value={128460.5}
+        precision={1}
+        prefix="¥"
+        suffix="元"
+        trend="up"
+        trendLabel="+14.2%"
+        description="环比增长"
+      />,
+    )
+    expect(screen.getByText('月活开发者')).toBeInTheDocument()
+    expect(screen.getByText('128,460.5')).toBeInTheDocument()
+    expect(screen.getByText('+14.2%')).toBeInTheDocument()
+    expect(screen.getByText('环比增长')).toBeInTheDocument()
+
+    rerender(<GlassStatistic title="加载中指标" value={0} loading />)
+    expect(screen.getByRole('status')).toBeInTheDocument()
+  })
+
+  it('GlassDescriptions renders semantic dl/dt/dd with title, extra, and bordered mode', () => {
+    render(
+      <GlassDescriptions
+        title="环境详情"
+        extra={<span>在线</span>}
+        bordered
+        columns={2}
+        items={[
+          { key: 'a', label: '版本', value: 'v0.1.0' },
+          { key: 'b', label: '区域', value: 'ap-east-1', span: 2 },
+        ]}
+      />,
+    )
+    expect(screen.getByText('环境详情')).toBeInTheDocument()
+    expect(screen.getByText('版本').tagName).toBe('DT')
+    expect(screen.getByText('v0.1.0').tagName).toBe('DD')
+    expect(screen.getByText('ap-east-1')).toBeInTheDocument()
+  })
+
+  it('GlassTimeline renders semantic ordered list items, timestamps, and pending indicator', () => {
+    render(
+      <GlassTimeline
+        mode="alternate"
+        pending="同步中…"
+        items={[
+          { key: 'a', title: '构建完成', time: '10:00', tone: 'success' },
+          { key: 'b', title: '等待审批', time: '10:15', tone: 'warning' },
+        ]}
+      />,
+    )
+    expect(screen.getByRole('list')).toHaveClass('gm-timeline-alternate')
+    expect(screen.getByText('构建完成')).toBeInTheDocument()
+    expect(screen.getByText('10:00').tagName).toBe('TIME')
+    expect(screen.getByText('同步中…')).toBeInTheDocument()
+  })
+
+  it('GlassImage opens lightbox preview with zoom controls, Escape close, and image error fallback', () => {
+    const { rerender } = render(
+      <GlassImage src="https://example.com/a.png" alt="材质海报" caption="图注" />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '预览图片：材质海报' }))
+    expect(screen.getByRole('dialog', { name: '图片预览：材质海报' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '放大' }))
+    expect(screen.getByText('125%')).toBeInTheDocument()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    rerender(<GlassImage src="https://example.com/broken.png" alt="失效图片" preview={false} />)
+    fireEvent.error(screen.getByAltText('失效图片'))
+    expect(screen.getByRole('img', { name: '失效图片' })).toHaveTextContent('失效图片')
   })
 })

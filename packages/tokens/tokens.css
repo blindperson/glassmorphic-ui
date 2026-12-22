@@ -12,6 +12,7 @@
 
 .gm-provider,
 .gm-theme-light {
+  color-scheme: light;
   --ink: #1c2440;
   --muted: #5a6682;
   --line: rgb(28 36 64 / 16%);
@@ -24,14 +25,14 @@
   --gm-surface-inset: rgb(28 36 64 / 8%);
   --gm-border-subtle: rgb(28 36 64 / 14%);
   --gm-border-strong: rgb(28 36 64 / 26%);
-  --gm-text-accent: #09726e;
+  --gm-text-accent: var(--gm-accent-override, #09726e);
   --gm-text-success: #166c44;
   --gm-text-danger: #a7234f;
   --gm-text-gradient: linear-gradient(105deg, #1b2d5a 5%, #0b7d79 38%, #5446b8 68%, #b22a66 95%);
   --gm-text-glow: 0 0 14px rgb(11 125 121 / 20%), 0 0 28px rgb(84 70 184 / 16%);
   --gm-watermark-color: rgb(28 36 64 / 12%);
-  --gm-control-accent: #0fa39d;
-  --gm-control-accent-fill: #8de6da;
+  --gm-control-accent: var(--gm-accent-override, #0fa39d);
+  --gm-control-accent-fill: var(--gm-accent-fill-override, #8de6da);
   --gm-control-accent-ink: #0b2f39;
   --gm-control-danger: #d93b6b;
   --gm-control-danger-ink: #8a2148;
@@ -68,6 +69,7 @@
 }
 
 .gm-theme-dark {
+  color-scheme: dark;
   --ink: #f5f7ff;
   --muted: #b4bdd5;
   --line: rgb(255 255 255 / 18%);
@@ -80,14 +82,14 @@
   --gm-surface-inset: rgb(0 0 0 / 16%);
   --gm-border-subtle: rgb(255 255 255 / 18%);
   --gm-border-strong: rgb(255 255 255 / 30%);
-  --gm-text-accent: #8ceee2;
+  --gm-text-accent: var(--gm-accent-override, #8ceee2);
   --gm-text-success: #89e7bd;
   --gm-text-danger: #ff9dba;
   --gm-text-gradient: linear-gradient(105deg, #fff 5%, #aaf7e9 34%, #b8b1ff 63%, #ffd1e6 92%);
   --gm-text-glow: 0 0 12px rgb(129 227 223 / 30%), 0 0 32px rgb(134 116 255 / 24%);
   --gm-watermark-color: rgb(255 255 255 / 12%);
-  --gm-control-accent: #81e3df;
-  --gm-control-accent-fill: #a4eee0;
+  --gm-control-accent: var(--gm-accent-override, #81e3df);
+  --gm-control-accent-fill: var(--gm-accent-fill-override, #a4eee0);
   --gm-control-accent-ink: #0e3541;
   --gm-control-danger: #ff8aac;
   --gm-control-danger-ink: #ffd6e2;

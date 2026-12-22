@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { GlassAlert, GlassProgress } from '../src/index'
+import { GlassAlert, GlassNotification, GlassProgress, GlassResult, GlassSpin } from '../src/index'
 
 describe('Feedback components', () => {
   it('GlassAlert defaults to non-live, supports polite/assertive live regions, and controlled/uncontrolled close', () => {
@@ -51,5 +51,62 @@ describe('Feedback components', () => {
     const invalid = screen.getByRole('progressbar', { name: 'Invalid' })
     expect(invalid).toHaveAttribute('aria-valuenow', '0')
     expect(invalid.parentElement?.getAttribute('style')).not.toMatch(/NaN|Infinity/)
+  })
+
+  it('GlassSpin renders standalone status and wraps children with aria-busy overlay', () => {
+    const { rerender } = render(<GlassSpin tip="同步中" />)
+    expect(screen.getByRole('status', { name: '同步中' })).toBeInTheDocument()
+
+    rerender(
+      <GlassSpin spinning tip="刷新数据" data-testid="spin-wrap">
+        <div>Panel Content</div>
+      </GlassSpin>,
+    )
+    expect(screen.getByTestId('spin-wrap')).toHaveAttribute('aria-busy', 'true')
+    expect(screen.getByText('Panel Content')).toBeInTheDocument()
+
+    rerender(
+      <GlassSpin spinning={false} data-testid="spin-wrap">
+        <div>Panel Content</div>
+      </GlassSpin>,
+    )
+    expect(screen.getByTestId('spin-wrap')).not.toHaveAttribute('aria-busy')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('GlassNotification renders semantic status/alert, timestamp, actions, and dismisses cleanly', () => {
+    const onClose = vi.fn()
+    render(
+      <>
+        <GlassNotification
+          tone="success"
+          title="构建完成"
+          timestamp="刚刚"
+          description="已生成静态产物"
+          actions={<button type="button">查看</button>}
+          onClose={onClose}
+        />
+        <GlassNotification tone="danger" title="构建失败" closable={false} />
+      </>,
+    )
+    expect(screen.getByRole('status')).toHaveTextContent('构建完成')
+    expect(screen.getByRole('alert')).toHaveTextContent('构建失败')
+    fireEvent.click(screen.getByRole('button', { name: '关闭通知' }))
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(screen.queryByText('构建完成')).not.toBeInTheDocument()
+  })
+
+  it('GlassResult renders status heading, subtitle, and extra actions', () => {
+    render(
+      <GlassResult
+        status="404"
+        title="页面未找到"
+        subTitle="路径可能已变更"
+        extra={<button type="button">返回首页</button>}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: '页面未找到' })).toBeInTheDocument()
+    expect(screen.getByText('路径可能已变更')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '返回首页' })).toBeInTheDocument()
   })
 })

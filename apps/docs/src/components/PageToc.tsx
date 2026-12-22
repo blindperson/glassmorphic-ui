@@ -71,11 +71,6 @@ export function PageToc({
     setActiveId(id)
   }
 
-  const scrollToTop = () => {
-    const prefersReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' })
-  }
-
   if (items.length === 0) {
     return <aside className="doc-toc" aria-label={title} />
   }
@@ -106,9 +101,6 @@ export function PageToc({
             })}
           </ul>
         </nav>
-        <button type="button" className="doc-toc-top" onClick={scrollToTop}>
-          ↑ 返回顶部
-        </button>
       </div>
     </aside>
   )

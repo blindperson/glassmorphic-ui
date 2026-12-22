@@ -6,7 +6,10 @@ import {
   GlassButton,
   GlassDock,
   GlassDropdown,
+  GlassFloatButton,
+  GlassFloatButtonGroup,
   GlassMenu,
+  GlassPagination,
   GlassSegmented,
   GlassSteps,
   GlassTabs,
@@ -227,5 +230,55 @@ describe('Navigation components', () => {
     fireEvent.keyDown(kanbanBtn, { key: 'Home' })
     expect(listBtn).toHaveFocus()
     expect(onChange).toHaveBeenLastCalledWith('list')
+  })
+
+  it('GlassPagination supports page changes, ellipsis, size changer, quick jumper, and simple mode', () => {
+    const onChange = vi.fn()
+    const { rerender } = render(
+      <GlassPagination
+        total={200}
+        defaultCurrent={1}
+        defaultPageSize={10}
+        onChange={onChange}
+        showTotal
+        showSizeChanger
+        showQuickJumper
+      />,
+    )
+    expect(screen.getByText('共 200 条')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '第 1 页' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('button', { name: '上一页' })).toBeDisabled()
+
+    fireEvent.click(screen.getByRole('button', { name: '下一页' }))
+    expect(onChange).toHaveBeenLastCalledWith(2, 10)
+
+    const jumper = screen.getByLabelText('跳转页码')
+    fireEvent.change(jumper, { target: { value: '12' } })
+    fireEvent.keyDown(jumper, { key: 'Enter' })
+    expect(onChange).toHaveBeenLastCalledWith(12, 10)
+
+    fireEvent.change(screen.getByLabelText('每页条数'), { target: { value: '50' } })
+    expect(onChange).toHaveBeenLastCalledWith(4, 50)
+
+    rerender(<GlassPagination total={30} current={2} pageSize={10} simple />)
+    expect(screen.getByText('2')).toBeInTheDocument()
+    expect(screen.getByText('3')).toBeInTheDocument()
+  })
+
+  it('GlassFloatButton and GlassFloatButtonGroup expose accessible labels and toggle collapsible items', () => {
+    const onTop = vi.fn()
+    render(
+      <GlassFloatButtonGroup trigger="click" label="快捷工具">
+        <GlassFloatButton icon="↑" label="返回顶部" badge={2} onClick={onTop} />
+      </GlassFloatButtonGroup>,
+    )
+    expect(screen.queryByRole('button', { name: '返回顶部' })).not.toBeInTheDocument()
+    const toggle = screen.getByRole('button', { name: '展开快捷工具' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+
+    fireEvent.click(toggle)
+    expect(screen.getByRole('button', { name: '收起快捷工具' })).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(screen.getByRole('button', { name: '返回顶部' }))
+    expect(onTop).toHaveBeenCalledTimes(1)
   })
 })

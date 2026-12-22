@@ -5,10 +5,10 @@ import {
   GlassAlert,
   GlassAvatar,
   GlassAvatarGroup,
-  GlassBadge,
   GlassButton,
   GlassCard,
   GlassCollapse,
+  GlassDescriptions,
   GlassDivider,
   GlassInput,
   GlassMenu,
@@ -18,11 +18,14 @@ import {
   GlassSelect,
   GlassSlider,
   GlassSpace,
+  GlassSpin,
+  GlassStatistic,
   GlassSwitch,
   GlassTable,
   GlassTag,
   GlassText,
   GlassTextarea,
+  GlassTimeline,
   useGlassToast,
 } from '@glassmorphic-ui/react'
 
@@ -44,6 +47,15 @@ const SERVICES: ServiceRow[] = [
 function DashboardTemplate() {
   const toast = useGlassToast()
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [refreshing, setRefreshing] = useState(false)
+
+  const handleRefresh = () => {
+    setRefreshing(true)
+    window.setTimeout(() => {
+      setRefreshing(false)
+      toast.show({ title: '集群指标已刷新', tone: 'success' })
+    }, 650)
+  }
 
   const columns = [
     { key: 'service', title: '服务节点', dataIndex: 'service' as const, sorter: (a: ServiceRow, b: ServiceRow) => a.service.localeCompare(b.service) },
@@ -82,6 +94,7 @@ function DashboardTemplate() {
             <GlassAvatar name="Clara Wu" size="sm" />
             <GlassAvatar name="David Zhou" size="sm" />
           </GlassAvatarGroup>
+          <GlassButton size="sm" onClick={handleRefresh} loading={refreshing}>刷新指标</GlassButton>
           <GlassPopconfirm
             title="重启已选中的服务节点？"
             description="滚动重启预计耗时 15 秒，期间自动切换至健康副本。"
@@ -104,39 +117,74 @@ function DashboardTemplate() {
       </GlassAlert>
 
       <div className="showcase-kpi-row">
-        <GlassCard variant="regular" size="md">
-          <GlassText variant="label" tone="muted">活跃节点</GlassText>
-          <GlassText as="div" variant="title" style={{ marginTop: 6 }}>24 / 24</GlassText>
-          <GlassTag size="sm" tone="success" style={{ marginTop: 8 }}>99.98% SLA</GlassTag>
-        </GlassCard>
-        <GlassCard variant="regular" size="md">
-          <GlassText variant="label" tone="muted">平均首屏渲染</GlassText>
-          <GlassText as="div" variant="title" style={{ marginTop: 6 }}>142 ms</GlassText>
-          <GlassTag size="sm" tone="accent" style={{ marginTop: 8 }}>Next.js SSR</GlassTag>
-        </GlassCard>
-        <GlassCard variant="regular" size="md">
-          <GlassText variant="label" tone="muted">待处理告警</GlassText>
-          <div style={{ marginTop: 6, display: 'flex', alignItems: 'center', gap: 10 }}>
-            <GlassText as="div" variant="title">1</GlassText>
-            <GlassBadge content={1} tone="warning" label="1 条警告" />
-          </div>
-          <GlassText variant="caption" tone="muted" style={{ marginTop: 8 }}>eu-central-1 延迟偏高</GlassText>
-        </GlassCard>
+        <GlassStatistic
+          title="活跃节点"
+          value="24 / 24"
+          trend="up"
+          trendLabel="99.98% SLA"
+          loading={refreshing}
+          description="全部边缘节点心跳正常"
+        />
+        <GlassStatistic
+          title="平均首屏渲染"
+          value={142}
+          suffix="ms"
+          trend="down"
+          trendLabel="-11.2%"
+          loading={refreshing}
+          description="Next.js 16 静态预渲染加速"
+        />
+        <GlassStatistic
+          title="待处理告警"
+          value={1}
+          trend="flat"
+          trendLabel="eu-central-1"
+          loading={refreshing}
+          description="欧洲中部节点延迟偏高"
+        />
       </div>
 
-      <GlassCard variant="thick" size="md">
-        <div className="demo-stack">
-          <GlassProgress label="v0.2 灰度发布进度" value={76} tone="info" formatValue={(v) => `${v}%`} />
-          <GlassTable
-            columns={columns}
-            dataSource={SERVICES}
-            rowKey="id"
-            rowSelection={{ selectedRowKeys: selectedIds, onChange: (keys) => setSelectedIds(keys) }}
-            pagination={false}
-            size="sm"
+      <GlassSpin spinning={refreshing} tip="拉取实时节点状态…">
+        <GlassCard variant="thick" size="md">
+          <div className="demo-stack">
+            <GlassProgress label="v0.2 灰度发布进度" value={76} tone="info" formatValue={(v) => `${v}%`} />
+            <GlassTable
+              columns={columns}
+              dataSource={SERVICES}
+              rowKey="id"
+              rowSelection={{ selectedRowKeys: selectedIds, onChange: (keys) => setSelectedIds(keys) }}
+              pagination={false}
+              size="sm"
+            />
+          </div>
+        </GlassCard>
+      </GlassSpin>
+
+      <div className="showcase-lower-grid">
+        <GlassDescriptions
+          title="集群运行概览"
+          bordered
+          size="sm"
+          columns={2}
+          items={[
+            { key: 'ver', label: '组件库版本', value: 'v0.1.0 (59 API)' },
+            { key: 'region', label: '主集群区域', value: 'ap-east-1' },
+            { key: 'fallback', label: '降级策略', value: 'prefers-reduced-transparency' },
+            { key: 'audit', label: '最近巡检', value: '34 / 34 视觉断言通过' },
+          ]}
+        />
+        <GlassCard variant="thick" size="md">
+          <GlassText as="h3" variant="label" tone="muted" style={{ marginBottom: 12, display: 'block' }}>最近发布轨迹</GlassText>
+          <GlassTimeline
+            compact
+            items={[
+              { key: 't1', tone: 'success', time: '14:20', title: '灰度放量至 76%', description: '核心组件包构建与校验通过' },
+              { key: 't2', tone: 'accent', time: '13:55', title: '同步动态 Token 覆写链', description: 'Portal 与主题定制器保持实时一致' },
+              { key: 't3', tone: 'warning', time: '13:10', title: 'eu-central-1 延迟告警', description: '已自动开启边缘副本分流' },
+            ]}
           />
-        </div>
-      </GlassCard>
+        </GlassCard>
+      </div>
     </div>
   )
 }

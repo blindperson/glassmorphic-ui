@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef, useId, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react'
+import { forwardRef, useId, useLayoutEffect, useRef, useState, type FieldsetHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
 import { join, mergeRefs } from '../utils/internal.js'
 
 export type GlassCheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> & {
@@ -67,5 +67,94 @@ export const GlassCheckbox = forwardRef<HTMLInputElement, GlassCheckboxProps>(fu
       </span>
       {label && <span className="gm-checkbox-label">{label}</span>}
     </label>
+  )
+})
+
+export type GlassCheckboxGroupOption = {
+  value: string
+  label: ReactNode
+  description?: ReactNode
+  disabled?: boolean
+}
+
+export type GlassCheckboxGroupProps = Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, 'onChange'> & {
+  label?: ReactNode
+  options: GlassCheckboxGroupOption[]
+  value?: string[]
+  defaultValue?: string[]
+  onValueChange?: (values: string[]) => void
+  direction?: 'horizontal' | 'vertical'
+  optionType?: 'default' | 'card'
+  size?: 'sm' | 'md' | 'lg'
+  disabled?: boolean
+}
+
+export const GlassCheckboxGroup = forwardRef<HTMLFieldSetElement, GlassCheckboxGroupProps>(function GlassCheckboxGroup({
+  label,
+  options,
+  value: controlledValue,
+  defaultValue = [],
+  onValueChange,
+  direction = 'horizontal',
+  optionType = 'default',
+  size = 'md',
+  disabled = false,
+  className,
+  ...props
+}, ref) {
+  const isControlled = controlledValue !== undefined
+  const [internalValue, setInternalValue] = useState<string[]>(defaultValue)
+  const currentValues = isControlled ? controlledValue : internalValue
+
+  const toggleValue = (val: string, checked: boolean) => {
+    const next = checked
+      ? Array.from(new Set([...currentValues, val]))
+      : currentValues.filter((item) => item !== val)
+    if (!isControlled) setInternalValue(next)
+    onValueChange?.(next)
+  }
+
+  return (
+    <fieldset
+      {...props}
+      ref={ref}
+      disabled={disabled}
+      className={join(
+        'gm-choice-group',
+        `gm-choice-group-${direction}`,
+        optionType === 'card' && 'gm-choice-group-card',
+        className,
+      )}
+    >
+      {label && <legend className="gm-choice-group-legend">{label}</legend>}
+      <div className="gm-choice-group-items">
+        {options.map((opt) => {
+          const itemDisabled = disabled || opt.disabled
+          const isChecked = currentValues.includes(opt.value)
+          return (
+            <GlassCheckbox
+              key={opt.value}
+              value={opt.value}
+              size={size}
+              disabled={itemDisabled}
+              checked={isChecked}
+              onCheckedChange={(checked) => toggleValue(opt.value, checked)}
+              className={join(
+                optionType === 'card' && 'gm-choice-card',
+                optionType === 'card' && isChecked && 'gm-choice-card-checked',
+              )}
+              label={
+                opt.description ? (
+                  <span className="gm-choice-card-body">
+                    <span className="gm-choice-card-title">{opt.label}</span>
+                    <span className="gm-choice-card-desc">{opt.description}</span>
+                  </span>
+                ) : opt.label
+              }
+            />
+          )
+        })}
+      </div>
+    </fieldset>
   )
 })

@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from 'react'
+import { forwardRef, useId, useState, type FieldsetHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
 import { join } from '../utils/internal.js'
 
 export type GlassRadioProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> & {
@@ -54,5 +54,98 @@ export const GlassRadio = forwardRef<HTMLInputElement, GlassRadioProps>(function
       </span>
       {label && <span className="gm-radio-label">{label}</span>}
     </label>
+  )
+})
+
+export type GlassRadioGroupOption = {
+  value: string
+  label: ReactNode
+  description?: ReactNode
+  disabled?: boolean
+}
+
+export type GlassRadioGroupProps = Omit<FieldsetHTMLAttributes<HTMLFieldSetElement>, 'onChange'> & {
+  label?: ReactNode
+  name?: string
+  options: GlassRadioGroupOption[]
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  direction?: 'horizontal' | 'vertical'
+  optionType?: 'default' | 'card'
+  size?: 'sm' | 'md' | 'lg'
+  disabled?: boolean
+}
+
+export const GlassRadioGroup = forwardRef<HTMLFieldSetElement, GlassRadioGroupProps>(function GlassRadioGroup({
+  label,
+  name: suppliedName,
+  options,
+  value: controlledValue,
+  defaultValue,
+  onValueChange,
+  direction = 'horizontal',
+  optionType = 'default',
+  size = 'md',
+  disabled = false,
+  className,
+  ...props
+}, ref) {
+  const generatedId = useId()
+  const name = suppliedName ?? `gm-radio-group-${generatedId}`
+  const isControlled = controlledValue !== undefined
+  const [internalValue, setInternalValue] = useState<string>(defaultValue ?? '')
+  const currentValue = isControlled ? controlledValue : internalValue
+
+  const selectValue = (next: string) => {
+    if (!isControlled) setInternalValue(next)
+    onValueChange?.(next)
+  }
+
+  return (
+    <fieldset
+      {...props}
+      ref={ref}
+      disabled={disabled}
+      className={join(
+        'gm-choice-group',
+        `gm-choice-group-${direction}`,
+        optionType === 'card' && 'gm-choice-group-card',
+        className,
+      )}
+    >
+      {label && <legend className="gm-choice-group-legend">{label}</legend>}
+      <div className="gm-choice-group-items">
+        {options.map((opt) => {
+          const itemDisabled = disabled || opt.disabled
+          const isChecked = currentValue === opt.value
+          return (
+            <GlassRadio
+              key={opt.value}
+              name={name}
+              value={opt.value}
+              size={size}
+              disabled={itemDisabled}
+              checked={isChecked}
+              onCheckedChange={(checked) => {
+                if (checked) selectValue(opt.value)
+              }}
+              className={join(
+                optionType === 'card' && 'gm-choice-card',
+                optionType === 'card' && isChecked && 'gm-choice-card-checked',
+              )}
+              label={
+                opt.description ? (
+                  <span className="gm-choice-card-body">
+                    <span className="gm-choice-card-title">{opt.label}</span>
+                    <span className="gm-choice-card-desc">{opt.description}</span>
+                  </span>
+                ) : opt.label
+              }
+            />
+          )
+        })}
+      </div>
+    </fieldset>
   )
 })

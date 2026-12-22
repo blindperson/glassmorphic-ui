@@ -3,8 +3,12 @@ import { createRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import {
   GlassCheckbox,
+  GlassCheckboxGroup,
   GlassColorPicker,
+  GlassDatePicker,
+  GlassInputNumber,
   GlassRadio,
+  GlassRadioGroup,
   GlassSelect,
   GlassSlider,
   GlassSwitch,
@@ -238,5 +242,104 @@ describe('Form control components', () => {
 
     fireEvent.change(textarea, { target: { value: 'hello world' } })
     expect(screen.getByText('11 / 100')).toBeInTheDocument()
+  })
+
+  it('GlassInputNumber supports stepping, precision rounding, keyboard shortcuts, and clamping on blur', () => {
+    const onValueChange = vi.fn()
+    const ref = createRef<HTMLInputElement>()
+    render(
+      <GlassInputNumber
+        ref={ref}
+        label="模糊半径"
+        defaultValue={1.1}
+        min={0}
+        max={5}
+        step={0.2}
+        precision={1}
+        onValueChange={onValueChange}
+      />,
+    )
+    const spin = screen.getByRole('spinbutton', { name: '模糊半径' }) as HTMLInputElement
+    expect(ref.current).toBe(spin)
+    expect(spin).toHaveAttribute('aria-valuemin', '0')
+    expect(spin).toHaveAttribute('aria-valuemax', '5')
+    expect(spin).toHaveAttribute('aria-valuenow', '1.1')
+
+    fireEvent.click(screen.getByRole('button', { name: '增加 模糊半径' }))
+    expect(onValueChange).toHaveBeenLastCalledWith(1.3)
+    expect(spin.value).toBe('1.3')
+
+    fireEvent.keyDown(spin, { key: 'End' })
+    expect(onValueChange).toHaveBeenLastCalledWith(5)
+    expect(screen.getByRole('button', { name: '增加 模糊半径' })).toBeDisabled()
+
+    fireEvent.change(spin, { target: { value: '-99' } })
+    fireEvent.blur(spin)
+    expect(onValueChange).toHaveBeenLastCalledWith(0)
+    expect(spin.value).toBe('0.0')
+  })
+
+  it('GlassRadioGroup and GlassCheckboxGroup manage group values with semantic fieldset and legend', () => {
+    const onRadio = vi.fn()
+    const onCheck = vi.fn()
+    render(
+      <>
+        <GlassRadioGroup
+          label="材质等级"
+          defaultValue="regular"
+          onValueChange={onRadio}
+          optionType="card"
+          options={[
+            { value: 'regular', label: 'Regular' },
+            { value: 'thick', label: 'Thick', description: '高可读性' },
+          ]}
+        />
+        <GlassCheckboxGroup
+          label="启用特性"
+          defaultValue={['a11y']}
+          onValueChange={onCheck}
+          options={[
+            { value: 'a11y', label: '无障碍' },
+            { value: 'ssr', label: 'SSR' },
+          ]}
+        />
+      </>,
+    )
+
+    fireEvent.click(screen.getByRole('radio', { name: /Thick/ }))
+    expect(onRadio).toHaveBeenLastCalledWith('thick')
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'SSR' }))
+    expect(onCheck).toHaveBeenLastCalledWith(['a11y', 'ssr'])
+  })
+
+  it('GlassDatePicker opens portal calendar, respects min/max bounds, selects dates, clears, and closes on Escape', () => {
+    const onChange = vi.fn()
+    render(
+      <GlassDatePicker
+        label="发布日期"
+        defaultValue="2026-12-15"
+        min="2026-12-10"
+        max="2026-12-20"
+        onChange={onChange}
+      />,
+    )
+    const trigger = screen.getByRole('button', { name: /发布日期/ })
+    fireEvent.click(trigger)
+    expect(screen.getByRole('dialog', { name: '发布日期 日历选择' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '2026-12-09' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: '2026-12-21' })).toBeDisabled()
+
+    fireEvent.click(screen.getByRole('button', { name: '2026-12-18' }))
+    expect(onChange).toHaveBeenLastCalledWith('2026-12-18')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: '清除日期' }))
+    expect(onChange).toHaveBeenLastCalledWith(null)
+
+    fireEvent.click(trigger)
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })

@@ -1,0 +1,94 @@
+/* ==========================================================================
+   GlassColorPicker
+   ========================================================================== */
+
+.gm-color-picker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: min(220px, 100%);
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.gm-color-picker-disabled { opacity: .55; cursor: not-allowed; }
+.gm-color-picker-label { font-size: 12px; font-weight: 750; }
+.gm-color-picker-row { display: flex; gap: 10px; align-items: center; }
+
+.gm-color-picker-swatch-wrap {
+  position: relative;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.gm-color-picker-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.gm-color-picker-disabled .gm-color-picker-native { cursor: not-allowed; }
+
+.gm-color-picker-swatch {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gm-control-border);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.gm-color-picker-native:focus-visible + .gm-color-picker-swatch {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 3px;
+}
+
+.gm-color-picker-hex {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--gm-control-border);
+  border-radius: 12px;
+  background: var(--gm-control-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.gm-color-picker-hex:focus-visible {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 2px;
+}
+
+.gm-color-picker-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.gm-color-preset {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--gm-control-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.gm-color-preset::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.gm-color-preset-active {
+  box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 1px rgb(255 255 255 / 35%);
+  transform: scale(1.08);
+}
+
+.gm-color-picker-value { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; text-transform: uppercase; }

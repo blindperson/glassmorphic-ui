@@ -1,0 +1,87 @@
+/* ==========================================================================
+   GlassAvatar & GlassAvatarGroup
+   ========================================================================== */
+
+.gm-avatar {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gm-border-strong);
+  background: color-mix(in srgb, var(--gm-control-surface-solid) 86%, transparent);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 780;
+  letter-spacing: .02em;
+  vertical-align: middle;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 30%);
+  user-select: none;
+}
+
+.gm-avatar-sm { width: 32px; height: 32px; font-size: 12px; }
+.gm-avatar-md { width: 40px; height: 40px; font-size: 14px; }
+.gm-avatar-lg { width: 52px; height: 52px; font-size: 17px; }
+
+.gm-avatar-circle { border-radius: 50%; }
+.gm-avatar-square { border-radius: var(--gm-radius-md); }
+
+.gm-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+
+.gm-avatar-fallback {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.gm-avatar-status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--solid);
+}
+
+.gm-avatar-lg .gm-avatar-status { width: 12px; height: 12px; }
+.gm-avatar-status-online { background: #34d399; }
+.gm-avatar-status-busy { background: #f87171; }
+.gm-avatar-status-away { background: #fbbf24; }
+.gm-avatar-status-offline { background: #94a3b8; }
+
+.gm-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gm-avatar-group > .gm-avatar {
+  background: var(--gm-control-surface-solid);
+  box-shadow: 0 0 0 2px var(--solid), inset 0 1px 0 rgb(255 255 255 / 26%);
+}
+
+.gm-avatar-group > .gm-avatar.gm-avatar-overflow {
+  background: var(--gm-control-accent-fill);
+}
+
+.gm-avatar-group > .gm-avatar + .gm-avatar {
+  margin-left: -10px;
+}
+
+.gm-avatar-group-lg > .gm-avatar + .gm-avatar {
+  margin-left: -12px;
+}
+
+.gm-avatar-overflow {
+  background: var(--gm-control-accent-fill);
+  color: var(--gm-control-accent-ink);
+  border-color: var(--gm-control-accent);
+  font-size: 12px;
+}

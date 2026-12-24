@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Hover Interactions (hover-capable pointers only)
+   ========================================================================== */
+
+@media (hover: hover) {
+  .gm-radio:not(.gm-radio-disabled):hover .gm-radio-circle {
+    background: var(--gm-control-hover);
+    border-color: var(--gm-control-accent);
+  }
+  .gm-slider-input:hover::-webkit-slider-thumb,
+  .gm-slider-input:hover::-moz-range-thumb {
+    box-shadow: 0 3px 11px rgb(0 0 0 / 32%);
+  }
+  .gm-alert-close:hover,
+  .gm-toast-close:hover {
+    background: var(--gm-feedback-fill);
+  }
+  .gm-dropdown-item:hover:not(:disabled):not(.gm-dropdown-item-disabled),
+  .gm-menu-item:hover:not(:disabled):not(.gm-menu-item-disabled),
+  .gm-list-item-button:hover,
+  .gm-upload-remove:hover:not(:disabled),
+  .gm-tour-close:hover,
+  .gm-tour-prev:hover:not(:disabled),
+  .gm-collapse-trigger:hover:not(:disabled),
+  .gm-pagination-btn:hover:not(:disabled):not(.gm-pagination-btn-active),
+  .gm-input-number-btn:hover:not(:disabled),
+  .gm-choice-card:hover:not(.gm-radio-disabled):not(.gm-checkbox-disabled),
+  .gm-datepicker-day:hover:not(:disabled):not(.gm-datepicker-day-selected) {
+    background: var(--gm-control-hover);
+  }
+  .gm-float-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+  .gm-segmented-item:hover:not(:disabled):not(.gm-segmented-item-selected) {
+    color: var(--ink);
+  }
+  .gm-upload-zone:hover:not(.gm-upload-disabled) {
+    border-color: var(--gm-control-accent);
+    background: color-mix(in srgb, var(--gm-control-accent) 10%, var(--gm-control-surface));
+  }
+}
+
+/* ==========================================================================
+   Responsive Degradation (<= 600px & <= 360px)
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .gm-descriptions-grid { grid-template-columns: 1fr; }
+  .gm-descriptions-item { grid-column: auto; }
+  .gm-timeline-alternate .gm-timeline-item { grid-template-columns: 24px minmax(0, 1fr); }
+  .gm-timeline-alternate .gm-timeline-rail { grid-column: 1; }
+  .gm-timeline-alternate .gm-timeline-item-left .gm-timeline-content,
+  .gm-timeline-alternate .gm-timeline-item-right .gm-timeline-content { grid-column: 2; text-align: left; }
+  .gm-timeline-alternate .gm-timeline-item-left .gm-timeline-header { justify-content: space-between; }
+  .gm-steps-horizontal { flex-direction: column; gap: 0; }
+  .gm-steps-horizontal .gm-step { padding-bottom: 20px; }
+  .gm-steps-horizontal .gm-step:last-child { padding-bottom: 0; }
+  .gm-steps-horizontal .gm-step-connector {
+    position: absolute;
+    top: calc(var(--gm-step-icon-size) + 4px);
+    left: calc(var(--gm-step-icon-size) / 2 - 1px);
+    width: 2px;
+    min-width: 0;
+    height: calc(100% - var(--gm-step-icon-size) - 8px);
+    margin: 0;
+    border-top: 0;
+    border-left: 2px solid var(--gm-control-border);
+  }
+}
+
+@media (max-width: 360px) {
+  .gm-empty { width: 100%; }
+  .gm-empty-action { width: 100%; }
+  .gm-alert { flex-wrap: wrap; }
+  .gm-alert-action { flex-basis: 100%; order: 3; }
+  .gm-alert-close { margin-left: auto; }
+  .gm-badge-wrapper { max-width: calc(100% - 8px); }
+  .gm-toast { flex-wrap: wrap; }
+  .gm-toast-content { flex-basis: calc(100% - 52px); }
+  .gm-toast-action { flex: 1 0 100%; order: 3; padding-inline-start: 39px; }
+  .gm-toast-close { margin-inline-start: auto; }
+}
+
+/* ==========================================================================
+   Reduced Transparency (manual class + OS media query)
+   ========================================================================== */
+
+.gm-reduce-transparency .gm-glass-thin,
+.gm-reduce-transparency .gm-glass-regular,
+.gm-reduce-transparency .gm-glass-thick,
+.gm-reduce-transparency .gm-glass-bar,
+.gm-reduce-transparency .gm-modal,
+.gm-reduce-transparency .gm-sheet,
+.gm-reduce-transparency .gm-tour-card,
+.gm-reduce-transparency .gm-tooltip,
+.gm-reduce-transparency .gm-dropdown-menu,
+.gm-reduce-transparency .gm-menu,
+.gm-reduce-transparency .gm-popover,
+.gm-reduce-transparency .gm-cmd,
+.gm-reduce-transparency .gm-select-listbox,
+.gm-reduce-transparency .gm-toast,
+.gm-reduce-transparency .gm-datepicker-panel,
+.gm-reduce-transparency .gm-notification,
+.gm-reduce-transparency .gm-float-btn-tinted,
+.gm-reduce-transparency .gm-image-lightbox-toolbar {
+  background: var(--solid);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.gm-reduce-transparency.gm-modal-backdrop,
+.gm-reduce-transparency.gm-sheet-backdrop,
+.gm-reduce-transparency.gm-tour-overlay,
+.gm-reduce-transparency.gm-cmd-backdrop,
+.gm-reduce-transparency .gm-table-loading,
+.gm-reduce-transparency .gm-spin-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.gm-reduce-transparency .gm-modal::before,
+.gm-reduce-transparency .gm-modal::after,
+.gm-reduce-transparency .gm-sheet::before,
+.gm-reduce-transparency .gm-sheet::after {
+  display: none;
+}
+
+.gm-reduce-transparency .gm-text-effect-gradient,
+.gm-reduce-transparency .gm-text-effect-shimmer {
+  color: var(--ink);
+  background: none;
+}
+
+.gm-reduce-transparency .gm-text-effect-glow { text-shadow: none; }
+
+.gm-reduce-transparency .gm-tag {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.gm-reduce-transparency .gm-tag-tinted,
+.gm-reduce-transparency .gm-tag-outline,
+.gm-reduce-transparency .gm-button-tinted,
+.gm-reduce-transparency .gm-input-wrap,
+.gm-reduce-transparency .gm-tab-list,
+.gm-reduce-transparency .gm-dock-item,
+.gm-reduce-transparency .gm-switch-track,
+.gm-reduce-transparency .gm-checkbox-box,
+.gm-reduce-transparency .gm-radio-circle,
+.gm-reduce-transparency .gm-select-trigger,
+.gm-reduce-transparency .gm-select-clear,
+.gm-reduce-transparency .gm-alert,
+.gm-reduce-transparency .gm-progress-track,
+.gm-reduce-transparency .gm-badge,
+.gm-reduce-transparency .gm-empty-contained,
+.gm-reduce-transparency .gm-table th,
+.gm-reduce-transparency .gm-table tbody tr:hover,
+.gm-reduce-transparency .gm-color-picker-hex,
+.gm-reduce-transparency .gm-upload-zone,
+.gm-reduce-transparency .gm-upload-item,
+.gm-reduce-transparency .gm-segmented,
+.gm-reduce-transparency .gm-avatar,
+.gm-reduce-transparency .gm-textarea,
+.gm-reduce-transparency .gm-collapse-bordered,
+.gm-reduce-transparency .gm-pagination-btn:not(.gm-pagination-btn-active):not(.gm-pagination-ellipsis),
+.gm-reduce-transparency .gm-pagination-select,
+.gm-reduce-transparency .gm-pagination-jump-input,
+.gm-reduce-transparency .gm-choice-card,
+.gm-reduce-transparency .gm-datepicker-trigger {
+  background: var(--gm-control-surface-solid);
+}
+
+.gm-reduce-transparency .gm-radio-input:checked + .gm-radio-circle,
+.gm-reduce-transparency .gm-switch-input:checked + .gm-switch-track,
+.gm-reduce-transparency .gm-checkbox-input:checked + .gm-checkbox-box {
+  background: var(--gm-control-accent-fill);
+}
+
+.gm-reduce-transparency .gm-slider-input::-webkit-slider-runnable-track,
+.gm-reduce-transparency .gm-slider-input::-moz-range-track {
+  background: linear-gradient(to right, var(--gm-control-accent-fill) 0 var(--gm-slider-percent), var(--gm-control-surface-solid) var(--gm-slider-percent) 100%);
+}
+
+.gm-reduce-transparency .gm-skeleton-shape {
+  background: var(--gm-feedback-neutral-fill);
+  animation: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .gm-glass-thin,
+  .gm-glass-regular,
+  .gm-glass-thick,
+  .gm-glass-bar,
+  .gm-modal,
+  .gm-sheet,
+  .gm-tour-card,
+  .gm-tooltip,
+  .gm-dropdown-menu,
+  .gm-menu,
+  .gm-popover,
+  .gm-cmd,
+  .gm-select-listbox,
+  .gm-toast,
+  .gm-datepicker-panel,
+  .gm-notification,
+  .gm-float-btn-tinted,
+  .gm-image-lightbox-toolbar {
+    background: var(--solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .gm-modal-backdrop,
+  .gm-sheet-backdrop,
+  .gm-tour-overlay,
+  .gm-cmd-backdrop,
+  .gm-table-loading,
+  .gm-spin-overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .gm-modal::before,
+  .gm-modal::after,
+  .gm-sheet::before,
+  .gm-sheet::after {
+    display: none;
+  }
+
+  .gm-text-effect-gradient,
+  .gm-text-effect-shimmer {
+    color: var(--ink);
+    background: none;
+  }
+
+  .gm-text-effect-glow { text-shadow: none; }
+
+  .gm-tag {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .gm-tag-tinted,
+  .gm-tag-outline,
+  .gm-button-tinted,
+  .gm-input-wrap,
+  .gm-tab-list,
+  .gm-dock-item,
+  .gm-switch-track,
+  .gm-checkbox-box,
+  .gm-radio-circle,
+  .gm-select-trigger,
+  .gm-select-clear,
+  .gm-alert,
+  .gm-progress-track,
+  .gm-badge,
+  .gm-empty-contained,
+  .gm-table th,
+  .gm-table tbody tr:hover,
+  .gm-color-picker-hex,
+  .gm-upload-zone,
+  .gm-upload-item,
+  .gm-segmented,
+  .gm-avatar,
+  .gm-textarea,
+  .gm-collapse-bordered,
+  .gm-pagination-btn:not(.gm-pagination-btn-active):not(.gm-pagination-ellipsis),
+  .gm-pagination-select,
+  .gm-pagination-jump-input,
+  .gm-choice-card,
+  .gm-datepicker-trigger {
+    background: var(--gm-control-surface-solid);
+  }
+
+  .gm-radio-input:checked + .gm-radio-circle,
+  .gm-switch-input:checked + .gm-switch-track,
+  .gm-checkbox-input:checked + .gm-checkbox-box {
+    background: var(--gm-control-accent-fill);
+  }
+
+  .gm-slider-input::-webkit-slider-runnable-track,
+  .gm-slider-input::-moz-range-track {
+    background: linear-gradient(to right, var(--gm-control-accent-fill) 0 var(--gm-slider-percent), var(--gm-control-surface-solid) var(--gm-slider-percent) 100%);
+  }
+
+  .gm-skeleton-shape {
+    background: var(--gm-feedback-neutral-fill);
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-text-effect-shimmer { animation: none; background-position: 50% 50%; }
+  .gm-button-spinner,
+  .gm-table-loading-spinner,
+  .gm-spin-ring,
+  .gm-timeline-dot-pending { animation: none; opacity: .75; }
+  .gm-notification-progress { animation: none; }
+  .gm-progress-indeterminate .gm-progress-indicator { width: 40%; opacity: .45; animation: none !important; transform: none !important; }
+  .gm-skeleton-pulse .gm-skeleton-shape,
+  .gm-skeleton-wave .gm-skeleton-shape { background: var(--gm-feedback-neutral-fill); animation: none !important; }
+
+  .gm-card-interactive,
+  .gm-button,
+  .gm-dock-item,
+  .gm-tooltip,
+  .gm-switch-track,
+  .gm-switch-thumb,
+  .gm-checkbox-box,
+  .gm-checkbox-check,
+  .gm-checkbox-check-mark,
+  .gm-checkbox-indeterminate-mark,
+  .gm-select-trigger,
+  .gm-select-clear,
+  .gm-select-arrow,
+  .gm-select-option,
+  .gm-radio-circle,
+  .gm-radio-dot,
+  .gm-slider-input,
+  .gm-progress-indicator,
+  .gm-segmented-item,
+  .gm-textarea,
+  .gm-collapse-trigger,
+  .gm-collapse-arrow,
+  .gm-toast {
+    transition: none !important;
+  }
+
+  .gm-slider-input::-webkit-slider-thumb,
+  .gm-slider-input::-moz-range-thumb { transition: none !important; }
+
+  .gm-dock-item,
+  .gm-radio:active .gm-radio-circle,
+  .gm-slider-input:active::-webkit-slider-thumb,
+  .gm-slider-input:active::-moz-range-thumb,
+  .gm-toast-open,
+  .gm-toast-closing {
+    transform: none !important;
+  }
+}

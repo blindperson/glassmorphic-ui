@@ -1,0 +1,67 @@
+/* ==========================================================================
+   GlassSpin
+   ========================================================================== */
+
+.gm-spin-standalone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gm-spin-indicator {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gm-spin-ring {
+  display: inline-block;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: var(--gm-border-subtle);
+  border-top-color: var(--gm-control-accent);
+  animation: gm-spin .85s linear infinite;
+}
+
+.gm-spin-neutral .gm-spin-ring {
+  border-top-color: var(--ink);
+}
+
+.gm-spin-sm .gm-spin-ring { width: 18px; height: 18px; border-width: 2px; }
+.gm-spin-md .gm-spin-ring { width: 28px; height: 28px; border-width: 2.5px; }
+.gm-spin-lg .gm-spin-ring { width: 40px; height: 40px; border-width: 3px; }
+
+.gm-spin-tip {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.gm-spin-container {
+  position: relative;
+  min-width: 0;
+}
+
+.gm-spin-content {
+  transition: opacity var(--gm-duration-fast) ease;
+}
+
+.gm-spin-content-blur {
+  opacity: .42;
+  pointer-events: none;
+  user-select: none;
+}
+
+.gm-spin-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: rgb(var(--fill) / 36%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}

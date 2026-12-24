@@ -22,15 +22,16 @@ Glassmorphic UI 是一个基于 React 与 TypeScript 的玻璃拟态 UI 组件�
 
 ## 仓库结构
 
-- `packages/react/`：主要 React 组件包 `@glassmorphic-ui/react`
-  - `src/components/*.tsx`：单组件单文件实现（组件名即文件名，已标记 `'use client'`）
+- `packages/react/`：单一 React 组件包 `@glassmorphic-ui/react`（零运行时依赖，子路径导出 `./styles.css`、`./tokens.css`、`./tailwind.css`）
+  - `src/components/<name>/`：Ant Design 风格一组件一目录（`index.tsx` + 独立 `style.css`，已标记 `'use client'`）
+  - `src/theme/`：语义设计 Token（`tokens.css`）与 Tailwind CSS v4 材质工具类（`tailwind.css`）
+  - `src/styles/`：基础材质层（`base.css`）与降级策略层（`degradation.css`）
   - `src/utils/`：内部共享工具（浮层定位、滚动锁、QR 编码等）
   - `src/index.ts`：公共导出入口
-  - `src/styles.css`：组件独立样式入口
+  - `scripts/build-css.mjs`：构建时打包输出 `dist/{styles,tokens,tailwind}.css`
   - `test/`：组件单元测试
   - `dist/`：构建产物，不应手工编辑
-- `packages/tokens/tokens.css`：语义设计 Token
-- `packages/tailwind-plugin/glassmorphic.css`：Tailwind CSS v4 材质工具类
+- `DESIGN.md`：设计语言、五档材质与无障碍降级规范
 - `apps/docs/`：独立文档演示站 `@glassmorphic-ui/docs`（Next.js App Router）
   - `src/app/`：App Router 路由（`layout.tsx`、`page.tsx`、`getting-started/`、`foundations/`、`components/`、`components/[id]/`、`playground/`、`accessibility/`、`globals.css`）
   - `src/components/DocsShell.tsx`：站点壳子（Provider、顶栏、侧栏、移动抽屉、页脚与画布偏好上下文）
@@ -55,7 +56,7 @@ pnpm check        # 依次执行 typecheck、test、build
 ## 设计原则
 
 1. 玻璃效果必须服务于层级与可读性，不能只作为装饰。
-2. 优先复用 `packages/tokens/tokens.css` 中的语义 Token；新值若具有跨组件意义，应先抽象为 Token。
+2. 优先复用 `packages/react/src/theme/tokens.css` 中的语义 Token；新值若具有跨组件意义，应先抽象为 Token。
 3. 复杂背景上的正文容器优先采用 `thick` 或 `solid` 材质。
 4. 玻璃表面最多嵌套两层；更深层级使用实色表面。
 5. 同时验证 light、dark 与降低透明度状态。

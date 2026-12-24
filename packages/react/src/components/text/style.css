@@ -1,0 +1,39 @@
+/* ==========================================================================
+   GlassText
+   ========================================================================== */
+
+.gm-text { margin: 0; color: inherit; font: inherit; }
+.gm-text-display { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: .96; font-weight: 780; letter-spacing: -.075em; }
+.gm-text-title { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.02; font-weight: 760; letter-spacing: -.06em; }
+.gm-text-heading { font-size: 1.5rem; line-height: 1.15; font-weight: 740; letter-spacing: -.035em; }
+.gm-text-body { font-size: 1rem; line-height: 1.65; }
+.gm-text-label { font-size: .75rem; line-height: 1.35; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.gm-text-caption { font-size: .75rem; line-height: 1.45; }
+
+.gm-text-default { color: var(--ink); }
+.gm-text-muted { color: var(--muted); }
+.gm-text-accent { color: var(--gm-text-accent); }
+.gm-text-success { color: var(--gm-text-success); }
+.gm-text-danger { color: var(--gm-text-danger); }
+
+.gm-text-effect-gradient,
+.gm-text-effect-shimmer {
+  color: transparent;
+  background-image: var(--gm-text-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.gm-text-effect-glow {
+  text-shadow: var(--gm-text-glow);
+}
+
+.gm-text-effect-shimmer {
+  background-size: 220% 100%;
+  animation: gm-text-shimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes gm-text-shimmer {
+  0%, 20% { background-position: 100% 50%; }
+  65%, 100% { background-position: 0 50%; }
+}

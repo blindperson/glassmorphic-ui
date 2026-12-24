@@ -1,0 +1,19 @@
+/* GlassEmpty */
+.gm-empty { display: grid; place-items: center; max-width: 100%; min-width: 0; text-align: center; color: var(--ink); }
+.gm-empty-contained { border: 1px solid var(--gm-feedback-neutral-border); border-radius: 16px; background: var(--gm-control-surface-solid); }
+.gm-empty-content { min-width: 0; max-width: 100%; }
+.gm-empty-title { color: var(--ink); font-weight: 750; overflow-wrap: anywhere; }
+.gm-empty-description { max-width: 36rem; margin-top: 5px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+.gm-empty-icon { display: grid; place-items: center; color: var(--gm-feedback-neutral-ink); }
+.gm-empty-error .gm-empty-title, .gm-empty-error .gm-empty-icon { color: var(--gm-feedback-danger-ink); }
+.gm-empty-sm { gap: 8px; padding: 12px; }
+.gm-empty-md { gap: 10px; padding: 18px; }
+.gm-empty-lg { gap: 12px; padding: 24px; }
+.gm-empty-sm .gm-empty-icon { width: 36px; height: 36px; font-size: 24px; }
+.gm-empty-md .gm-empty-icon { width: 48px; height: 48px; font-size: 32px; }
+.gm-empty-lg .gm-empty-icon { width: 60px; height: 60px; font-size: 40px; }
+.gm-empty-sm .gm-empty-title { font-size: 13px; }
+.gm-empty-md .gm-empty-title { font-size: 15px; }
+.gm-empty-lg .gm-empty-title { font-size: 17px; }
+.gm-empty-action { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+.gm-empty-action :is(button, a) { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }

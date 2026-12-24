@@ -1,0 +1,92 @@
+/* ==========================================================================
+   GlassPopover & GlassPopconfirm
+   ========================================================================== */
+
+.gm-popover-trigger {
+  display: inline-flex;
+}
+
+.gm-popover {
+  z-index: 56;
+  min-width: 220px;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 14px 16px;
+  color: var(--ink);
+  border: 1px solid var(--gm-border-strong);
+  border-radius: var(--gm-radius-lg);
+  background: var(--gm-surface-overlay);
+  box-shadow: var(--gm-edge-highlight), var(--shadow);
+  backdrop-filter: blur(32px) saturate(170%);
+  -webkit-backdrop-filter: blur(32px) saturate(170%);
+}
+
+.gm-popover-title {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gm-border-subtle);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 780;
+}
+
+.gm-popover-body {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.gm-popconfirm {
+  display: grid;
+  gap: 14px;
+}
+
+.gm-popconfirm-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.gm-popconfirm-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gm-feedback-warning-fill);
+  color: var(--gm-feedback-warning-ink);
+  border: 1px solid var(--gm-feedback-warning-border);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.gm-popconfirm-icon-danger {
+  background: var(--gm-feedback-danger-fill);
+  color: var(--gm-feedback-danger-ink);
+  border-color: var(--gm-feedback-danger-border);
+}
+
+.gm-popconfirm-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.gm-popconfirm-title {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.gm-popconfirm-description {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.gm-popconfirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

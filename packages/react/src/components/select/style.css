@@ -1,0 +1,179 @@
+/* GlassSelect */
+.gm-select {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(100%, 240px);
+  min-width: min(180px, 100%);
+  max-width: 100%;
+}
+
+.gm-select-label {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.gm-select-control {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.gm-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--ink);
+  border: 1px solid var(--gm-control-border);
+  border-radius: 12px;
+  background: var(--gm-control-surface);
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color var(--gm-duration-fast) ease, box-shadow var(--gm-duration-fast) ease;
+}
+
+.gm-select-trigger-sm { min-height: 44px; font-size: 12px; }
+.gm-select-trigger-lg { min-height: 52px; font-size: 14px; }
+
+.gm-select-trigger:focus-visible {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 3px;
+}
+
+.gm-select-open {
+  border-color: var(--gm-control-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gm-control-accent) 28%, transparent);
+}
+
+.gm-select-trigger-invalid {
+  border-color: var(--gm-control-danger);
+}
+
+.gm-select-control-clear .gm-select-trigger { padding-right: 48px; }
+
+.gm-select-clear {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--muted);
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  background: transparent;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color var(--gm-duration-fast) ease, background var(--gm-duration-fast) ease;
+}
+
+.gm-select-clear:hover { color: var(--ink); background: var(--gm-control-hover); }
+.gm-select-clear:focus-visible { outline: 2px solid var(--gm-control-accent); outline-offset: 2px; }
+
+.gm-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gm-select-placeholder { color: var(--muted); }
+
+.gm-select-arrow {
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--gm-duration-fast) var(--gm-ease-smooth);
+  flex-shrink: 0;
+}
+
+.gm-select-open .gm-select-arrow {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.gm-select-portal {
+  position: fixed;
+  z-index: 55;
+  inset: 0;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+.gm-select-listbox {
+  z-index: 55;
+  max-width: calc(100vw - 24px);
+  max-height: min(260px, calc(100dvh - 24px));
+  overflow: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--gm-border-strong);
+  border-radius: 14px;
+  background: var(--gm-surface-overlay);
+  box-shadow: var(--gm-edge-highlight), var(--shadow);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  pointer-events: auto;
+}
+
+.gm-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.gm-select-option-disabled { opacity: .45; cursor: not-allowed; }
+
+.gm-select-option-highlighted {
+  background: var(--gm-control-hover);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gm-control-accent) 55%, transparent);
+}
+
+.gm-select-option-selected {
+  background: color-mix(in srgb, var(--gm-control-accent-fill) 34%, transparent);
+  color: var(--gm-control-accent-ink);
+}
+
+.gm-theme-dark .gm-select-option-selected {
+  color: var(--gm-text-accent);
+}
+
+.gm-select-option-selected.gm-select-option-highlighted {
+  box-shadow: inset 0 0 0 2px var(--gm-control-accent);
+}
+
+.gm-select-option-check { flex-shrink: 0; font-weight: 800; }
+
+.gm-select-hint,
+.gm-select-error-message { margin: 0; font-size: 11px; line-height: 1.45; }
+.gm-select-hint { color: var(--muted); }
+.gm-select-error-message { color: var(--gm-control-danger-ink); }

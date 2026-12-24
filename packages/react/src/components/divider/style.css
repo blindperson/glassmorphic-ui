@@ -1,0 +1,16 @@
+.gm-divider { border: 0; padding: 0; color: var(--gm-control-divider); }
+.gm-divider-horizontal { width: 100%; min-width: 0; height: 1px; background: var(--gm-control-divider); }
+.gm-divider-horizontal.gm-divider-spacing-sm { margin: 8px 0; }
+.gm-divider-horizontal.gm-divider-spacing-md { margin: 16px 0; }
+.gm-divider-horizontal.gm-divider-spacing-lg { margin: 24px 0; }
+.gm-divider-vertical { width: 1px; min-height: 24px; align-self: stretch; background: var(--gm-control-divider); }
+.gm-divider-vertical.gm-divider-spacing-sm { margin: 0 8px; }
+.gm-divider-vertical.gm-divider-spacing-md { margin: 0 12px; }
+.gm-divider-vertical.gm-divider-spacing-lg { margin: 0 16px; }
+.gm-divider-with-label { display: grid; align-items: center; gap: 12px; height: auto; background: none; }
+.gm-divider-label-start { grid-template-columns: 24px minmax(0, auto) 1fr; }
+.gm-divider-label-center { grid-template-columns: 1fr auto 1fr; }
+.gm-divider-label-end { grid-template-columns: 1fr auto 24px; }
+.gm-divider-line { height: 1px; background: var(--gm-control-divider); }
+.gm-divider-label-text { min-width: 0; color: var(--muted); font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.gm-divider-label-center .gm-divider-label-text { text-align: center; }

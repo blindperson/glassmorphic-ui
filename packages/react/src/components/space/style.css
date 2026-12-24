@@ -1,0 +1,18 @@
+/* ==========================================================================
+   GlassSpace & GlassDivider
+   ========================================================================== */
+
+.gm-space { display: flex; max-width: 100%; min-width: 0; }
+.gm-space > * { min-width: 0; }
+.gm-space-horizontal { flex-direction: row; }
+.gm-space-vertical { flex-direction: column; }
+.gm-space-sm { gap: 8px; }
+.gm-space-md { gap: 12px; }
+.gm-space-lg { gap: 16px; }
+.gm-space-align-start { align-items: flex-start; }
+.gm-space-align-center { align-items: center; }
+.gm-space-align-end { align-items: flex-end; }
+.gm-space-align-baseline { align-items: baseline; }
+.gm-space-align-stretch { align-items: stretch; }
+.gm-space-wrap { flex-wrap: wrap; }
+.gm-space-nowrap { flex-wrap: nowrap; }

@@ -60,7 +60,7 @@ export function App() {
           <GlassCard variant="regular" size="md">
             <GlassText variant="label" tone="accent">01 · 独立样式</GlassText>
             <h3 className="guide-card-title">无需依赖 Tailwind</h3>
-            <p className="guide-card-text"><code>@glassmorphic-ui/react/styles.css</code> 已内置全部标准 CSS 材质类；若项目使用 Tailwind v4，可额外导入 <code>@glassmorphic-ui/tailwind-plugin/css</code>。</p>
+            <p className="guide-card-text"><code>@glassmorphic-ui/react/styles.css</code> 已内置全部标准 CSS 材质类；若项目使用 Tailwind v4，也可按需导入 <code>@glassmorphic-ui/react/tokens.css</code> 与 <code>@glassmorphic-ui/react/tailwind.css</code>。</p>
           </GlassCard>
           <GlassCard variant="regular" size="md">
             <GlassText variant="label" tone="accent">02 · SSR 与 Portal</GlassText>

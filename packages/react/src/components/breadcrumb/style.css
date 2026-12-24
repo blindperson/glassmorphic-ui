@@ -1,0 +1,27 @@
+/* ==========================================================================
+   GlassBreadcrumb
+   ========================================================================== */
+
+.gm-breadcrumb { color: var(--ink); font-size: 13px; }
+.gm-breadcrumb-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.gm-breadcrumb-item { display: flex; align-items: center; gap: 6px; }
+
+.gm-breadcrumb-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 6px;
+  color: var(--muted);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--gm-duration-fast) ease;
+}
+
+.gm-breadcrumb-link:hover:not(:disabled):not(.gm-breadcrumb-link-inert) { color: var(--ink); }
+.gm-breadcrumb-link[aria-current="page"] { color: var(--ink); font-weight: 700; cursor: default; }
+.gm-breadcrumb-link-inert { cursor: default; }
+.gm-breadcrumb-separator { color: var(--muted); user-select: none; }

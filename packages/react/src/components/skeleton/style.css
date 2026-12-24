@@ -1,0 +1,26 @@
+/* GlassSkeleton */
+.gm-skeleton { display: block; max-width: 100%; min-width: 0; }
+.gm-skeleton-shapes { display: grid; max-width: 100%; }
+.gm-skeleton-sm .gm-skeleton-shapes { gap: 6px; }
+.gm-skeleton-md .gm-skeleton-shapes { gap: 8px; }
+.gm-skeleton-lg .gm-skeleton-shapes { gap: 10px; }
+.gm-skeleton-shape { display: block; max-width: 100%; background: linear-gradient(100deg, var(--gm-feedback-neutral-fill) 20%, var(--gm-control-surface-solid) 45%, var(--gm-feedback-neutral-fill) 70%); background-size: 200% 100%; }
+.gm-skeleton-text .gm-skeleton-shape { width: 100%; border-radius: 999px; }
+.gm-skeleton-text .gm-skeleton-line-last { width: 72%; }
+.gm-skeleton-text.gm-skeleton-sm .gm-skeleton-shape { height: 8px; }
+.gm-skeleton-text.gm-skeleton-md .gm-skeleton-shape { height: 11px; }
+.gm-skeleton-text.gm-skeleton-lg .gm-skeleton-shape { height: 14px; }
+.gm-skeleton-rectangular .gm-skeleton-shape { width: 100%; border-radius: 12px; }
+.gm-skeleton-rectangular.gm-skeleton-sm .gm-skeleton-shape { height: 80px; }
+.gm-skeleton-rectangular.gm-skeleton-md .gm-skeleton-shape { height: 120px; }
+.gm-skeleton-rectangular.gm-skeleton-lg .gm-skeleton-shape { height: 160px; }
+.gm-skeleton-circular .gm-skeleton-shape { border-radius: 50%; }
+.gm-skeleton-circular.gm-skeleton-sm .gm-skeleton-shape { width: 32px; height: 32px; }
+.gm-skeleton-circular.gm-skeleton-md .gm-skeleton-shape { width: 48px; height: 48px; }
+.gm-skeleton-circular.gm-skeleton-lg .gm-skeleton-shape { width: 64px; height: 64px; }
+.gm-skeleton-pulse .gm-skeleton-shape { animation: gm-skeleton-pulse 1.5s ease-in-out infinite; }
+.gm-skeleton-wave .gm-skeleton-shape { animation: gm-skeleton-wave 1.6s linear infinite; }
+.gm-skeleton-none .gm-skeleton-shape { background: var(--gm-feedback-neutral-fill); animation: none; }
+
+@keyframes gm-skeleton-pulse { 0%, 100% { opacity: .48; } 50% { opacity: 1; } }
+@keyframes gm-skeleton-wave { from { background-position: 200% 0; } to { background-position: -200% 0; } }

@@ -132,7 +132,7 @@ export function VerticalSpaceDemo() {
           <GlassSpace direction="vertical" size={verticalSize} align={verticalAlign} style={{ width: '100%' }}>
             <GlassCard variant="regular" size="sm">
               <GlassText variant="label" tone="accent">模块 01 · 配置 Token</GlassText>
-              <GlassText as="p" tone="muted">引入 @glassmorphic-ui/tokens 与基础样式表。</GlassText>
+              <GlassText as="p" tone="muted">引入 @glassmorphic-ui/react/tokens.css 与基础样式表。</GlassText>
             </GlassCard>
             <GlassCard variant="regular" size="sm">
               <GlassText variant="label" tone="accent">模块 02 · 包裹 Provider</GlassText>

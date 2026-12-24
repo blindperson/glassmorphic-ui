@@ -30,7 +30,8 @@
 ## 特性亮点
 
 - **59 个公开 API（57 个组件 + 2 个 Hook，覆盖 54 个组件文档页与 224 个可交互 Live Demo）**：覆盖基础、布局、导航、表单、数据展示、反馈与浮层（含 `GlassCommandPalette`、`GlassDatePicker`、`GlassPagination`、`GlassInputNumber`、`GlassStatistic`、`GlassDescriptions`、`GlassTimeline`、`GlassImage`、`GlassResult`、`GlassNotification`、`GlassFloatButton`、`GlassSegmented`、`GlassPopover`/`GlassPopconfirm`、`GlassAvatar`、`GlassCollapse`、`GlassTable`、零依赖标准 ISO `GlassQRCode`、`GlassToastProvider` 等）。
-- **独立标准 CSS**：`@glassmorphic-ui/react/styles.css` 不强制依赖 Tailwind CSS；同时提供 `@glassmorphic-ui/tokens` 与 `@glassmorphic-ui/tailwind-plugin`（Tailwind v4 CSS-first）。
+- **单包多出口、零运行时依赖**：`@glassmorphic-ui/react` 内置全部组件、独立标准 CSS（`./styles.css`，不强制依赖 Tailwind）、纯设计变量（`./tokens.css`）以及可选 Tailwind CSS v4 插件（`./tailwind.css`）。
+- **Ant Design 风格架构与全局配置**：按一组件一目录（`src/components/<name>/{index.tsx, style.css}`）就近内聚；`GlassProvider` 支持全局 `theme` / `accent` / `size` / `radius` / `disabled` / `reduceTransparency` 并同步透传至所有 Portal；支持 `GlassRadio.Group`、`GlassCheckbox.Group`、`GlassAvatar.Group`、`GlassFloatButton.Group` 复合组件点语法。
 - **Next.js App Router & SSR 就绪**：所有组件均声明 `'use client'` 与 `forwardRef`，Portal 浮层内置 `document` 守卫、滚动锁引用计数与明暗/降透明主题同步。
 - **默认无障碍与可靠降级**：全键盘操作、44px 触控基线、同时支持手动 `reduceTransparency` 与系统 `prefers-reduced-transparency` / `prefers-reduced-motion`。
 - **完整文档站（`apps/docs`）**：基于 Next.js 16 App Router（支持 SSR 与静态导出），内置 `⌘K` 全局命令面板、在线主题 Token 定制器、核心组件交互属性调节面板、可切换预览画布（透明棋盘格 / 业务纯底 / 复杂彩底）与真实场景模板 `/showcase`。
@@ -50,13 +51,14 @@ glassmorphic-ui/
 ├── apps/
 │   └── docs/                     # Next.js 16 App Router 文档站 (@glassmorphic-ui/docs)
 ├── packages/
-│   ├── react/                    # React 组件包 (@glassmorphic-ui/react)
-│   │   ├── src/components/       # 单组件单文件实现
-│   │   ├── src/utils/            # 浮层定位、滚动锁、ISO QR 编码等内部工具
-│   │   ├── src/styles.css        # 独立组件样式入口
-│   │   └── test/                 # 按分类拆分的 Vitest 单元测试
-│   ├── tokens/                   # 语义设计 Token (@glassmorphic-ui/tokens)
-│   └── tailwind-plugin/          # Tailwind CSS v4 材质插件 (@glassmorphic-ui/tailwind-plugin)
+│   └── react/                    # 单一组件库主包 (@glassmorphic-ui/react，零运行时依赖)
+│       ├── src/components/       # Ant Design 风格一组件一目录 (<name>/{index.tsx, style.css})
+│       ├── src/theme/            # 语义 Token (tokens.css) 与 Tailwind v4 插件 (tailwind.css)
+│       ├── src/styles/           # 基础材质层 (base.css) 与降级策略层 (degradation.css)
+│       ├── src/utils/            # 浮层定位、滚动锁、ISO QR 编码等内部工具
+│       ├── scripts/build-css.mjs # 自动打包 dist/{styles,tokens,tailwind}.css
+│       └── test/                 # 按分类拆分的 Vitest 单元测试
+├── DESIGN.md                     # 设计语言与材质降级规范
 ├── scripts/
 │   ├── verify-docs.mjs           # 公开 API ↔ 文档 ↔ Demo ↔ 测试一致性防漂移校验
 │   └── visual-audit.mjs          # 基于 agent-browser 的桌面/移动端自动化视觉巡检
@@ -103,8 +105,8 @@ export function App() {
 
 ```css
 @import "tailwindcss";
-@import "@glassmorphic-ui/tokens/css";
-@import "@glassmorphic-ui/tailwind-plugin/css";
+@import "@glassmorphic-ui/react/tokens.css";
+@import "@glassmorphic-ui/react/tailwind.css";
 ```
 
 ## 常用脚本

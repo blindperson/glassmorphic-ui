@@ -1,0 +1,72 @@
+/* ==========================================================================
+   GlassTextarea
+   ========================================================================== */
+
+.gm-textarea-field {
+  display: grid;
+  gap: 6px;
+}
+
+.gm-textarea-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gm-textarea-header > label {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.gm-textarea-count {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gm-textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 84px;
+  padding: 10px 12px;
+  color: var(--ink);
+  border: 1px solid var(--gm-control-border);
+  border-radius: 12px;
+  background: var(--gm-control-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color var(--gm-duration-fast) ease, box-shadow var(--gm-duration-fast) ease;
+}
+
+.gm-textarea-sm { min-height: 68px; padding: 8px 10px; font-size: 12px; }
+.gm-textarea-md { min-height: 88px; padding: 10px 12px; font-size: 13px; }
+.gm-textarea-lg { min-height: 112px; padding: 12px 14px; font-size: 14px; }
+.gm-textarea-autoresize { resize: none; overflow: hidden; }
+.gm-textarea::placeholder { color: var(--muted); }
+
+.gm-textarea:focus,
+.gm-textarea:focus-visible {
+  outline: none;
+  border-color: var(--gm-control-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gm-control-accent) 28%, transparent);
+}
+
+.gm-textarea-invalid {
+  border-color: var(--gm-control-danger);
+}
+
+.gm-textarea-invalid:focus,
+.gm-textarea-invalid:focus-visible {
+  border-color: var(--gm-control-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gm-control-danger) 28%, transparent);
+}
+
+.gm-textarea:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}

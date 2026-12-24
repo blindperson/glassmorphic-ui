@@ -1,0 +1,75 @@
+/* ==========================================================================
+   GlassFloatButton & GlassFloatButtonGroup
+   ========================================================================== */
+
+.gm-float-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--gm-border-strong);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--gm-edge-highlight), 0 12px 30px rgb(0 0 0 / 22%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  transition: transform var(--gm-duration-fast) var(--gm-ease-smooth), background var(--gm-duration-fast) ease;
+}
+
+.gm-float-btn-has-desc { width: 56px; height: 56px; }
+.gm-float-btn-circle { border-radius: 50%; }
+.gm-float-btn-square { border-radius: 14px; }
+.gm-float-btn-tinted { background: linear-gradient(145deg, rgb(var(--fill) / 78%), rgb(var(--fill) / 56%)); }
+.gm-float-btn-filled {
+  background: var(--gm-control-accent-fill);
+  color: var(--gm-control-accent-ink);
+  border-color: var(--gm-control-accent);
+}
+.gm-float-btn-fixed { position: fixed; z-index: 45; }
+.gm-float-btn:active:not(:disabled) { transform: scale(.94); }
+.gm-float-btn:disabled { opacity: .45; cursor: not-allowed; }
+.gm-float-btn:focus-visible { outline: 2px solid var(--gm-control-accent); outline-offset: 3px; }
+.gm-float-btn-icon { line-height: 1; }
+.gm-float-btn-desc { font-size: 10px; font-weight: 750; line-height: 1; }
+
+.gm-float-btn-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--gm-control-danger);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.gm-float-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gm-float-group-fixed { position: fixed; z-index: 45; }
+.gm-float-group-up { flex-direction: column; }
+.gm-float-group-down { flex-direction: column-reverse; }
+.gm-float-group-left { flex-direction: row; }
+.gm-float-group-right { flex-direction: row-reverse; }
+
+.gm-float-group-items {
+  display: flex;
+  flex-direction: inherit;
+  align-items: center;
+  gap: 10px;
+}

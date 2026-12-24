@@ -1,0 +1,65 @@
+.gm-tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--ink);
+  background: rgb(2 5 17 / 42%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.gm-tour-card {
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--gm-border-strong);
+  background: linear-gradient(145deg, rgb(var(--fill) / 90%), rgb(var(--fill) / 78%));
+  box-shadow: var(--gm-edge-highlight), var(--shadow);
+  backdrop-filter: blur(36px) saturate(180%);
+  -webkit-backdrop-filter: blur(36px) saturate(180%);
+  color: var(--ink);
+}
+
+.gm-tour-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.gm-tour-step-count { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+.gm-tour-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.gm-tour-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--ink); }
+.gm-tour-description { font-size: 13px; line-height: 1.55; color: var(--muted); }
+.gm-tour-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+.gm-tour-prev,
+.gm-tour-next {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--gm-control-border);
+  background: var(--gm-control-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gm-tour-prev:disabled { opacity: .5; cursor: not-allowed; }
+.gm-tour-next { background: var(--gm-control-accent-fill); color: var(--gm-control-accent-ink); border-color: transparent; }

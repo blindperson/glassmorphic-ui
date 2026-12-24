@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Base Material Surfaces (Standard CSS — works with or without Tailwind v4)
+   ========================================================================== */
+
+.gm-provider {
+  min-height: 100%;
+  color: var(--ink);
+}
+
+.gm-provider *,
+.gm-provider *::before,
+.gm-provider *::after,
+.gm-modal-backdrop,
+.gm-modal-backdrop *,
+.gm-sheet-backdrop,
+.gm-sheet-backdrop *,
+.gm-toast-portal,
+.gm-toast-portal *,
+.gm-select-portal,
+.gm-select-portal *,
+.gm-dropdown-menu,
+.gm-dropdown-menu *,
+.gm-popover,
+.gm-popover *,
+.gm-cmd-backdrop,
+.gm-cmd-backdrop *,
+.gm-tour-overlay,
+.gm-tour-overlay * {
+  box-sizing: border-box;
+}
+
+.gm-glass-thin,
+.gm-glass-regular,
+.gm-glass-thick,
+.gm-glass-bar {
+  background: rgb(var(--fill) / var(--gm-material-fill));
+  backdrop-filter: blur(var(--gm-material-blur)) saturate(var(--gm-saturate));
+  -webkit-backdrop-filter: blur(var(--gm-material-blur)) saturate(var(--gm-saturate));
+  border: 1px solid var(--line);
+  box-shadow: var(--gm-edge-highlight), var(--shadow);
+}
+
+.gm-glass-thin {
+  --gm-material-blur: var(--gm-custom-blur, 12px);
+  --gm-material-fill: var(--gm-custom-fill-alpha, 9%);
+}
+
+.gm-glass-regular {
+  --gm-material-blur: var(--gm-custom-blur, 20px);
+  --gm-material-fill: var(--gm-custom-fill-alpha, 15%);
+}
+
+.gm-glass-thick {
+  --gm-material-blur: var(--gm-custom-blur, 32px);
+  --gm-material-fill: var(--gm-custom-fill-alpha, 23%);
+}
+
+.gm-glass-bar {
+  --gm-material-blur: var(--gm-custom-blur, 24px);
+  --gm-material-fill: var(--gm-custom-fill-alpha, 18%);
+}
+
+.gm-glass-solid {
+  background: var(--solid);
+  border: 1px solid var(--gm-border-subtle);
+  box-shadow: var(--shadow);
+}
+
+.gm-glass-edge {
+  box-shadow: var(--gm-edge-highlight), var(--shadow);
+}
+
+.gm-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Feedback: GlassAlert, GlassProgress, GlassBadge, GlassEmpty, GlassSkeleton, GlassToast
+   ========================================================================== */
+
+.gm-alert-info, .gm-progress-info, .gm-toast-info, .gm-feedback-info {
+  --gm-feedback-ink: var(--gm-feedback-info-ink);
+  --gm-feedback-fill: var(--gm-feedback-info-fill);
+  --gm-feedback-border: var(--gm-feedback-info-border);
+}
+
+.gm-alert-success, .gm-progress-success, .gm-badge-success, .gm-toast-success, .gm-feedback-success {
+  --gm-feedback-ink: var(--gm-feedback-success-ink);
+  --gm-feedback-fill: var(--gm-feedback-success-fill);
+  --gm-feedback-border: var(--gm-feedback-success-border);
+}
+
+.gm-alert-warning, .gm-progress-warning, .gm-badge-warning, .gm-toast-warning, .gm-feedback-warning {
+  --gm-feedback-ink: var(--gm-feedback-warning-ink);
+  --gm-feedback-fill: var(--gm-feedback-warning-fill);
+  --gm-feedback-border: var(--gm-feedback-warning-border);
+}
+
+.gm-alert-danger, .gm-progress-danger, .gm-badge-danger, .gm-toast-danger, .gm-feedback-danger {
+  --gm-feedback-ink: var(--gm-feedback-danger-ink);
+  --gm-feedback-fill: var(--gm-feedback-danger-fill);
+  --gm-feedback-border: var(--gm-feedback-danger-border);
+}
+
+.gm-progress-neutral, .gm-badge-neutral, .gm-feedback-neutral {
+  --gm-feedback-ink: var(--gm-feedback-neutral-ink);
+  --gm-feedback-fill: var(--gm-feedback-neutral-fill);
+  --gm-feedback-border: var(--gm-feedback-neutral-border);
+}
+
+.gm-badge-accent {
+  --gm-feedback-ink: var(--gm-control-accent-ink);
+  --gm-feedback-fill: var(--gm-control-accent-fill);
+  --gm-feedback-border: var(--gm-control-accent);
+}

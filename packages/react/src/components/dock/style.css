@@ -1,0 +1,45 @@
+/* ==========================================================================
+   GlassDock
+   ========================================================================== */
+
+.gm-dock {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 68px;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 22px;
+}
+
+.gm-dock-item {
+  --gm-dock-scale: 1;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border: 0;
+  border-radius: 14px;
+  background: var(--gm-control-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 17%);
+  font: inherit;
+  cursor: pointer;
+  transform: scale(var(--gm-dock-scale));
+  transform-origin: bottom center;
+  transition: transform var(--gm-duration-fast) var(--gm-ease-smooth),
+              background var(--gm-duration-fast) ease;
+}
+
+.gm-dock-item:hover:not(:disabled),
+.gm-dock-item:focus-visible {
+  background: var(--gm-control-hover);
+}
+
+.gm-dock-item:disabled,
+.gm-tab:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}

@@ -1,0 +1,78 @@
+/* ==========================================================================
+   GlassSegmented
+   ========================================================================== */
+
+.gm-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+  border: 1px solid var(--gm-border-subtle);
+  border-radius: 13px;
+  background: var(--gm-surface-inset);
+}
+
+.gm-segmented-block {
+  display: flex;
+  width: 100%;
+}
+
+.gm-segmented-disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.gm-segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--gm-duration-fast) var(--gm-ease-smooth),
+              color var(--gm-duration-fast) ease,
+              box-shadow var(--gm-duration-fast) ease;
+}
+
+.gm-segmented-block .gm-segmented-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.gm-segmented-sm .gm-segmented-item { min-height: 32px; padding: 0 10px; font-size: 12px; }
+.gm-segmented-md .gm-segmented-item { min-height: 38px; padding: 0 14px; font-size: 13px; }
+.gm-segmented-lg .gm-segmented-item { min-height: 44px; padding: 0 18px; font-size: 14px; }
+
+.gm-segmented-item-selected {
+  color: var(--ink);
+  background: var(--gm-surface-elevated);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.gm-segmented-item-disabled,
+.gm-segmented-item:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.gm-segmented-item:focus-visible {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 2px;
+}
+
+.gm-segmented-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,31 @@
+/* ==========================================================================
+   GlassCard
+   ========================================================================== */
+
+.gm-card {
+  position: relative;
+}
+
+.gm-card-no-edge {
+  box-shadow: var(--shadow);
+}
+
+.gm-card-size-sm { padding: 14px; }
+.gm-card-size-md { padding: 23px; }
+.gm-card-size-lg { padding: 32px; }
+
+.gm-card-radius-sm { border-radius: 10px; }
+.gm-card-radius-md { border-radius: 16px; }
+.gm-card-radius-lg { border-radius: 22px; }
+.gm-card-radius-xl { border-radius: 28px; }
+
+.gm-card-interactive {
+  transition: transform var(--gm-duration-fast) var(--gm-ease-smooth),
+              box-shadow var(--gm-duration-fast) var(--gm-ease-smooth);
+}
+
+@media (hover: hover) {
+  .gm-card-interactive:hover { transform: translateY(-2px); }
+}
+
+.gm-card-interactive:active { transform: scale(.98); }

@@ -1,0 +1,143 @@
+/* GlassRadio */
+.gm-radio {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.gm-radio-circle {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--gm-control-border);
+  border-radius: 50%;
+  background: var(--gm-control-surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%);
+  transition: background var(--gm-duration-fast) ease,
+              border-color var(--gm-duration-fast) ease,
+              transform var(--gm-duration-fast) var(--gm-ease-smooth);
+}
+
+.gm-radio-dot {
+  border-radius: 50%;
+  background: var(--gm-control-accent-ink);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity var(--gm-duration-fast) ease, transform var(--gm-duration-fast) var(--gm-ease-smooth);
+}
+
+.gm-radio-input:checked + .gm-radio-circle {
+  border-color: var(--gm-control-accent);
+  background: var(--gm-control-accent-fill);
+}
+
+.gm-radio-input:checked + .gm-radio-circle .gm-radio-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gm-radio-input:focus-visible + .gm-radio-circle {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 3px;
+}
+
+.gm-radio-input[aria-invalid="true"] + .gm-radio-circle {
+  border-color: var(--gm-control-danger);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gm-control-danger) 28%, transparent);
+}
+
+.gm-radio:active:not(.gm-radio-disabled) .gm-radio-circle { transform: scale(.94); }
+
+.gm-radio-label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.gm-radio-sm .gm-radio-circle { width: 18px; height: 18px; }
+.gm-radio-sm .gm-radio-dot { width: 8px; height: 8px; }
+.gm-radio-md .gm-radio-circle { width: 22px; height: 22px; }
+.gm-radio-md .gm-radio-dot { width: 10px; height: 10px; }
+.gm-radio-lg .gm-radio-circle { width: 26px; height: 26px; }
+.gm-radio-lg .gm-radio-dot { width: 12px; height: 12px; }
+
+/* ==========================================================================
+   GlassRadioGroup & GlassCheckboxGroup
+   ========================================================================== */
+
+.gm-choice-group {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.gm-choice-group-legend {
+  padding: 0;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.gm-choice-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.gm-choice-group-vertical .gm-choice-group-items {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gm-choice-group-card .gm-choice-group-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.gm-choice-group-card.gm-choice-group-vertical .gm-choice-group-items {
+  grid-template-columns: 1fr;
+}
+
+.gm-choice-card {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--gm-control-border);
+  border-radius: var(--gm-radius-md);
+  background: var(--gm-control-surface);
+  align-items: flex-start;
+  transition: border-color var(--gm-duration-fast) ease, background var(--gm-duration-fast) ease, box-shadow var(--gm-duration-fast) ease;
+}
+
+.gm-choice-card-checked {
+  border-color: var(--gm-control-accent);
+  background: color-mix(in srgb, var(--gm-control-accent-fill) 16%, var(--gm-control-surface));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 26%);
+}
+
+.gm-choice-card-body {
+  display: grid;
+  gap: 3px;
+}
+
+.gm-choice-card-title {
+  color: var(--ink);
+  font-weight: 720;
+  line-height: 1.35;
+}
+
+.gm-choice-card-desc {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}

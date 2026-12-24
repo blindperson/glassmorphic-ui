@@ -1,0 +1,99 @@
+/* ==========================================================================
+   GlassStatistic
+   ========================================================================== */
+
+.gm-statistic {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: var(--gm-radius-lg);
+  color: var(--ink);
+}
+
+.gm-statistic-plain {
+  padding: 4px 0;
+  border-radius: 0;
+}
+
+.gm-statistic-sm { padding: 14px 16px; gap: 6px; }
+.gm-statistic-lg { padding: 22px 24px; gap: 10px; }
+
+.gm-statistic-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gm-statistic-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gm-statistic-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.gm-statistic-trend-up {
+  color: var(--gm-feedback-success-ink);
+  background: var(--gm-feedback-success-fill);
+  border-color: var(--gm-feedback-success-border);
+}
+
+.gm-statistic-trend-down {
+  color: var(--gm-feedback-danger-ink);
+  background: var(--gm-feedback-danger-fill);
+  border-color: var(--gm-feedback-danger-border);
+}
+
+.gm-statistic-trend-flat {
+  color: var(--gm-feedback-neutral-ink);
+  background: var(--gm-feedback-neutral-fill);
+  border-color: var(--gm-feedback-neutral-border);
+}
+
+.gm-statistic-value {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  color: var(--ink);
+  font-weight: 820;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gm-statistic-sm .gm-statistic-number { font-size: 22px; }
+.gm-statistic-md .gm-statistic-number { font-size: 30px; }
+.gm-statistic-lg .gm-statistic-number { font-size: 38px; }
+
+.gm-statistic-prefix,
+.gm-statistic-suffix {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.gm-statistic-loading {
+  padding: 6px 0;
+}
+
+.gm-statistic-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}

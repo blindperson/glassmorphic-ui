@@ -1,0 +1,116 @@
+/* ==========================================================================
+   GlassSwitch, GlassCheckbox, GlassRadio, GlassSlider, GlassSelect
+   ========================================================================== */
+
+.gm-switch {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.gm-switch-disabled,
+.gm-checkbox-disabled,
+.gm-select-disabled,
+.gm-radio-disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.gm-switch-input,
+.gm-checkbox-input,
+.gm-radio-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gm-switch-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--gm-control-border);
+  background: var(--gm-control-surface);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 10%);
+  transition: background var(--gm-duration-fast) ease, border-color var(--gm-duration-fast) ease;
+}
+
+.gm-switch-thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 22%);
+  transform: translateY(-50%);
+  transition: transform var(--gm-duration-fast) var(--gm-ease-smooth);
+}
+
+.gm-switch-input:checked + .gm-switch-track {
+  background: var(--gm-control-accent-fill);
+  border-color: var(--gm-control-accent);
+}
+
+.gm-switch-input:checked + .gm-switch-track .gm-switch-thumb {
+  transform: translate(var(--gm-switch-travel), -50%);
+}
+
+.gm-switch-input:focus-visible + .gm-switch-track {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 3px;
+}
+
+.gm-switch-sm { --gm-switch-travel: 14px; }
+.gm-switch-sm .gm-switch-track { width: 34px; height: 20px; }
+.gm-switch-sm .gm-switch-thumb { width: 14px; height: 14px; }
+
+.gm-switch-md { --gm-switch-travel: 18px; }
+.gm-switch-md .gm-switch-track { width: 42px; height: 24px; }
+.gm-switch-md .gm-switch-thumb { width: 18px; height: 18px; }
+
+.gm-switch-lg { --gm-switch-travel: 22px; }
+.gm-switch-lg .gm-switch-track { width: 50px; height: 28px; }
+.gm-switch-lg .gm-switch-thumb { width: 22px; height: 22px; }
+
+/* Extra track room when checkedLabel / uncheckedLabel are rendered inside */
+.gm-switch-labeled.gm-switch-sm { --gm-switch-travel: 24px; }
+.gm-switch-labeled.gm-switch-sm .gm-switch-track { width: 44px; }
+.gm-switch-labeled.gm-switch-md { --gm-switch-travel: 28px; }
+.gm-switch-labeled.gm-switch-md .gm-switch-track { width: 52px; }
+.gm-switch-labeled.gm-switch-lg { --gm-switch-travel: 32px; }
+.gm-switch-labeled.gm-switch-lg .gm-switch-track { width: 60px; }
+
+.gm-switch-state-label {
+  position: absolute;
+  left: 7px;
+  color: var(--gm-control-accent-ink);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.gm-switch-input:not(:checked) + .gm-switch-track .gm-switch-state-label {
+  left: auto;
+  right: 7px;
+  color: var(--ink);
+}
+
+.gm-switch-label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,12 @@
+/* GlassBadge */
+.gm-badge-wrapper { position: relative; display: inline-flex; max-width: 100%; vertical-align: middle; }
+.gm-badge-wrapper > *:not(.gm-badge):not(.gm-sr-only) { min-width: 0; }
+.gm-badge { display: inline-flex; align-items: center; justify-content: center; color: var(--gm-feedback-ink); border: 1px solid var(--gm-feedback-border); border-radius: 999px; background: var(--gm-feedback-fill); font-weight: 800; line-height: 1; white-space: nowrap; pointer-events: none; }
+.gm-badge-has-children > .gm-badge { position: absolute; z-index: 1; top: 0; right: 0; transform: translate(45%, -45%); }
+.gm-badge-sm { min-width: 16px; height: 16px; padding: 0 5px; font-size: 9px; }
+.gm-badge-md { min-width: 20px; height: 20px; padding: 0 6px; font-size: 10px; }
+.gm-badge-lg { min-width: 24px; height: 24px; padding: 0 7px; font-size: 11px; }
+.gm-badge-dot.gm-badge-sm { width: 7px; min-width: 7px; height: 7px; padding: 0; }
+.gm-badge-dot.gm-badge-md { width: 9px; min-width: 9px; height: 9px; padding: 0; }
+.gm-badge-dot.gm-badge-lg { width: 11px; min-width: 11px; height: 11px; padding: 0; }
+.gm-badge-wrapper:not(.gm-badge-has-children) > .gm-badge { position: static; transform: none; }

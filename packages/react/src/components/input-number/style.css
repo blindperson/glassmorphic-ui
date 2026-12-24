@@ -1,0 +1,44 @@
+/* ==========================================================================
+   GlassInputNumber
+   ========================================================================== */
+
+.gm-input-number-wrap {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gm-input-number-sm { min-height: 36px; }
+.gm-input-number-md { min-height: 44px; }
+.gm-input-number-lg { min-height: 50px; }
+
+.gm-input-number-input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gm-input-number-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  align-self: stretch;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--gm-duration-fast) ease, color var(--gm-duration-fast) ease;
+}
+
+.gm-input-number-sm .gm-input-number-btn { flex-basis: 34px; width: 34px; font-size: 14px; }
+.gm-input-number-lg .gm-input-number-btn { flex-basis: 46px; width: 46px; font-size: 18px; }
+
+.gm-input-number-dec { border-right: 1px solid var(--gm-border-subtle); }
+.gm-input-number-inc { border-left: 1px solid var(--gm-border-subtle); }
+
+.gm-input-number-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}

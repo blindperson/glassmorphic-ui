@@ -1,0 +1,130 @@
+/* ==========================================================================
+   GlassPagination
+   ========================================================================== */
+
+.gm-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.gm-pagination-disabled {
+  opacity: .55;
+}
+
+.gm-pagination-total {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gm-pagination-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.gm-pagination-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--gm-control-border);
+  border-radius: var(--gm-radius-md);
+  background: var(--gm-control-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--gm-duration-fast) ease, border-color var(--gm-duration-fast) ease, color var(--gm-duration-fast) ease;
+}
+
+.gm-pagination-sm .gm-pagination-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--gm-radius-sm);
+  font-size: 12px;
+}
+
+.gm-pagination-btn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+.gm-pagination-btn:focus-visible,
+.gm-pagination-select:focus-visible,
+.gm-pagination-jump-input:focus-visible {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 2px;
+}
+
+.gm-pagination-btn-active {
+  border-color: var(--gm-control-accent);
+  background: var(--gm-control-accent-fill);
+  color: var(--gm-control-accent-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%);
+}
+
+.gm-pagination-ellipsis {
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.gm-pagination-simple-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gm-pagination-simple-status b {
+  color: var(--ink);
+}
+
+.gm-pagination-slash {
+  opacity: .55;
+}
+
+.gm-pagination-sizer,
+.gm-pagination-jumper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.gm-pagination-select,
+.gm-pagination-jump-input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--gm-control-border);
+  border-radius: var(--gm-radius-sm);
+  background: var(--gm-control-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.gm-pagination-sm .gm-pagination-select,
+.gm-pagination-sm .gm-pagination-jump-input {
+  height: 32px;
+}
+
+.gm-pagination-jump-input {
+  width: 56px;
+  text-align: center;
+}

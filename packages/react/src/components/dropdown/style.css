@@ -1,0 +1,92 @@
+/* ==========================================================================
+   GlassDropdown & GlassMenu
+   ========================================================================== */
+
+.gm-dropdown { display: inline-block; }
+
+.gm-dropdown-menu,
+.gm-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 180px;
+  max-width: min(320px, calc(100vw - 24px));
+  margin: 0;
+  padding: 6px;
+  color: var(--ink);
+  border: 1px solid var(--gm-border-strong);
+  border-radius: 14px;
+  background: var(--gm-surface-overlay);
+  box-shadow: var(--gm-edge-highlight), var(--shadow);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+.gm-dropdown-menu {
+  z-index: 55;
+  max-height: min(360px, calc(100dvh - 24px));
+  overflow: auto;
+}
+
+.gm-menu { max-width: 100%; }
+
+.gm-dropdown-item,
+.gm-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background var(--gm-duration-fast) ease, box-shadow var(--gm-duration-fast) ease;
+}
+
+.gm-menu-item-selected {
+  background: color-mix(in srgb, var(--gm-control-accent-fill) 32%, transparent);
+  color: var(--gm-text-accent);
+}
+
+.gm-dropdown-item:disabled,
+.gm-dropdown-item-disabled,
+.gm-menu-item:disabled,
+.gm-menu-item-disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.gm-dropdown-item-danger,
+.gm-menu-item-danger {
+  color: var(--gm-text-danger);
+}
+
+.gm-dropdown-item:focus-visible,
+.gm-menu-item:focus-visible {
+  outline: none;
+  background: var(--gm-control-hover);
+  box-shadow: inset 0 0 0 2px var(--gm-control-accent);
+}
+
+.gm-dropdown-item-icon,
+.gm-menu-item-icon {
+  display: grid;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+}
+
+.gm-dropdown-item-label,
+.gm-menu-item-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

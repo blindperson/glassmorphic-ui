@@ -1,0 +1,17 @@
+/* GlassProgress */
+.gm-progress { display: grid; gap: 6px; width: 100%; min-width: 0; }
+.gm-progress-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.gm-progress-label, .gm-progress-value { font-size: 12px; }
+.gm-progress-label { color: var(--ink); font-weight: 750; }
+.gm-progress-value { color: var(--muted); font-variant-numeric: tabular-nums; }
+.gm-progress-track { overflow: hidden; width: 100%; border: 1px solid var(--gm-feedback-border); border-radius: 999px; background: var(--gm-feedback-fill); }
+.gm-progress-sm .gm-progress-track { height: 4px; }
+.gm-progress-md .gm-progress-track { height: 7px; }
+.gm-progress-lg .gm-progress-track { height: 10px; }
+.gm-progress-indicator { display: block; width: var(--gm-progress-percent); height: 100%; border-radius: inherit; background: var(--gm-feedback-ink); transition: width var(--gm-duration-base) var(--gm-ease-smooth); }
+.gm-progress-indeterminate .gm-progress-indicator { width: 40%; animation: gm-progress-indeterminate 1.35s ease-in-out infinite; }
+
+@keyframes gm-progress-indeterminate {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(350%); }
+}

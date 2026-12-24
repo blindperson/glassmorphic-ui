@@ -1,0 +1,2 @@
+.gm-watermark { position: relative; }
+.gm-watermark-overlay { position: absolute; inset: 0; pointer-events: none; }

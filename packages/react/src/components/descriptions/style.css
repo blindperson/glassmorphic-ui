@@ -1,0 +1,116 @@
+/* ==========================================================================
+   GlassDescriptions
+   ========================================================================== */
+
+.gm-descriptions {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: var(--gm-radius-lg);
+  color: var(--ink);
+}
+
+.gm-descriptions-plain {
+  padding: 0;
+  border-radius: 0;
+}
+
+.gm-descriptions-sm { padding: 14px 16px; gap: 10px; }
+
+.gm-descriptions-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gm-descriptions-title {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 780;
+  letter-spacing: -.02em;
+}
+
+.gm-descriptions-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gm-desc-cols, 2), minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+}
+
+.gm-descriptions-item {
+  grid-column: span var(--gm-desc-span, 1);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gm-descriptions-vertical .gm-descriptions-item {
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gm-descriptions-label {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.gm-descriptions-horizontal:not(.gm-descriptions-bordered) .gm-descriptions-label::after {
+  content: ":";
+  margin-left: 2px;
+}
+
+.gm-descriptions-value {
+  margin: 0;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.gm-descriptions-bordered .gm-descriptions-grid {
+  gap: 0;
+  border: 1px solid var(--gm-border-subtle);
+  border-radius: var(--gm-radius-md);
+  overflow: hidden;
+}
+
+.gm-descriptions-bordered .gm-descriptions-item {
+  display: grid;
+  grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+  border-right: 1px solid var(--gm-border-subtle);
+  border-bottom: 1px solid var(--gm-border-subtle);
+}
+
+.gm-descriptions-bordered.gm-descriptions-vertical .gm-descriptions-item {
+  grid-template-columns: 1fr;
+}
+
+.gm-descriptions-bordered .gm-descriptions-label {
+  padding: 10px 14px;
+  background: var(--gm-surface-inset);
+  border-right: 1px solid var(--gm-border-subtle);
+}
+
+.gm-descriptions-bordered.gm-descriptions-vertical .gm-descriptions-label {
+  border-right: 0;
+  border-bottom: 1px solid var(--gm-border-subtle);
+}
+
+.gm-descriptions-bordered .gm-descriptions-value {
+  padding: 10px 14px;
+}
+
+.gm-descriptions-sm.gm-descriptions-bordered .gm-descriptions-label,
+.gm-descriptions-sm.gm-descriptions-bordered .gm-descriptions-value {
+  padding: 7px 10px;
+  font-size: 12px;
+}

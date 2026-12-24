@@ -1,0 +1,85 @@
+/* ==========================================================================
+   GlassUpload
+   ========================================================================== */
+
+.gm-upload { display: flex; flex-direction: column; gap: 12px; }
+
+.gm-upload-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 120px;
+  padding: 20px;
+  border: 2px dashed var(--gm-control-border);
+  border-radius: 16px;
+  background: var(--gm-control-surface);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--gm-duration-fast) ease, background var(--gm-duration-fast) ease;
+}
+
+.gm-upload-zone:focus-visible {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 3px;
+  border-color: var(--gm-control-accent);
+}
+
+.gm-upload-zone-active {
+  border-color: var(--gm-control-accent);
+  background: color-mix(in srgb, var(--gm-control-accent) 14%, var(--gm-control-surface));
+}
+
+.gm-upload-disabled { opacity: .55; cursor: not-allowed; }
+.gm-upload-input { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.gm-upload-icon { font-size: 28px; line-height: 1; }
+.gm-upload-text { font-weight: 700; font-size: 13px; }
+.gm-upload-hint { font-size: 12px; color: var(--muted); }
+
+.gm-upload-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+.gm-upload-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid var(--gm-border-subtle);
+  border-radius: 12px;
+  background: var(--gm-control-surface);
+  overflow: hidden;
+}
+
+.gm-upload-item-error {
+  border-color: var(--gm-feedback-danger-border);
+  background: var(--gm-feedback-danger-fill);
+}
+
+.gm-upload-item-error .gm-upload-status { color: var(--gm-feedback-danger-ink); }
+.gm-upload-item-done .gm-upload-status { color: var(--gm-feedback-success-ink); }
+
+.gm-upload-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 650; }
+.gm-upload-status { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+.gm-upload-remove {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  margin: -6px -4px -6px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.gm-upload-progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--gm-control-accent); transition: width .2s ease; }

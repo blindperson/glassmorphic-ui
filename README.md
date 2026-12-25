@@ -7,7 +7,7 @@
 
 ## 生态推荐 · 慧言 API（全球大模型统一接口）
 
-如果你正在使用本组件库搭建 AI 对话应用、Agent 工作台或 SaaS 控制台，推荐使用 **[慧言 API（api.huiyan-ai.com）](https://api.huiyan-ai.com/)** 一站式接入全球大模型算力：
+如果你正在使用本组件库搭建 AI 对话应用、Agent 工作台或 SaaS 控制台，推荐使用 **[慧言 API（api.huiyan-ai.com）](https://api.huiyan-ai.cn/)** 一站式接入全球大模型算力：
 
 > **一个接口，直连全球 153+ 顶尖与国产旗舰大模型 · 模型倍率同步官网，充值 `1 元 = 1 美元额度`（约官方 1 折）。**
 
@@ -16,7 +16,7 @@
 - **独立密钥与精准成本控权**：支持按应用分配独立密钥、模型分组与额度上限，实时追踪每次调用 Token 消耗与账单明细，支持免登查额与在线流式测试工作台。
 - **稳定运营与企业合规**：自 2023 年 2 月起持续稳定运营，支持公对公打款、签署合同与开具增值税发票。
 
-### 部分最新热门模型与参考价格（更多见 [模型广场](https://api.huiyan-ai.com/pricing)）
+### 部分最新热门模型与参考价格（更多见 [模型广场](https://api.huiyan-ai.cn/pricing)）
 
 | 模型 | 厂商 | 输入（/1M Tokens） | 输出（/1M Tokens） | 缓存读取（/1M Tokens） | 适用场景 |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -29,9 +29,9 @@
 | `deepseek-v4.1-flash` | DeepSeek | ¥0.8 | ¥3.2 | ¥0.016 | 高性价比推理与代码生成 |
 | `glm-5.3-flash` | Z.AI / 智谱 | ¥0.64 | ¥2.24 | ¥0.184 | 原生多模态编程与长程 Agent |
 
-> 价格摘自 [慧言模型广场](https://api.huiyan-ai.com/pricing)，不同分组倍率与实时价格以官网展示为准。
+> 价格摘自 [慧言模型广场](https://api.huiyan-ai.cn/pricing)，不同分组倍率与实时价格以官网展示为准。
 
-👉 立即体验：**[https://api.huiyan-ai.com/](https://api.huiyan-ai.com/)** · 查看全部 153+ 模型报价：**[https://api.huiyan-ai.com/pricing](https://api.huiyan-ai.com/pricing)**
+👉 立即体验：**[https://api.huiyan-ai.cn/](https://api.huiyan-ai.cn/)** · 查看全部 153+ 模型报价：**[https://api.huiyan-ai.cn/pricing](https://api.huiyan-ai.cn/pricing)**
 
 ## 界面预览与使用案例
 

@@ -80,3 +80,16 @@
 
 .gm-tag-close:hover { opacity: 1; background: rgb(0 0 0 / 22%); }
 .gm-tag-close:focus-visible { outline: 2px solid var(--gm-control-accent); outline-offset: 2px; }
+
+.gm-tag-borderless { border-color: transparent; }
+.gm-tag-icon { display: inline-flex; align-items: center; line-height: 1; }
+
+.gm-tag-checkable {
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--gm-duration-fast) ease, border-color var(--gm-duration-fast) ease, transform var(--gm-duration-fast) ease;
+}
+
+.gm-tag-checkable:active:not(:disabled) { transform: scale(.96); }
+.gm-tag-checkable:disabled { opacity: .45; cursor: not-allowed; }
+.gm-tag-checkable:focus-visible { outline: 2px solid var(--gm-control-accent); outline-offset: 2px; }

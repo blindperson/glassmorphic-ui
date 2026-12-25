@@ -19,9 +19,12 @@ import { useGlass } from '../config-provider/index.js'
 export type GlassPopoverProps = {
   content: ReactNode
   title?: ReactNode
+  footer?: ReactNode
   children: ReactElement
   trigger?: 'click' | 'hover'
   placement?: FloatingPlacement
+  arrow?: boolean
+  maxWidth?: number | string
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
@@ -33,9 +36,12 @@ export type GlassPopoverProps = {
 export function GlassPopover({
   content,
   title,
+  footer,
   children,
   trigger = 'click',
   placement = 'bottom-start',
+  arrow = true,
+  maxWidth,
   open: controlledOpen,
   defaultOpen = false,
   onOpenChange,
@@ -179,9 +185,16 @@ export function GlassPopover({
             'gm-glass-thick',
             `gm-theme-${theme}`,
             reduceTransparency && 'gm-reduce-transparency',
+            arrow && 'gm-popover-has-arrow',
             contentClassName,
           )}
-          style={{ ...tokenStyle, position: 'fixed', top: position.top, left: position.left }}
+          style={{
+            ...tokenStyle,
+            position: 'fixed',
+            top: position.top,
+            left: position.left,
+            ...(maxWidth !== undefined ? { maxWidth: typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth } : {}),
+          }}
           onPointerEnter={trigger === 'hover' ? clearHoverTimer : undefined}
           onPointerLeave={trigger === 'hover' ? scheduleHoverClose : undefined}
         >
@@ -189,6 +202,9 @@ export function GlassPopover({
             <div id={titleId} className="gm-popover-title">{title}</div>
           )}
           <div className="gm-popover-body">{content}</div>
+          {footer !== undefined && footer !== null && (
+            <div className="gm-popover-footer">{footer}</div>
+          )}
         </div>,
         document.body,
       )}

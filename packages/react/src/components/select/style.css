@@ -173,6 +173,128 @@
 
 .gm-select-option-check { flex-shrink: 0; font-weight: 800; }
 
+.gm-select-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.gm-select-option-wrap {
+  display: grid;
+  gap: 2px;
+}
+
+.gm-select-group-label {
+  padding: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.gm-select-option-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.gm-select-option-copy {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gm-select-option-desc {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.gm-select-search {
+  padding: 4px 4px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--gm-border-subtle);
+}
+
+.gm-select-search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--gm-control-border);
+  border-radius: 8px;
+  background: var(--gm-control-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.gm-select-search-input:focus {
+  border-color: var(--gm-control-accent);
+}
+
+.gm-select-empty {
+  padding: 18px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.gm-select-trigger-multiple {
+  height: auto;
+  min-height: 44px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.gm-select-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gm-select-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--gm-border-subtle);
+  border-radius: 999px;
+  background: var(--gm-surface-elevated);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.gm-select-tag-more {
+  color: var(--gm-text-accent);
+}
+
+.gm-select-tag-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.gm-select-tag-remove:hover {
+  background: var(--gm-control-hover);
+  color: var(--ink);
+}
+
 .gm-select-hint,
 .gm-select-error-message { margin: 0; font-size: 11px; line-height: 1.45; }
 .gm-select-hint { color: var(--muted); }

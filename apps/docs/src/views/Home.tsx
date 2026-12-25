@@ -25,7 +25,7 @@ export function Home() {
             <GlassButton size="lg" onClick={() => router.push('/components')}>浏览组件</GlassButton>
           </div>
           <div className="home-metrics">
-            <span><b>59</b> 公开 API</span>
+            <span><b>60</b> 公开 API</span>
             <span><b>5</b> 材质层级</span>
             <span><b>A11y</b> 默认内建</span>
           </div>

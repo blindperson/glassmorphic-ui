@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  Fragment,
   cloneElement,
   useCallback,
   useEffect,
@@ -21,6 +22,10 @@ export type GlassDropdownItem = {
   key: string
   label: ReactNode
   icon?: ReactNode
+  description?: ReactNode
+  shortcut?: string
+  group?: string
+  divider?: boolean
   disabled?: boolean
   danger?: boolean
   onClick?: () => void
@@ -31,6 +36,7 @@ export type GlassDropdownProps = {
   children: ReactElement
   open?: boolean
   defaultOpen?: boolean
+  trigger?: 'click' | 'hover'
   placement?: FloatingPlacement
   className?: string
   menuClassName?: string
@@ -43,6 +49,7 @@ export function GlassDropdown({
   children,
   open: controlledOpen,
   defaultOpen = false,
+  trigger: triggerMode = 'click',
   placement = 'bottom-start',
   className,
   menuClassName,
@@ -51,7 +58,7 @@ export function GlassDropdown({
 }: GlassDropdownProps) {
   const id = `gm-dropdown-${useId()}`
   const menuId = `${id}-menu`
-  const { theme, reduceTransparency } = useGlass()
+  const { theme, reduceTransparency, tokenStyle } = useGlass()
 
   const isControlled = controlledOpen !== undefined
   const [internalOpen, setInternalOpen] = useState(defaultOpen)
@@ -61,16 +68,24 @@ export function GlassDropdown({
   const menuRef = useRef<HTMLDivElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const enabledIndexes = useMemo(
     () => items.map((item, index) => (item.disabled ? -1 : index)).filter((index) => index !== -1),
     [items],
   )
 
+  const clearHoverTimer = () => {
+    if (hoverTimerRef.current !== null) {
+      clearTimeout(hoverTimerRef.current)
+      hoverTimerRef.current = null
+    }
+  }
+
   const updatePosition = useCallback(() => {
     const rect = triggerRef.current?.getBoundingClientRect()
     if (!rect) return
-    const menuWidth = menuRef.current?.offsetWidth || 200
+    const menuWidth = menuRef.current?.offsetWidth || 210
     const menuHeight = menuRef.current?.offsetHeight || Math.min(360, items.length * 46 + 12)
     const preferredSide = placement.startsWith('top') ? 'top' : 'bottom'
     const align = placement.endsWith('end') ? 'end' : 'start'
@@ -98,6 +113,11 @@ export function GlassDropdown({
     }
   }, [isControlled, onOpenChange])
 
+  const scheduleHoverClose = () => {
+    clearHoverTimer()
+    hoverTimerRef.current = setTimeout(() => closeMenu(false), 120)
+  }
+
   const focusItem = (index: number) => {
     if (index >= 0) itemRefs.current[index]?.focus()
   }
@@ -114,7 +134,7 @@ export function GlassDropdown({
   }
 
   const onTriggerClick = () => {
-    if (disabled) return
+    if (disabled || triggerMode === 'hover') return
     if (isOpen) closeMenu()
     else openMenu()
   }
@@ -169,8 +189,10 @@ export function GlassDropdown({
   useLayoutEffect(() => {
     if (!isOpen) return
     updatePosition()
-    if (enabledIndexes.length > 0) focusItem(enabledIndexes[0])
-  }, [isOpen, updatePosition, enabledIndexes])
+    if (triggerMode === 'click' && enabledIndexes.length > 0) focusItem(enabledIndexes[0])
+  }, [isOpen, updatePosition, enabledIndexes, triggerMode])
+
+  useEffect(() => () => clearHoverTimer(), [])
 
   useEffect(() => {
     if (!isOpen) return
@@ -181,7 +203,6 @@ export function GlassDropdown({
       }
     }
     const onScrollOrResize = (event: Event) => {
-      // Do not close or jump when scrolling inside the dropdown menu itself
       if (event.target instanceof Node && menuRef.current?.contains(event.target)) return
       updatePosition()
     }
@@ -208,6 +229,8 @@ export function GlassDropdown({
         ref={triggerRef}
         className={join('gm-dropdown', className)}
         onClick={onTriggerClick}
+        onPointerEnter={triggerMode === 'hover' ? () => { clearHoverTimer(); openMenu() } : undefined}
+        onPointerLeave={triggerMode === 'hover' ? scheduleHoverClose : undefined}
         onKeyDown={onTriggerKeyDown}
       >
         {trigger}
@@ -221,28 +244,41 @@ export function GlassDropdown({
           data-gm-theme={theme}
           data-gm-reduce-transparency={reduceTransparency || undefined}
           className={join('gm-dropdown-menu', 'gm-glass-thick', `gm-theme-${theme}`, reduceTransparency && 'gm-reduce-transparency', menuClassName)}
-          style={{ position: 'fixed', top: position.top, left: position.left, minWidth: 180 }}
+          style={{ ...tokenStyle, position: 'fixed', top: position.top, left: position.left, minWidth: 190 }}
+          onPointerEnter={triggerMode === 'hover' ? clearHoverTimer : undefined}
+          onPointerLeave={triggerMode === 'hover' ? scheduleHoverClose : undefined}
           onKeyDown={onMenuKeyDown}
         >
-          {items.map((item, index) => (
-            <button
-              key={item.key}
-              ref={(el) => { itemRefs.current[index] = el }}
-              type="button"
-              role="menuitem"
-              tabIndex={-1}
-              disabled={item.disabled}
-              className={join(
-                'gm-dropdown-item',
-                item.danger && 'gm-dropdown-item-danger',
-                item.disabled && 'gm-dropdown-item-disabled',
-              )}
-              onClick={() => onItemClick(item)}
-            >
-              {item.icon && <span className="gm-dropdown-item-icon" aria-hidden="true">{item.icon}</span>}
-              <span className="gm-dropdown-item-label">{item.label}</span>
-            </button>
-          ))}
+          {items.map((item, index) => {
+            const prevGroup = index > 0 ? items[index - 1].group : undefined
+            const showGroup = Boolean(item.group && item.group !== prevGroup)
+            return (
+              <Fragment key={item.key}>
+                {item.divider && index > 0 && <div className="gm-dropdown-divider" role="separator" />}
+                {showGroup && <div className="gm-dropdown-group-label" aria-hidden="true">{item.group}</div>}
+                <button
+                  ref={(el) => { itemRefs.current[index] = el }}
+                  type="button"
+                  role="menuitem"
+                  tabIndex={-1}
+                  disabled={item.disabled}
+                  className={join(
+                    'gm-dropdown-item',
+                    item.danger && 'gm-dropdown-item-danger',
+                    item.disabled && 'gm-dropdown-item-disabled',
+                  )}
+                  onClick={() => onItemClick(item)}
+                >
+                  {item.icon && <span className="gm-dropdown-item-icon" aria-hidden="true">{item.icon}</span>}
+                  <span className="gm-dropdown-item-copy">
+                    <span className="gm-dropdown-item-label">{item.label}</span>
+                    {item.description && <span className="gm-dropdown-item-desc">{item.description}</span>}
+                  </span>
+                  {item.shortcut && <kbd className="gm-dropdown-item-shortcut">{item.shortcut}</kbd>}
+                </button>
+              </Fragment>
+            )
+          })}
         </div>,
         document.body,
       )}

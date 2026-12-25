@@ -2,8 +2,11 @@
 
 import {
   cloneElement,
+  useEffect,
   useId,
+  useRef,
   useState,
+  type CSSProperties,
   type FocusEvent,
   type KeyboardEvent,
   type ReactElement,
@@ -21,13 +24,35 @@ export type GlassTooltipProps = {
     onBlur?: (event: FocusEvent<HTMLElement>) => void
   }>
   placement?: GlassTooltipPlacement
+  /** Hover open delay in milliseconds (keyboard focus opens immediately) */
+  delay?: number
+  arrow?: boolean
+  maxWidth?: number | string
+  disabled?: boolean
   className?: string
 }
 
-export function GlassTooltip({ content, children, placement = 'top', className }: GlassTooltipProps) {
+export function GlassTooltip({
+  content,
+  children,
+  placement = 'top',
+  delay = 0,
+  arrow = true,
+  maxWidth,
+  disabled = false,
+  className,
+}: GlassTooltipProps) {
   const id = `gm-tooltip-${useId()}`
   const [dismissed, setDismissed] = useState(false)
+  const [hoverReady, setHoverReady] = useState(delay <= 0)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const childDescribedBy = children.props['aria-describedby']
+
+  useEffect(() => () => {
+    if (timerRef.current !== null) clearTimeout(timerRef.current)
+  }, [])
+
+  if (disabled) return children
 
   const trigger = cloneElement(children, {
     'aria-describedby': [childDescribedBy, id].filter(Boolean).join(' '),
@@ -43,17 +68,51 @@ export function GlassTooltip({ content, children, placement = 'top', className }
     },
   })
 
+  const handleEnter = () => {
+    setDismissed(false)
+    if (delay <= 0) {
+      setHoverReady(true)
+      return
+    }
+    if (timerRef.current !== null) clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setHoverReady(true), delay)
+  }
+
+  const handleLeave = () => {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current)
+      timerRef.current = null
+    }
+    setDismissed(false)
+    if (delay > 0) setHoverReady(false)
+  }
+
+  const tooltipStyle: CSSProperties | undefined = maxWidth !== undefined
+    ? { maxWidth: typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth }
+    : undefined
+
   return (
     <span
-      className={join('gm-tooltip-wrap', dismissed && 'gm-tooltip-dismissed')}
-      onPointerLeave={() => setDismissed(false)}
-      onPointerEnter={() => setDismissed(false)}
+      className={join(
+        'gm-tooltip-wrap',
+        dismissed && 'gm-tooltip-dismissed',
+        delay > 0 && !hoverReady && 'gm-tooltip-delayed',
+      )}
+      onPointerLeave={handleLeave}
+      onPointerEnter={handleEnter}
     >
       {trigger}
       <span
         id={id}
         role="tooltip"
-        className={join('gm-tooltip', `gm-tooltip-${placement}`, 'gm-glass-thick', className)}
+        style={tooltipStyle}
+        className={join(
+          'gm-tooltip',
+          `gm-tooltip-${placement}`,
+          arrow && 'gm-tooltip-has-arrow',
+          'gm-glass-thick',
+          className,
+        )}
       >
         {content}
       </span>

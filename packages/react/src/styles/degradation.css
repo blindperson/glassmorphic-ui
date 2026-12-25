@@ -298,6 +298,7 @@
   .gm-button-spinner,
   .gm-table-loading-spinner,
   .gm-spin-ring,
+  .gm-switch-spinner,
   .gm-timeline-dot-pending { animation: none; opacity: .75; }
   .gm-notification-progress { animation: none; }
   .gm-progress-indeterminate .gm-progress-indicator { width: 40%; opacity: .45; animation: none !important; transform: none !important; }
@@ -322,6 +323,7 @@
   .gm-radio-dot,
   .gm-slider-input,
   .gm-progress-indicator,
+  .gm-progress-circle-bar,
   .gm-segmented-item,
   .gm-textarea,
   .gm-collapse-trigger,
@@ -334,6 +336,8 @@
   .gm-slider-input::-moz-range-thumb { transition: none !important; }
 
   .gm-dock-item,
+  .gm-progress-circular.gm-progress-indeterminate .gm-progress-svg,
+  .gm-badge-pulse::after,
   .gm-radio:active .gm-radio-circle,
   .gm-slider-input:active::-webkit-slider-thumb,
   .gm-slider-input:active::-moz-range-thumb,

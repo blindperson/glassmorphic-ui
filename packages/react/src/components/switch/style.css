@@ -114,3 +114,17 @@
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+
+.gm-switch-loading .gm-switch-thumb {
+  display: grid;
+  place-items: center;
+}
+
+.gm-switch-spinner {
+  width: 10px;
+  height: 10px;
+  border: 1.8px solid transparent;
+  border-top-color: var(--gm-control-accent);
+  border-radius: 50%;
+  animation: gm-spin .8s linear infinite;
+}

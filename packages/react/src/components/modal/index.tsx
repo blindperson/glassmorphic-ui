@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { getFocusable, join, lockBodyScroll } from '../../utils/internal.js'
+import { GlassButton } from '../button/index.js'
 import { useGlass } from '../config-provider/index.js'
 
 export type GlassModalProps = {
@@ -12,6 +13,14 @@ export type GlassModalProps = {
   children: ReactNode
   footer?: ReactNode
   size?: 'sm' | 'md' | 'lg'
+  centered?: boolean
+  closable?: boolean
+  maskClosable?: boolean
+  onOk?: () => unknown
+  okText?: string
+  cancelText?: string
+  okDanger?: boolean
+  confirmLoading?: boolean
   className?: string
   closeLabel?: string
 }
@@ -23,6 +32,14 @@ export function GlassModal({
   children,
   footer,
   size = 'md',
+  centered = true,
+  closable = true,
+  maskClosable = true,
+  onOk,
+  okText = '确认',
+  cancelText = '取消',
+  okDanger = false,
+  confirmLoading = false,
   className,
   closeLabel = '关闭对话框',
 }: GlassModalProps) {
@@ -30,6 +47,8 @@ export function GlassModal({
   const dialogRef = useRef<HTMLDivElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
   const titleId = `gm-modal-${useId()}`
+  const [asyncLoading, setAsyncLoading] = useState(false)
+  const isConfirming = confirmLoading || asyncLoading
 
   useEffect(() => {
     if (!isOpen) return
@@ -47,8 +66,23 @@ export function GlassModal({
 
   if (!isOpen || typeof document === 'undefined') return null
 
+  const handleOk = async () => {
+    if (!onOk || isConfirming) return
+    try {
+      const result = onOk()
+      if (result && typeof (result as Promise<unknown>).then === 'function') {
+        setAsyncLoading(true)
+        await result
+      }
+      onOpenChange(false)
+    } finally {
+      setAsyncLoading(false)
+    }
+  }
+
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
+      if (!closable) return
       event.stopPropagation()
       onOpenChange(false)
       return
@@ -70,15 +104,35 @@ export function GlassModal({
     }
   }
 
+  const resolvedFooter = footer !== undefined
+    ? footer
+    : onOk
+      ? (
+        <>
+          <GlassButton variant="ghost" disabled={isConfirming} onClick={() => onOpenChange(false)}>
+            {cancelText}
+          </GlassButton>
+          <GlassButton variant="filled" danger={okDanger} loading={isConfirming} onClick={() => { void handleOk() }}>
+            {okText}
+          </GlassButton>
+        </>
+      )
+      : null
+
   return createPortal(
     <div
-      className={join('gm-modal-backdrop', `gm-theme-${theme}`, reduceTransparency && 'gm-reduce-transparency')}
+      className={join(
+        'gm-modal-backdrop',
+        !centered && 'gm-modal-backdrop-top',
+        `gm-theme-${theme}`,
+        reduceTransparency && 'gm-reduce-transparency',
+      )}
       data-gm-theme={theme}
       data-gm-reduce-transparency={reduceTransparency || undefined}
       style={tokenStyle}
       role="presentation"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onOpenChange(false)
+        if (maskClosable && event.target === event.currentTarget) onOpenChange(false)
       }}
     >
       <div
@@ -91,12 +145,14 @@ export function GlassModal({
       >
         <div className="gm-modal-header">
           <h2 id={titleId}>{title}</h2>
-          <button type="button" className="gm-modal-close" aria-label={closeLabel} onClick={() => onOpenChange(false)}>
-            <span aria-hidden="true">×</span>
-          </button>
+          {closable && (
+            <button type="button" className="gm-modal-close" aria-label={closeLabel} onClick={() => onOpenChange(false)}>
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
         </div>
         <div className="gm-modal-body">{children}</div>
-        {footer && <div className="gm-modal-footer">{footer}</div>}
+        {resolvedFooter && <div className="gm-modal-footer">{resolvedFooter}</div>}
       </div>
     </div>,
     document.body,

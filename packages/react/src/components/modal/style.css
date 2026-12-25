@@ -18,6 +18,11 @@
   padding: 20px;
 }
 
+.gm-modal-backdrop-top {
+  align-items: start;
+  padding-top: min(12vh, 96px);
+}
+
 .gm-sheet-backdrop {
   display: flex;
   justify-content: flex-end;
@@ -141,6 +146,12 @@
 .gm-sheet-header h2 {
   margin: 0;
   font-size: 18px;
+}
+
+.gm-sheet-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .gm-modal-close {

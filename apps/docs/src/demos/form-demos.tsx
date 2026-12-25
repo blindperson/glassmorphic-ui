@@ -291,6 +291,35 @@ export function InputStatesDemo() {
           <GlassInput label="禁用标识（disabled）" value="gm-locked-01" disabled hint="已锁定，不可聚焦与修改。" />
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="一键清除（allowClear）、字数统计（showCount）、警告态与 Password / Search"
+        description="内置 allowClear、showCount、status='warning' 以及 Ant Design 风格复合子组件 GlassInput.Password 与 GlassInput.Search。"
+        backdrop={backdrop}
+        code={`import { GlassInput } from "@glassmorphic-ui/react"
+
+export function ExtendedInputDemo() {
+  return (
+    <div style={{ display: "grid", gap: 14, maxWidth: 420 }}>
+      <GlassInput label="项目别名" defaultValue="glassmorphic-ui" allowClear showCount maxLength={32} />
+      <GlassInput label="并发阈值（warning）" defaultValue="95%" status="warning" hint="接近建议上限 90%，请注意水位" />
+      <GlassInput.Password label="访问令牌" defaultValue="gm_secret_2026" allowClear />
+      <GlassInput.Search label="检索组件" placeholder="输入关键词后按 Enter 或点击搜索" onSearch={(val) => console.log(val)} />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ maxWidth: 420 }}>
+          <GlassInput label="项目别名" defaultValue="glassmorphic-ui" allowClear showCount maxLength={32} />
+          <GlassInput label="并发阈值（warning）" defaultValue="95%" status="warning" hint="接近建议上限 90%，请注意水位" />
+          <GlassInput.Password label="访问令牌" defaultValue="gm_secret_2026" allowClear />
+          <GlassInput.Search
+            label="检索组件"
+            placeholder="输入关键词后按 Enter 或点击搜索"
+            onSearch={(val) => toast.show({ title: `执行搜索：${val || '(空关键词)'}`, tone: 'info' })}
+          />
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -455,6 +484,58 @@ export function SwitchDisabledAndAriaDemo() {
           </div>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="异步加载态（loading）"
+        description="开启 loading 后滑块内呈现微旋转环并自动禁用交互与标为 aria-busy，适用于需请求接口确认的状态开关。"
+        backdrop={backdrop}
+        code={`import { useState } from "react"
+import { GlassSwitch } from "@glassmorphic-ui/react"
+
+export function AsyncSwitchDemo() {
+  const [checked, setChecked] = useState(true)
+  const [loading, setLoading] = useState(false)
+
+  const handleToggle = (next: boolean) => {
+    setLoading(true)
+    setTimeout(() => {
+      setChecked(next)
+      setLoading(false)
+    }, 600)
+  }
+
+  return (
+    <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
+      <GlassSwitch label="点击模拟异步切换" checked={checked} loading={loading} onCheckedChange={handleToggle} />
+      <GlassSwitch label="静态加载示例" checked loading />
+    </div>
+  )
+}`}
+      >
+        <AsyncSwitchPreview />
+      </DemoCase>
+    </div>
+  )
+}
+
+function AsyncSwitchPreview() {
+  const [checked, setChecked] = useState(true)
+  const [loading, setLoading] = useState(false)
+  return (
+    <div className="demo-row" style={{ gap: 20 }}>
+      <GlassSwitch
+        label="点击模拟异步切换"
+        checked={checked}
+        loading={loading}
+        onCheckedChange={(next) => {
+          setLoading(true)
+          window.setTimeout(() => {
+            setChecked(next)
+            setLoading(false)
+          }, 600)
+        }}
+      />
+      <GlassSwitch label="静态加载示例" checked loading />
     </div>
   )
 }
@@ -1100,6 +1181,53 @@ export function SliderValidationDemo() {
           <GlassSlider label="已锁定配额（disabled）" defaultValue={45} formatValue={(v) => `${v} GB`} disabled />
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="可点击刻度标记（marks）、前后缀图标与离散点模式（included={false}）"
+        description="传入 marks 展示刻度标签并支持点击快速定位；prefix / suffix 适配音量/亮度等直观调节场景。"
+        backdrop={backdrop}
+        code={`import { GlassSlider } from "@glassmorphic-ui/react"
+
+export function MarksSliderDemo() {
+  return (
+    <div style={{ display: "grid", gap: 20, maxWidth: 460 }}>
+      <GlassSlider
+        label="环境音量"
+        defaultValue={60}
+        prefix="🔈"
+        suffix="🔊"
+        formatValue={(v) => \`\${v}%\`}
+        marks={{ 0: "静音", 25: "25%", 50: "适中", 75: "75%", 100: "最大" }}
+      />
+      <GlassSlider
+        label="离散档位（included={false}）"
+        defaultValue={50}
+        step={25}
+        included={false}
+        marks={{ 0: "Thin", 25: "Regular", 50: "Thick", 75: "Bar", 100: "Solid" }}
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ maxWidth: 460, gap: 20 }}>
+          <GlassSlider
+            label="环境音量"
+            defaultValue={60}
+            prefix="🔈"
+            suffix="🔊"
+            formatValue={(v) => `${v}%`}
+            marks={{ 0: '静音', 25: '25%', 50: '适中', 75: '75%', 100: '最大' }}
+          />
+          <GlassSlider
+            label="离散档位（included={false}）"
+            defaultValue={50}
+            step={25}
+            included={false}
+            marks={{ 0: 'Thin', 25: 'Regular', 50: 'Thick', 75: 'Bar', 100: 'Solid' }}
+          />
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -1327,6 +1455,66 @@ export function SelectPortalOverflowDemo() {
           </p>
           <GlassSelect label="边缘节点" options={regionOptions} value={portalVal} onChange={setPortalVal} />
         </GlassCard>
+      </DemoCase>
+
+      <DemoCase
+        title="可搜索过滤（searchable）、多选标签（multiple / maxTagCount）与选项分组"
+        description="支持下拉内置搜索框实时筛选、多选玻璃胶囊标签与 maxTagCount 折叠，以及 option.group / icon / description。"
+        backdrop={backdrop}
+        code={`import { GlassSelect } from "@glassmorphic-ui/react"
+
+const groupedOptions = [
+  { value: "react", label: "React 19", group: "框架", icon: "⚛", description: "支持 RSC 与并发渲染" },
+  { value: "next", label: "Next.js 16", group: "框架", icon: "▲", description: "App Router 静态与 SSR" },
+  { value: "tailwind", label: "Tailwind v4", group: "样式", icon: "◈", description: "CSS-first 材质工具类" },
+  { value: "tokens", label: "Design Tokens", group: "样式", icon: "🎨", description: "语义变量实时换肤" },
+]
+
+export function SearchableMultiSelectDemo() {
+  return (
+    <div style={{ display: "grid", gap: 14, maxWidth: 420 }}>
+      <GlassSelect label="单选搜索 + 分组描述" searchable clearable options={groupedOptions} defaultValue="next" />
+      <GlassSelect
+        label="多选标签（multiple + maxTagCount=2）"
+        multiple
+        searchable
+        clearable
+        maxTagCount={2}
+        options={groupedOptions}
+        defaultValues={["react", "next", "tokens"]}
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ maxWidth: 420 }}>
+          <GlassSelect
+            label="单选搜索 + 分组描述"
+            searchable
+            clearable
+            defaultValue="next"
+            options={[
+              { value: 'react', label: 'React 19', group: '框架', icon: '⚛', description: '支持 RSC 与并发渲染' },
+              { value: 'next', label: 'Next.js 16', group: '框架', icon: '▲', description: 'App Router 静态与 SSR' },
+              { value: 'tailwind', label: 'Tailwind v4', group: '样式', icon: '◈', description: 'CSS-first 材质工具类' },
+              { value: 'tokens', label: 'Design Tokens', group: '样式', icon: '🎨', description: '语义变量实时换肤' },
+            ]}
+          />
+          <GlassSelect
+            label="多选标签（multiple + maxTagCount=2）"
+            multiple
+            searchable
+            clearable
+            maxTagCount={2}
+            defaultValues={['react', 'next', 'tokens']}
+            options={[
+              { value: 'react', label: 'React 19', group: '框架', icon: '⚛', description: '支持 RSC 与并发渲染' },
+              { value: 'next', label: 'Next.js 16', group: '框架', icon: '▲', description: 'App Router 静态与 SSR' },
+              { value: 'tailwind', label: 'Tailwind v4', group: '样式', icon: '◈', description: 'CSS-first 材质工具类' },
+              { value: 'tokens', label: 'Design Tokens', group: '样式', icon: '🎨', description: '语义变量实时换肤' },
+            ]}
+          />
+        </div>
       </DemoCase>
     </div>
   )
@@ -1724,6 +1912,43 @@ export function UploadErrorAndDisabledDemo() {
             fileList={[{ uid: 'locked-1', name: 'readonly-archive.zip', status: 'done' }]}
             dragText="当前无上传权限（disabled）"
             hint="禁用态同时阻止上传与列表移除操作"
+          />
+        </div>
+      </DemoCase>
+
+      <DemoCase
+        title="图片缩略图列表（listType='picture'）与数量/体积上限（maxCount / maxSize）"
+        description="开启 listType='picture' 展示缩略图预览；超过 maxSize 或 maxCount 时触发 onReject 并自动锁定上传区。"
+        backdrop={backdrop}
+        code={`import { GlassUpload } from "@glassmorphic-ui/react"
+
+export function PictureLimitUploadDemo() {
+  return (
+    <GlassUpload
+      listType="picture"
+      maxCount={3}
+      maxSize={2 * 1024 * 1024}
+      accept="image/*"
+      hint="最多上传 3 张图片，单张不超过 2MB"
+      fileList={[
+        { uid: "img-1", name: "aurora-backdrop.png", status: "done" },
+        { uid: "img-2", name: "glass-card-spec.png", status: "uploading", percent: 72 },
+      ]}
+    />
+  )
+}`}
+      >
+        <div style={{ width: '100%', maxWidth: 460 }}>
+          <GlassUpload
+            listType="picture"
+            maxCount={3}
+            maxSize={2 * 1024 * 1024}
+            accept="image/*"
+            hint="最多上传 3 张图片，单张不超过 2MB"
+            fileList={[
+              { uid: 'img-1', name: 'aurora-backdrop.png', status: 'done' },
+              { uid: 'img-2', name: 'glass-card-spec.png', status: 'uploading', percent: 72 },
+            ]}
           />
         </div>
       </DemoCase>

@@ -8,8 +8,79 @@
 .gm-progress-sm .gm-progress-track { height: 4px; }
 .gm-progress-md .gm-progress-track { height: 7px; }
 .gm-progress-lg .gm-progress-track { height: 10px; }
-.gm-progress-indicator { display: block; width: var(--gm-progress-percent); height: 100%; border-radius: inherit; background: var(--gm-feedback-ink); transition: width var(--gm-duration-base) var(--gm-ease-smooth); }
+.gm-progress-indicator { display: block; width: var(--gm-progress-percent); height: 100%; border-radius: inherit; background: var(--gm-progress-stroke-color, var(--gm-feedback-ink)); transition: width var(--gm-duration-base) var(--gm-ease-smooth); }
 .gm-progress-indeterminate .gm-progress-indicator { width: 40%; animation: gm-progress-indeterminate 1.35s ease-in-out infinite; }
+
+/* Stepped line mode */
+.gm-progress-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+  width: 100%;
+}
+.gm-progress-step {
+  display: block;
+  height: 7px;
+  border: 1px solid var(--gm-feedback-border);
+  border-radius: 999px;
+  background: var(--gm-feedback-fill);
+  transition: background var(--gm-duration-fast) ease, border-color var(--gm-duration-fast) ease;
+}
+.gm-progress-sm .gm-progress-step { height: 5px; }
+.gm-progress-lg .gm-progress-step { height: 10px; }
+.gm-progress-step-active {
+  background: var(--gm-progress-stroke-color, var(--gm-feedback-ink));
+  border-color: transparent;
+}
+
+/* Circular & Dashboard modes */
+.gm-progress-circular {
+  display: inline-grid;
+  justify-items: center;
+  width: auto;
+  gap: 8px;
+}
+
+.gm-progress-circle-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.gm-progress-svg {
+  display: block;
+  overflow: visible;
+}
+
+.gm-progress-circle-track {
+  fill: none;
+  stroke: var(--gm-feedback-fill);
+  stroke-linecap: round;
+}
+
+.gm-progress-circle-bar {
+  fill: none;
+  stroke: var(--gm-progress-stroke-color, var(--gm-feedback-ink));
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--gm-duration-base) var(--gm-ease-smooth);
+}
+
+.gm-progress-circular.gm-progress-indeterminate .gm-progress-svg {
+  animation: gm-spin 1.4s linear infinite;
+}
+
+.gm-progress-circle-value {
+  position: absolute;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gm-progress-sm .gm-progress-circle-value { font-size: 14px; }
+.gm-progress-lg .gm-progress-circle-value { font-size: 22px; }
 
 @keyframes gm-progress-indeterminate {
   from { transform: translateX(-120%); }

@@ -1,5 +1,57 @@
 /* ==========================================================================
-   GlassQRCode, GlassTour, GlassWatermark
+   GlassQRCode
    ========================================================================== */
 
 .gm-qrcode { display: block; border-radius: 12px; box-shadow: 0 4px 24px rgb(0 0 0 / 10%); }
+
+.gm-qrcode-wrap {
+  position: relative;
+  display: inline-block;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gm-qrcode-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 720;
+  background: rgb(var(--fill) / 86%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.gm-qrcode-status-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.gm-qrcode-status-success {
+  background: var(--gm-feedback-success-fill);
+  color: var(--gm-feedback-success-ink);
+  border: 1px solid var(--gm-feedback-success-border);
+}
+
+.gm-qrcode-refresh {
+  padding: 5px 12px;
+  border: 1px solid var(--gm-control-accent);
+  border-radius: 999px;
+  background: var(--gm-control-accent-fill);
+  color: var(--gm-control-accent-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 760;
+  cursor: pointer;
+}

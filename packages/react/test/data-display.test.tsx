@@ -295,4 +295,73 @@ describe('Data display components', () => {
     fireEvent.error(screen.getByAltText('失效图片'))
     expect(screen.getByRole('img', { name: '失效图片' })).toHaveTextContent('失效图片')
   })
+
+  it('GlassTable supports expandable rows, striped/stickyHeader classes, and ellipsis columns', () => {
+    const rows = [
+      { id: 'r1', name: 'Node A', detail: 'Detail A' },
+      { id: 'r2', name: 'Node B', detail: 'Detail B' },
+    ]
+    render(
+      <GlassTable
+        dataSource={rows}
+        rowKey="id"
+        striped
+        stickyHeader
+        scrollY={200}
+        pagination={false}
+        expandable={{
+          expandedRowRender: (row) => <div>Expanded: {row.detail}</div>,
+        }}
+        columns={[{ key: 'name', title: 'Name', dataIndex: 'name', ellipsis: true }]}
+      />,
+    )
+    expect(screen.queryByText('Expanded: Detail A')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '展开行 r1' }))
+    expect(screen.getByText('Expanded: Detail A')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '收起行 r1' }))
+    expect(screen.queryByText('Expanded: Detail A')).not.toBeInTheDocument()
+  })
+
+  it('GlassQRCode supports status overlay/logo, GlassWatermark supports multi-line array, and GlassBadge supports inline status text', () => {
+    const onRefresh = vi.fn()
+    render(
+      <>
+        <GlassQRCode value="https://example.com" status="expired" onRefresh={onRefresh} logo="https://example.com/logo.svg" />
+        <GlassWatermark content={['Line 1', 'Line 2']} opacity={0.8} data-testid="wm-multi">
+          <div>Protected</div>
+        </GlassWatermark>
+        <GlassBadge status="processing" text="运行中" />
+      </>,
+    )
+    expect(screen.getByText('二维码已过期')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /点击刷新/ }))
+    expect(onRefresh).toHaveBeenCalledTimes(1)
+
+    const wmOverlay = screen.getByTestId('wm-multi').querySelector('.gm-watermark-overlay') as HTMLDivElement
+    expect(wmOverlay.style.opacity).toBe('0.8')
+    expect(screen.getByText('运行中')).toBeInTheDocument()
+  })
+
+  it('GlassCollapse supports ghost/expandIconPosition and GlassList supports header, footer, emptyText, loading, and grid', () => {
+    render(
+      <>
+        <GlassCollapse
+          ghost
+          expandIconPosition="end"
+          expandIcon={(open) => (open ? 'MINUS' : 'PLUS')}
+          items={[{ key: 'k1', header: 'FAQ', content: 'Answer' }]}
+        />
+        <GlassList header="Header" footer="Footer" items={[]} emptyText="Nothing here" />
+        <GlassList grid={{ columns: 2 }} loading items={[]} aria-label="Grid list" />
+      </>,
+    )
+    expect(screen.getByText('PLUS')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /FAQ/ }))
+    expect(screen.getByText('MINUS')).toBeInTheDocument()
+
+    expect(screen.getByText('Header')).toBeInTheDocument()
+    expect(screen.getByText('Footer')).toBeInTheDocument()
+    expect(screen.getByText('Nothing here')).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: 'Grid list' })).toHaveAttribute('aria-busy', 'true')
+  })
 })

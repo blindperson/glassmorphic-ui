@@ -135,6 +135,59 @@ export function DatePickerStatesDemo() {
           <GlassDatePicker label="已归档日期（禁用）" defaultValue="2026-11-15" disabled />
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="日期范围选择（range）与快捷预设（presets）"
+        description="开启 range 后两次点击即可选中起止区间并高亮日期带；presets 支持一键选择常用日期或统计周期。"
+        backdrop={backdrop}
+        code={`import { GlassDatePicker } from "@glassmorphic-ui/react"
+
+export function RangePresetDatePickerDemo() {
+  return (
+    <div style={{ display: "grid", gap: 14, maxWidth: 340 }}>
+      <GlassDatePicker
+        label="快捷单日预设"
+        defaultValue="2026-12-25"
+        presets={[
+          { label: "圣诞节", value: "2026-12-25" },
+          { label: "跨年夜", value: "2026-12-31" },
+          { label: "元旦", value: "2027-01-01" },
+        ]}
+      />
+      <GlassDatePicker
+        label="报表统计区间（range）"
+        range
+        defaultRangeValue={["2026-12-10", "2026-12-20"]}
+        presets={[
+          { label: "本月中旬", value: ["2026-12-11", "2026-12-20"] },
+          { label: "圣诞周", value: ["2026-12-21", "2026-12-27"] },
+        ]}
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ maxWidth: 340 }}>
+          <GlassDatePicker
+            label="快捷单日预设"
+            defaultValue="2026-12-25"
+            presets={[
+              { label: '圣诞节', value: '2026-12-25' },
+              { label: '跨年夜', value: '2026-12-31' },
+              { label: '元旦', value: '2027-01-01' },
+            ]}
+          />
+          <GlassDatePicker
+            label="报表统计区间（range）"
+            range
+            defaultRangeValue={['2026-12-10', '2026-12-20']}
+            presets={[
+              { label: '本月中旬', value: ['2026-12-11', '2026-12-20'] },
+              { label: '圣诞周', value: ['2026-12-21', '2026-12-27'] },
+            ]}
+          />
+        </div>
+      </DemoCase>
     </div>
   )
 }

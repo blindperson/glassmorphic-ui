@@ -47,22 +47,64 @@
   transform: translate(-4px, -50%);
 }
 
-.gm-tooltip-wrap:not(.gm-tooltip-dismissed):hover .gm-tooltip,
+.gm-tooltip-wrap:not(.gm-tooltip-dismissed):not(.gm-tooltip-delayed):hover .gm-tooltip,
 .gm-tooltip-wrap:not(.gm-tooltip-dismissed):focus-within .gm-tooltip {
   opacity: 1;
   visibility: visible;
 }
 
-.gm-tooltip-wrap:not(.gm-tooltip-dismissed):hover .gm-tooltip-top,
+.gm-tooltip-wrap:not(.gm-tooltip-dismissed):not(.gm-tooltip-delayed):hover .gm-tooltip-top,
 .gm-tooltip-wrap:not(.gm-tooltip-dismissed):focus-within .gm-tooltip-top,
-.gm-tooltip-wrap:not(.gm-tooltip-dismissed):hover .gm-tooltip-bottom,
+.gm-tooltip-wrap:not(.gm-tooltip-dismissed):not(.gm-tooltip-delayed):hover .gm-tooltip-bottom,
 .gm-tooltip-wrap:not(.gm-tooltip-dismissed):focus-within .gm-tooltip-bottom {
   transform: translate(-50%, 0);
 }
 
-.gm-tooltip-wrap:not(.gm-tooltip-dismissed):hover .gm-tooltip-left,
+.gm-tooltip-wrap:not(.gm-tooltip-dismissed):not(.gm-tooltip-delayed):hover .gm-tooltip-left,
 .gm-tooltip-wrap:not(.gm-tooltip-dismissed):focus-within .gm-tooltip-left,
-.gm-tooltip-wrap:not(.gm-tooltip-dismissed):hover .gm-tooltip-right,
+.gm-tooltip-wrap:not(.gm-tooltip-dismissed):not(.gm-tooltip-delayed):hover .gm-tooltip-right,
 .gm-tooltip-wrap:not(.gm-tooltip-dismissed):focus-within .gm-tooltip-right {
   transform: translate(0, -50%);
+}
+
+.gm-tooltip-has-arrow::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+.gm-tooltip-has-arrow.gm-tooltip-top::after {
+  left: 50%;
+  bottom: -5px;
+  margin-left: -4px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.gm-tooltip-has-arrow.gm-tooltip-bottom::after {
+  left: 50%;
+  top: -5px;
+  margin-left: -4px;
+  border-bottom: 0;
+  border-right: 0;
+}
+
+.gm-tooltip-has-arrow.gm-tooltip-left::after {
+  top: 50%;
+  right: -5px;
+  margin-top: -4px;
+  border-bottom: 0;
+  border-left: 0;
+}
+
+.gm-tooltip-has-arrow.gm-tooltip-right::after {
+  top: 50%;
+  left: -5px;
+  margin-top: -4px;
+  border-top: 0;
+  border-right: 0;
 }

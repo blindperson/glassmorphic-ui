@@ -644,6 +644,45 @@ export function RichCardPopoverDemo() {
           </GlassPopover>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="底栏操作区（footer）与自定义最大宽度（maxWidth）"
+        description="传入 footer 渲染分隔线与右对齐操作按钮区，配合 maxWidth 适配信息更丰富的气泡说明卡。"
+        backdrop={backdrop}
+        code={`import { GlassButton, GlassPopover } from "@glassmorphic-ui/react"
+
+export function PopoverFooterDemo() {
+  return (
+    <GlassPopover
+      title="材质降级说明"
+      maxWidth={420}
+      content="当用户操作系统开启“降低透明度”或通过 GlassProvider 传入 reduceTransparency 时，所有浮层自动切换为高对比实色表面。"
+      footer={
+        <>
+          <GlassButton size="sm" variant="ghost">了解详情</GlassButton>
+          <GlassButton size="sm" variant="filled">知道了</GlassButton>
+        </>
+      }
+    >
+      <GlassButton variant="filled">打开带底栏宽气泡</GlassButton>
+    </GlassPopover>
+  )
+}`}
+      >
+        <GlassPopover
+          title="材质降级说明"
+          maxWidth={420}
+          content="当用户操作系统开启“降低透明度”或通过 GlassProvider 传入 reduceTransparency 时，所有浮层自动切换为高对比实色表面。"
+          footer={
+            <>
+              <GlassButton size="sm" variant="ghost">了解详情</GlassButton>
+              <GlassButton size="sm" variant="filled">知道了</GlassButton>
+            </>
+          }
+        >
+          <GlassButton variant="filled">打开带底栏宽气泡</GlassButton>
+        </GlassPopover>
+      </DemoCase>
     </div>
   )
 }
@@ -1280,6 +1319,41 @@ export function BorderlessSizeCollapseDemo() {
             bordered={bordered}
             size={collapseSize}
             defaultActiveKeys={['1']}
+          />
+        </div>
+      </DemoCase>
+
+      <DemoCase
+        title="幽灵无框风（ghost）、右侧箭头（expandIconPosition='end'）与自定义展开图标"
+        description="开启 ghost 呈现透明无底色极简风，支持右侧箭头、自定义 expandIcon 以及面板前置图标 item.icon。"
+        backdrop={backdrop}
+        code={`import { GlassCollapse } from "@glassmorphic-ui/react"
+
+export function GhostCollapseDemo() {
+  return (
+    <GlassCollapse
+      ghost
+      expandIconPosition="end"
+      expandIcon={(open) => (open ? "−" : "+")}
+      defaultActiveKeys={["faq1"]}
+      items={[
+        { key: "faq1", icon: "◈", header: "是否支持独立 CSS 使用？", content: "支持。直接引入 @glassmorphic-ui/react/styles.css，不强依赖 Tailwind CSS。" },
+        { key: "faq2", icon: "♿", header: "如何适配低透明度偏好？", content: "自动响应系统 prefers-reduced-transparency，也可由 GlassProvider 手动切换。" },
+      ]}
+    />
+  )
+}`}
+      >
+        <div style={{ width: '100%' }}>
+          <GlassCollapse
+            ghost
+            expandIconPosition="end"
+            expandIcon={(open) => (open ? '−' : '+')}
+            defaultActiveKeys={['faq1']}
+            items={[
+              { key: 'faq1', icon: '◈', header: '是否支持独立 CSS 使用？', content: '支持。直接引入 @glassmorphic-ui/react/styles.css，不强依赖 Tailwind CSS。' },
+              { key: 'faq2', icon: '♿', header: '如何适配低透明度偏好？', content: '自动响应系统 prefers-reduced-transparency，也可由 GlassProvider 手动切换。' },
+            ]}
           />
         </div>
       </DemoCase>

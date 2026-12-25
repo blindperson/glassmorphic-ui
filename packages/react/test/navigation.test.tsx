@@ -281,4 +281,90 @@ describe('Navigation components', () => {
     fireEvent.click(screen.getByRole('button', { name: '返回顶部' }))
     expect(onTop).toHaveBeenCalledTimes(1)
   })
+
+  it('GlassTabs supports line/card variants, vertical orientation with ArrowDown, badges, and extra slot', () => {
+    render(
+      <GlassTabs
+        variant="line"
+        orientation="vertical"
+        extra={<button type="button">Add</button>}
+        tabs={[
+          { id: 'a', label: 'Tab A', badge: 3, panel: 'Panel A' },
+          { id: 'b', label: 'Tab B', panel: 'Panel B' },
+        ]}
+      />,
+    )
+    expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical')
+    expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument()
+    const tabA = screen.getByRole('tab', { name: /Tab A/ })
+    tabA.focus()
+    fireEvent.keyDown(tabA, { key: 'ArrowDown' })
+    expect(screen.getByText('Panel B')).toBeInTheDocument()
+  })
+
+  it('GlassDropdown supports grouped items, dividers, shortcuts, and GlassSteps supports dot variant & percent', () => {
+    render(
+      <>
+        <GlassDropdown
+          items={[
+            { key: 'c', group: '编辑', label: '复制', shortcut: '⌘C' },
+            { key: 'd', divider: true, label: '删除', danger: true },
+          ]}
+        >
+          <GlassButton>更多操作</GlassButton>
+        </GlassDropdown>
+        <GlassSteps
+          variant="dot"
+          current={1}
+          percent={68}
+          items={[
+            { key: 's1', title: '准备', subTitle: '00:10' },
+            { key: 's2', title: '构建' },
+          ]}
+        />
+      </>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '更多操作' }))
+    expect(screen.getByText('编辑')).toBeInTheDocument()
+    expect(screen.getByText('⌘C')).toBeInTheDocument()
+    expect(screen.getByRole('separator')).toBeInTheDocument()
+    expect(screen.getByText('00:10')).toBeInTheDocument()
+    expect(screen.getByText('68%')).toBeInTheDocument()
+  })
+
+  it('GlassMenu supports collapsible submenus & groups, and GlassBreadcrumb collapses deep paths with maxItems', () => {
+    const onSelect = vi.fn()
+    render(
+      <>
+        <GlassMenu
+          onSelect={onSelect}
+          items={[
+            {
+              key: 'design',
+              group: '工作区',
+              label: '设计系统',
+              children: [{ key: 'tokens', label: '语义 Token' }],
+            },
+          ]}
+        />
+        <GlassBreadcrumb
+          maxItems={3}
+          items={[
+            { key: '1', title: '首页' },
+            { key: '2', title: '中间层 A' },
+            { key: '3', title: '中间层 B' },
+            { key: '4', title: '当前页' },
+          ]}
+        />
+      </>,
+    )
+    expect(screen.queryByRole('menuitem', { name: '语义 Token' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('menuitem', { name: '设计系统' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: '语义 Token' }))
+    expect(onSelect).toHaveBeenCalledWith('tokens')
+
+    expect(screen.queryByText('中间层 A')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '展开全部路径' }))
+    expect(screen.getByText('中间层 A')).toBeInTheDocument()
+  })
 })

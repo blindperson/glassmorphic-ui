@@ -1,6 +1,7 @@
 'use client'
 
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useGlass } from '../config-provider/index.js'
 import { join } from '../../utils/internal.js'
 
 export type GlassSwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> & {
@@ -9,6 +10,7 @@ export type GlassSwitchProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type
   onCheckedChange?: (checked: boolean) => void
   label?: ReactNode
   size?: 'sm' | 'md' | 'lg'
+  loading?: boolean
   checkedLabel?: ReactNode
   uncheckedLabel?: ReactNode
 }
@@ -18,14 +20,19 @@ export const GlassSwitch = forwardRef<HTMLInputElement, GlassSwitchProps>(functi
   defaultChecked = false,
   onCheckedChange,
   label,
-  size = 'md',
+  size: suppliedSize,
+  loading = false,
   checkedLabel,
   uncheckedLabel,
   className,
-  disabled,
+  disabled: suppliedDisabled,
   id: suppliedId,
   ...props
 }, ref) {
+  const { componentSize, componentDisabled } = useGlass()
+  const size = suppliedSize ?? componentSize
+  const disabled = Boolean((suppliedDisabled ?? componentDisabled) || loading)
+
   const generatedId = useId()
   const id = suppliedId ?? `gm-switch-${generatedId}`
   const isControlled = controlledChecked !== undefined
@@ -46,7 +53,14 @@ export const GlassSwitch = forwardRef<HTMLInputElement, GlassSwitchProps>(functi
   return (
     <label
       htmlFor={id}
-      className={join('gm-switch', `gm-switch-${size}`, hasStateLabels && 'gm-switch-labeled', disabled && 'gm-switch-disabled', className)}
+      className={join(
+        'gm-switch',
+        `gm-switch-${size}`,
+        hasStateLabels && 'gm-switch-labeled',
+        loading && 'gm-switch-loading',
+        disabled && 'gm-switch-disabled',
+        className,
+      )}
       aria-disabled={disabled || undefined}
     >
       <input
@@ -56,6 +70,7 @@ export const GlassSwitch = forwardRef<HTMLInputElement, GlassSwitchProps>(functi
         type="checkbox"
         role="switch"
         aria-checked={checked}
+        aria-busy={loading || undefined}
         {...(isControlled ? { checked } : { defaultChecked })}
         onChange={onChange}
         disabled={disabled}
@@ -67,7 +82,9 @@ export const GlassSwitch = forwardRef<HTMLInputElement, GlassSwitchProps>(functi
         data-checked-label={checkedLabel ? String(checkedLabel) : undefined}
         data-unchecked-label={uncheckedLabel ? String(uncheckedLabel) : undefined}
       >
-        <span className="gm-switch-thumb" />
+        <span className="gm-switch-thumb">
+          {loading && <span className="gm-switch-spinner" />}
+        </span>
         {stateLabel && <span className="gm-switch-state-label" aria-hidden="true">{stateLabel}</span>}
       </span>
       {label && <span className="gm-switch-label">{label}</span>}

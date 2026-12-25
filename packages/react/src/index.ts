@@ -16,8 +16,14 @@ export { GlassTag } from './components/tag/index.js'
 export type { GlassTagProps, GlassTagSize, GlassTagTone, GlassTagVariant } from './components/tag/index.js'
 export { GlassCard } from './components/card/index.js'
 export type { GlassCardProps } from './components/card/index.js'
-export { GlassButton } from './components/button/index.js'
-export type { GlassButtonProps, GlassButtonVariant } from './components/button/index.js'
+export { GlassButton, GlassButtonGroup } from './components/button/index.js'
+export type {
+  GlassButtonGroupProps,
+  GlassButtonIconPosition,
+  GlassButtonProps,
+  GlassButtonShape,
+  GlassButtonVariant,
+} from './components/button/index.js'
 
 // Layout
 export { GlassSpace } from './components/space/index.js'
@@ -29,7 +35,7 @@ export type { GlassDividerProps } from './components/divider/index.js'
 export { GlassDock } from './components/dock/index.js'
 export type { GlassDockItem, GlassDockProps } from './components/dock/index.js'
 export { GlassTabs } from './components/tabs/index.js'
-export type { GlassTab, GlassTabsProps } from './components/tabs/index.js'
+export type { GlassTab, GlassTabsOrientation, GlassTabsProps, GlassTabsVariant } from './components/tabs/index.js'
 export { GlassDropdown } from './components/dropdown/index.js'
 export type { GlassDropdownItem, GlassDropdownProps } from './components/dropdown/index.js'
 export { GlassMenu } from './components/menu/index.js'
@@ -47,11 +53,20 @@ export type { GlassFloatButtonGroupProps, GlassFloatButtonProps } from './compon
 
 // Form Controls
 export { GlassInput } from './components/input/index.js'
-export type { GlassInputProps } from './components/input/index.js'
+export type {
+  GlassInputPasswordProps,
+  GlassInputProps,
+  GlassInputSearchProps,
+  GlassInputStatus,
+} from './components/input/index.js'
 export { GlassInputNumber } from './components/input-number/index.js'
 export type { GlassInputNumberProps } from './components/input-number/index.js'
 export { GlassDatePicker } from './components/date-picker/index.js'
-export type { GlassDatePickerProps } from './components/date-picker/index.js'
+export type {
+  GlassDatePickerPreset,
+  GlassDatePickerProps,
+  GlassDateRange,
+} from './components/date-picker/index.js'
 export { GlassTextarea } from './components/textarea/index.js'
 export type { GlassTextareaProps } from './components/textarea/index.js'
 export { GlassSwitch } from './components/switch/index.js'
@@ -67,7 +82,12 @@ export type { GlassSelectOption, GlassSelectProps } from './components/select/in
 export { GlassColorPicker } from './components/color-picker/index.js'
 export type { GlassColorPickerProps } from './components/color-picker/index.js'
 export { GlassUpload } from './components/upload/index.js'
-export type { GlassUploadFile, GlassUploadProps } from './components/upload/index.js'
+export type {
+  GlassUploadFile,
+  GlassUploadProps,
+  GlassUploadRejection,
+  GlassUploadRejectReason,
+} from './components/upload/index.js'
 
 // Data Display
 export { GlassAvatar, GlassAvatarGroup } from './components/avatar/index.js'
@@ -75,19 +95,25 @@ export type { GlassAvatarGroupProps, GlassAvatarProps, GlassAvatarShape, GlassAv
 export { GlassCollapse } from './components/collapse/index.js'
 export type { GlassCollapseItem, GlassCollapseProps } from './components/collapse/index.js'
 export { GlassList } from './components/list/index.js'
-export type { GlassListItem, GlassListProps } from './components/list/index.js'
+export type { GlassListGrid, GlassListItem, GlassListProps } from './components/list/index.js'
 export { GlassQRCode } from './components/qrcode/index.js'
-export type { GlassQRCodeProps } from './components/qrcode/index.js'
+export type { GlassQRCodeProps, GlassQRCodeStatus } from './components/qrcode/index.js'
 export { GlassWatermark } from './components/watermark/index.js'
 export type { GlassWatermarkProps } from './components/watermark/index.js'
 export { GlassBadge } from './components/badge/index.js'
-export type { GlassBadgeProps, GlassBadgeSize, GlassBadgeTone } from './components/badge/index.js'
+export type { GlassBadgeProps, GlassBadgeSize, GlassBadgeStatus, GlassBadgeTone } from './components/badge/index.js'
 export { GlassEmpty } from './components/empty/index.js'
 export type { GlassEmptyProps, GlassEmptySize, GlassEmptyTone, GlassEmptyVariant } from './components/empty/index.js'
 export { GlassSkeleton } from './components/skeleton/index.js'
 export type { GlassSkeletonAnimation, GlassSkeletonProps, GlassSkeletonSize, GlassSkeletonVariant } from './components/skeleton/index.js'
 export { GlassTable } from './components/table/index.js'
-export type { GlassTableColumn, GlassTablePagination, GlassTableProps, GlassTableRowSelection } from './components/table/index.js'
+export type {
+  GlassTableColumn,
+  GlassTableExpandable,
+  GlassTablePagination,
+  GlassTableProps,
+  GlassTableRowSelection,
+} from './components/table/index.js'
 export { GlassStatistic } from './components/statistic/index.js'
 export type { GlassStatisticProps, GlassStatisticTrend } from './components/statistic/index.js'
 export { GlassDescriptions } from './components/descriptions/index.js'
@@ -101,7 +127,12 @@ export type { GlassImageProps } from './components/image/index.js'
 export { GlassAlert } from './components/alert/index.js'
 export type { GlassAlertProps, GlassAlertSize, GlassAlertTone, GlassAlertVariant } from './components/alert/index.js'
 export { GlassProgress } from './components/progress/index.js'
-export type { GlassProgressProps, GlassProgressSize, GlassProgressTone } from './components/progress/index.js'
+export type {
+  GlassProgressProps,
+  GlassProgressSize,
+  GlassProgressTone,
+  GlassProgressType,
+} from './components/progress/index.js'
 export { GlassSpin } from './components/spin/index.js'
 export type { GlassSpinProps, GlassSpinSize, GlassSpinTone } from './components/spin/index.js'
 export { GlassNotification } from './components/notification/index.js'

@@ -16,6 +16,7 @@ export type GlassCollapseItem = {
   key: string
   header: ReactNode
   content: ReactNode
+  icon?: ReactNode
   extra?: ReactNode
   disabled?: boolean
 }
@@ -27,6 +28,9 @@ export type GlassCollapseProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'
   onChange?: (keys: string[]) => void
   accordion?: boolean
   bordered?: boolean
+  ghost?: boolean
+  expandIconPosition?: 'start' | 'end'
+  expandIcon?: (isActive: boolean) => ReactNode
   size?: 'sm' | 'md' | 'lg'
 }
 
@@ -37,6 +41,9 @@ export const GlassCollapse = forwardRef<HTMLDivElement, GlassCollapseProps>(func
   onChange,
   accordion = false,
   bordered = true,
+  ghost = false,
+  expandIconPosition = 'start',
+  expandIcon,
   size = 'md',
   className,
   ...props
@@ -103,7 +110,9 @@ export const GlassCollapse = forwardRef<HTMLDivElement, GlassCollapseProps>(func
       className={join(
         'gm-collapse',
         `gm-collapse-${size}`,
-        bordered && 'gm-collapse-bordered',
+        bordered && !ghost && 'gm-collapse-bordered',
+        ghost && 'gm-collapse-ghost',
+        `gm-collapse-icon-${expandIconPosition}`,
         className,
       )}
     >
@@ -111,6 +120,9 @@ export const GlassCollapse = forwardRef<HTMLDivElement, GlassCollapseProps>(func
         const isOpen = currentKeys.includes(item.key)
         const headerId = `${baseId}-header-${index}`
         const panelId = `${baseId}-panel-${index}`
+        const indicator = expandIcon
+          ? <span className="gm-collapse-custom-icon" aria-hidden="true">{expandIcon(isOpen)}</span>
+          : <span className="gm-collapse-arrow" aria-hidden="true" />
         return (
           <div
             key={item.key}
@@ -132,8 +144,10 @@ export const GlassCollapse = forwardRef<HTMLDivElement, GlassCollapseProps>(func
                 onClick={() => !item.disabled && toggleKey(item.key)}
                 onKeyDown={(event) => onHeaderKeyDown(event, index)}
               >
-                <span className="gm-collapse-arrow" aria-hidden="true" />
+                {expandIconPosition === 'start' && indicator}
+                {item.icon && <span className="gm-collapse-lead-icon" aria-hidden="true">{item.icon}</span>}
                 <span className="gm-collapse-title">{item.header}</span>
+                {expandIconPosition === 'end' && indicator}
               </button>
               {item.extra !== undefined && item.extra !== null && (
                 <div className="gm-collapse-extra">{item.extra}</div>

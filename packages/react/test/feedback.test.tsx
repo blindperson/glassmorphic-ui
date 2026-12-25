@@ -51,6 +51,17 @@ describe('Feedback components', () => {
     const invalid = screen.getByRole('progressbar', { name: 'Invalid' })
     expect(invalid).toHaveAttribute('aria-valuenow', '0')
     expect(invalid.parentElement?.getAttribute('style')).not.toMatch(/NaN|Infinity/)
+
+    render(
+      <>
+        <GlassProgress type="circle" label="Ring" value={75} />
+        <GlassProgress type="dashboard" label="Gauge" value={50} />
+        <GlassProgress label="Steps" value={60} steps={5} />
+      </>,
+    )
+    expect(screen.getByRole('progressbar', { name: 'Ring' })).toHaveAttribute('aria-valuenow', '75')
+    expect(screen.getByRole('progressbar', { name: 'Gauge' })).toHaveAttribute('aria-valuenow', '50')
+    expect(screen.getByRole('progressbar', { name: 'Steps' }).querySelectorAll('.gm-progress-step-active')).toHaveLength(3)
   })
 
   it('GlassSpin renders standalone status and wraps children with aria-busy overlay', () => {
@@ -108,5 +119,21 @@ describe('Feedback components', () => {
     expect(screen.getByRole('heading', { name: '页面未找到' })).toBeInTheDocument()
     expect(screen.getByText('路径可能已变更')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '返回首页' })).toBeInTheDocument()
+  })
+
+  it('GlassAlert supports banner mode, description prop, and showIcon=false', () => {
+    render(
+      <GlassAlert
+        banner
+        showIcon={false}
+        title="维护公告"
+        description="周六凌晨升级"
+        data-testid="banner-alert"
+      />,
+    )
+    const el = screen.getByTestId('banner-alert')
+    expect(el).toHaveClass('gm-alert-banner')
+    expect(el.querySelector('.gm-alert-icon')).toBeNull()
+    expect(screen.getByText('周六凌晨升级')).toBeInTheDocument()
   })
 })

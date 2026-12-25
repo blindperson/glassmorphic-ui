@@ -123,3 +123,41 @@ button.gm-step-trigger:disabled {
 .gm-steps-lg .gm-step-icon { width: 44px; height: 44px; font-size: 16px; }
 .gm-steps-lg .gm-step-title { font-size: 15px; }
 .gm-steps-lg .gm-step-description { font-size: 13px; }
+
+.gm-step-head {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.gm-step-subtitle {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gm-step-percent {
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--gm-control-accent);
+  background: color-mix(in srgb, var(--gm-control-accent-fill) 22%, transparent);
+  color: var(--gm-text-accent);
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.gm-steps-dot { --gm-step-icon-size: 14px; --gm-step-connector-offset: 7px; }
+.gm-steps-dot .gm-step-icon {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-width: 2px;
+}
+.gm-step-dot-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}

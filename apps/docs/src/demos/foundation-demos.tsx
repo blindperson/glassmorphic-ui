@@ -887,6 +887,49 @@ export function EditorialCardDemo() {
           </div>
         </GlassCard>
       </DemoCase>
+
+      <DemoCase
+        title="单/多行省略（ellipsis）、一键复制（copyable）与行内排版修饰"
+        description="支持单行截断、多行 line-clamp、内置剪贴板复制按钮，以及 code / mark / delete / underline / strong 装饰。"
+        backdrop={backdrop}
+        code={`import { GlassText } from "@glassmorphic-ui/react"
+
+export function TypographyDecoratorDemo() {
+  return (
+    <div style={{ display: "grid", gap: 12, maxWidth: 420 }}>
+      <GlassText copyable code>pnpm add @glassmorphic-ui/react</GlassText>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <GlassText mark>高亮标记</GlassText>
+        <GlassText delete tone="muted">已废弃属性</GlassText>
+        <GlassText underline>下划线强调</GlassText>
+        <GlassText strong tone="accent">粗体重点</GlassText>
+      </div>
+      <GlassText as="p" ellipsis tone="muted">
+        这是一段超出单行宽度的说明文字，设置 ellipsis 后会自动截断并在尾部显示省略号。
+      </GlassText>
+      <GlassText as="p" ellipsis={{ rows: 2 }} tone="muted">
+        这是一段多行长文描述：Glassmorphic UI 在动态或复杂背景上坚持可读性优先原则，所有正文容器默认推荐 thick 或 solid 材质，并完整支持降低透明度降级与键盘无障碍。
+      </GlassText>
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ maxWidth: 420 }}>
+          <GlassText copyable code>pnpm add @glassmorphic-ui/react</GlassText>
+          <div className="demo-row">
+            <GlassText mark>高亮标记</GlassText>
+            <GlassText delete tone="muted">已废弃属性</GlassText>
+            <GlassText underline>下划线强调</GlassText>
+            <GlassText strong tone="accent">粗体重点</GlassText>
+          </div>
+          <GlassText as="p" ellipsis tone="muted">
+            这是一段超出单行宽度的说明文字，设置 ellipsis 后会自动截断并在尾部显示省略号。
+          </GlassText>
+          <GlassText as="p" ellipsis={{ rows: 2 }} tone="muted">
+            这是一段多行长文描述：Glassmorphic UI 在动态或复杂背景上坚持可读性优先原则，所有正文容器默认推荐 thick 或 solid 材质，并完整支持降低透明度降级与键盘无障碍。
+          </GlassText>
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -1202,6 +1245,31 @@ export function TagFilterSceneDemo() {
           </div>
         </GlassCard>
       </DemoCase>
+
+      <DemoCase
+        title="可勾选标签（checkable）、前置图标（icon）与无边框模式（bordered={false}）"
+        description="开启 checkable 自动渲染原生 button + aria-pressed 满足无障碍筛选语义，同时支持前置图标与无描边极简态。"
+        backdrop={backdrop}
+        code={`import { GlassTag } from "@glassmorphic-ui/react"
+
+export function CheckableTagDemo() {
+  return (
+    <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+      <GlassTag checkable defaultChecked icon="⚛">React 19</GlassTag>
+      <GlassTag checkable icon="▲">Next.js 16</GlassTag>
+      <GlassTag checkable tone="success" defaultChecked icon="✓">WCAG AA</GlassTag>
+      <GlassTag tone="accent" icon="✦" bordered={false}>无边框标签</GlassTag>
+    </div>
+  )
+}`}
+      >
+        <div className="demo-row">
+          <GlassTag checkable defaultChecked icon="⚛">React 19</GlassTag>
+          <GlassTag checkable icon="▲">Next.js 16</GlassTag>
+          <GlassTag checkable tone="success" defaultChecked icon="✓">WCAG AA</GlassTag>
+          <GlassTag tone="accent" icon="✦" bordered={false}>无边框标签</GlassTag>
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -1453,6 +1521,64 @@ export function InteractiveCardDemo() {
                 默认不随鼠标悬停浮动，适合阅读文章、数据报表与表单分区容器。
               </GlassText>
             </div>
+          </GlassCard>
+        </div>
+      </DemoCase>
+
+      <DemoCase
+        title="结构化插槽（title / extra / cover / actions / footer）与 loading 骨架态"
+        description="对标 Ant Design Card：无需手写分割线与布局容器，直接传入标题栏、封面图、操作栏与 loading 骨架切换。"
+        backdrop={backdrop}
+        code={`import { useState } from "react"
+import { GlassButton, GlassCard, GlassTag } from "@glassmorphic-ui/react"
+
+export function StructuredCardDemo() {
+  const [loading, setLoading] = useState(false)
+  return (
+    <div style={{ display: "grid", gap: 14, maxWidth: 420 }}>
+      <GlassButton size="sm" onClick={() => setLoading((v) => !v)}>
+        {loading ? "展示真实内容" : "切换骨架加载态"}
+      </GlassButton>
+      <GlassCard
+        variant="thick"
+        title="边缘节点 eu-central-1"
+        extra={<GlassTag size="sm" tone="success">在线</GlassTag>}
+        loading={loading}
+        cover={
+          <div style={{ height: 96, background: "linear-gradient(120deg, #1b3670, #69499c, #27888f)", display: "grid", placeItems: "center", color: "#fff", fontWeight: 700 }}>
+            COVER · GLASS SURFACE
+          </div>
+        }
+        actions={[
+          <GlassButton key="a" size="sm" variant="ghost">查看日志</GlassButton>,
+          <GlassButton key="b" size="sm" variant="filled">立即部署</GlassButton>,
+        ]}
+      >
+        当前共 24 个在线实例，平均 P95 延迟 18ms，已启用自动透明度降级。
+      </GlassCard>
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ maxWidth: 420 }}>
+          <GlassCard
+            variant="thick"
+            title="边缘节点 eu-central-1"
+            extra={<GlassTag size="sm" tone="success">在线</GlassTag>}
+            cover={
+              <div style={{ height: 92, background: 'linear-gradient(120deg, #1b3670, #69499c, #27888f)', display: 'grid', placeItems: 'center', color: '#fff', fontSize: 12, fontWeight: 800, letterSpacing: '.1em' }}>
+                COVER · GLASS SURFACE
+              </div>
+            }
+            actions={[
+              <GlassButton key="a" size="sm" variant="ghost">查看日志</GlassButton>,
+              <GlassButton key="b" size="sm" variant="filled">立即部署</GlassButton>,
+            ]}
+          >
+            <GlassText tone="muted">当前共 24 个在线实例，平均 P95 延迟 18ms，已启用自动透明度降级。</GlassText>
+          </GlassCard>
+          <GlassCard variant="thick" title="数据加载中（loading=true）" loading bordered={false}>
+            加载完成后展示正文
           </GlassCard>
         </div>
       </DemoCase>
@@ -1726,6 +1852,47 @@ export function ButtonFormDemo() {
             </div>
           </form>
         </GlassCard>
+      </DemoCase>
+
+      <DemoCase
+        title="按钮形态（shape）、后置图标、通栏（block）、链接（href）与按钮组"
+        description="支持 round 胶囊与 circle 纯圆形按钮、iconPosition='end'、block 撑满宽度、href 原生 <a> 链接及 GlassButton.Group。"
+        backdrop={backdrop}
+        code={`import { GlassButton } from "@glassmorphic-ui/react"
+
+export function ExtendedButtonDemo() {
+  return (
+    <div style={{ display: "grid", gap: 14, maxWidth: 420 }}>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+        <GlassButton variant="filled" shape="round">胶囊按钮</GlassButton>
+        <GlassButton shape="circle" icon="✦" aria-label="收藏" />
+        <GlassButton variant="filled" icon="→" iconPosition="end">下一步</GlassButton>
+        <GlassButton href="#api" variant="ghost">跳转 API 锚点</GlassButton>
+      </div>
+      <GlassButton variant="filled" block>通栏提交按钮（block）</GlassButton>
+      <GlassButton.Group>
+        <GlassButton>左对齐</GlassButton>
+        <GlassButton variant="filled">居中</GlassButton>
+        <GlassButton>右对齐</GlassButton>
+      </GlassButton.Group>
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ maxWidth: 420 }}>
+          <div className="demo-row">
+            <GlassButton variant="filled" shape="round">胶囊按钮</GlassButton>
+            <GlassButton shape="circle" icon="✦" aria-label="收藏" />
+            <GlassButton variant="filled" icon="→" iconPosition="end">下一步</GlassButton>
+            <GlassButton href="#api" variant="ghost">跳转 API 锚点</GlassButton>
+          </div>
+          <GlassButton variant="filled" block>通栏提交按钮（block）</GlassButton>
+          <GlassButton.Group>
+            <GlassButton>左对齐</GlassButton>
+            <GlassButton variant="filled">居中</GlassButton>
+            <GlassButton>右对齐</GlassButton>
+          </GlassButton.Group>
+        </div>
       </DemoCase>
     </div>
   )

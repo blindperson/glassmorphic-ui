@@ -318,6 +318,84 @@ export function SidebarNavMenu() {
           </span>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="嵌套折叠子菜单（children）、分组徽章与收起图标栏（collapsed）"
+        description="支持多级 children 子菜单展开收起、group 分组、divider 分割线、badge 计数与 collapsed 紧凑图标模式。"
+        backdrop={backdrop}
+        code={`import { useState } from "react"
+import { GlassButton, GlassMenu } from "@glassmorphic-ui/react"
+
+export function SubmenuCollapsedDemo() {
+  const [selected, setSelected] = useState("tokens")
+  const [collapsed, setCollapsed] = useState(false)
+
+  return (
+    <div style={{ display: "grid", gap: 12 }}>
+      <GlassButton size="sm" onClick={() => setCollapsed((c) => !c)}>
+        {collapsed ? "展开完整菜单" : "收起为图标栏"}
+      </GlassButton>
+      <GlassMenu
+        selectedKey={selected}
+        onSelect={setSelected}
+        defaultOpenKeys={["design"]}
+        collapsed={collapsed}
+        items={[
+          { key: "home", group: "工作区", icon: "⌂", label: "总览", badge: 3 },
+          {
+            key: "design",
+            group: "工作区",
+            icon: "◈",
+            label: "设计系统",
+            children: [
+              { key: "tokens", label: "语义 Token" },
+              { key: "surfaces", label: "五档玻璃材质" },
+            ],
+          },
+          { key: "settings", divider: true, icon: "⚙", label: "系统设置" },
+        ]}
+      />
+    </div>
+  )
+}`}
+      >
+        <SubmenuCollapsedPreview />
+      </DemoCase>
+    </div>
+  )
+}
+
+function SubmenuCollapsedPreview() {
+  const [selected, setSelected] = useState('tokens')
+  const [collapsed, setCollapsed] = useState(false)
+  return (
+    <div className="demo-stack" style={{ gap: 12 }}>
+      <div>
+        <GlassButton size="sm" onClick={() => setCollapsed((c) => !c)}>
+          {collapsed ? '展开完整菜单' : '收起为图标栏'}
+        </GlassButton>
+      </div>
+      <GlassMenu
+        className={collapsed ? undefined : 'demo-menu'}
+        selectedKey={selected}
+        onSelect={setSelected}
+        defaultOpenKeys={['design']}
+        collapsed={collapsed}
+        items={[
+          { key: 'home', group: '工作区', icon: '⌂', label: '总览', badge: 3 },
+          {
+            key: 'design',
+            group: '工作区',
+            icon: '◈',
+            label: '设计系统',
+            children: [
+              { key: 'tokens', label: '语义 Token' },
+              { key: 'surfaces', label: '五档玻璃材质' },
+            ],
+          },
+          { key: 'settings', divider: true, icon: '⚙', label: '系统设置' },
+        ]}
+      />
     </div>
   )
 }
@@ -758,6 +836,57 @@ export function RichPanelTabs() {
       >
         <GlassTabs tabs={richTabs} defaultSelectedKey="metrics" ariaLabel="仪表盘视图" />
       </DemoCase>
+
+      <DemoCase
+        title="三种风格（line / card / pill）、垂直布局、图标徽标与右侧插槽（extra）"
+        description="支持 variant='line' 下划线与 'card' 卡片页签、orientation='vertical' 垂直设置栏、tab.icon / badge 及 extra 操作按钮。"
+        backdrop={backdrop}
+        code={`import { GlassButton, GlassTabs } from "@glassmorphic-ui/react"
+
+const items = [
+  { id: "overview", label: "总览", icon: "◈", badge: 4, panel: "下划线模式适合页面级主导航。" },
+  { id: "logs", label: "实时日志", icon: "⚡", badge: 12, panel: "支持图标与徽标计数并自动保持键盘导航。" },
+  { id: "audit", label: "审计记录", icon: "✓", panel: "右侧 extra 插槽可放新建或导出操作。" },
+]
+
+export function TabsVariantsDemo() {
+  return (
+    <div style={{ display: "grid", gap: 22 }}>
+      <GlassTabs variant="line" tabs={items} extra={<GlassButton size="sm" variant="filled">+ 新建</GlassButton>} />
+      <GlassTabs variant="card" size="sm" tabs={items} />
+      <GlassTabs variant="line" orientation="vertical" tabs={items} />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ gap: 22 }}>
+          <GlassTabs
+            variant="line"
+            extra={<GlassButton size="sm" variant="filled">+ 新建</GlassButton>}
+            tabs={[
+              { id: 'overview', label: '总览', icon: '◈', badge: 4, panel: '下划线模式适合页面级主导航。' },
+              { id: 'logs', label: '实时日志', icon: '⚡', badge: 12, panel: '支持图标与徽标计数并自动保持键盘导航。' },
+              { id: 'audit', label: '审计记录', icon: '✓', panel: '右侧 extra 插槽可放新建或导出操作。' },
+            ]}
+          />
+          <GlassTabs
+            variant="card"
+            size="sm"
+            tabs={[
+              { id: 'overview', label: '卡片页签 A', icon: '◈', panel: '卡片风格（variant="card"）适合内容分区。' },
+              { id: 'logs', label: '卡片页签 B', icon: '⚡', panel: '选中态具备顶部玻璃高光边。' },
+            ]}
+          />
+          <GlassTabs
+            variant="line"
+            orientation="vertical"
+            tabs={[
+              { id: 'general', label: '基础设置', icon: '⚙', panel: '垂直布局（orientation="vertical"）使用 ↑/↓ 方向键切换。' },
+              { id: 'security', label: '安全策略', icon: '🔒', panel: '窄屏（<= 600px）自动折叠回水平标签栏。' },
+            ]}
+          />
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -989,6 +1118,39 @@ export function DefaultOpenDropdown() {
           )}
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="悬停触发（trigger='hover'）、分组（group）、分割线（divider）与快捷键提示（shortcut）"
+        description="支持鼠标悬停展开菜单，并为菜单项附加分组标题、描述副标题、分割线与右侧 kbd 快捷键标签。"
+        backdrop={backdrop}
+        code={`import { GlassButton, GlassDropdown } from "@glassmorphic-ui/react"
+
+export function RichDropdownDemo() {
+  return (
+    <GlassDropdown
+      trigger="hover"
+      items={[
+        { key: "copy", group: "编辑操作", icon: "⧉", label: "复制 Token", description: "复制当前 CSS 变量", shortcut: "⌘C" },
+        { key: "dup", group: "编辑操作", icon: "＋", label: "创建副本", shortcut: "⌘D" },
+        { key: "del", divider: true, group: "危险区", icon: "✕", label: "删除预设", danger: true, shortcut: "⌫" },
+      ]}
+    >
+      <GlassButton variant="filled">悬停展开分组菜单</GlassButton>
+    </GlassDropdown>
+  )
+}`}
+      >
+        <GlassDropdown
+          trigger="hover"
+          items={[
+            { key: 'copy', group: '编辑操作', icon: '⧉', label: '复制 Token', description: '复制当前 CSS 变量', shortcut: '⌘C' },
+            { key: 'dup', group: '编辑操作', icon: '＋', label: '创建副本', shortcut: '⌘D' },
+            { key: 'del', divider: true, group: '危险区', icon: '✕', label: '删除预设', danger: true, shortcut: '⌫' },
+          ]}
+        >
+          <GlassButton variant="filled">悬停展开分组菜单</GlassButton>
+        </GlassDropdown>
+      </DemoCase>
     </div>
   )
 }
@@ -1213,6 +1375,59 @@ export function StepsSizeComparison() {
           ))}
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="点状极简风（variant='dot'）、自定义图标、副标题与进度百分比（percent）"
+        description="支持 variant='dot' 轻量时间轴点状步骤，以及 item.icon、item.subTitle 与当前步百分比徽章。"
+        backdrop={backdrop}
+        code={`import { GlassSteps } from "@glassmorphic-ui/react"
+
+export function DotAndPercentStepsDemo() {
+  return (
+    <div style={{ display: "grid", gap: 22 }}>
+      <GlassSteps
+        current={1}
+        percent={68}
+        items={[
+          { key: "a", icon: "⚙", title: "环境校验", subTitle: "00:12", description: "锁文件与依赖检查" },
+          { key: "b", icon: "◈", title: "构建静态产物", subTitle: "进行中", description: "Next.js 预渲染 63 个页面" },
+          { key: "c", icon: "🚀", title: "发布上线", description: "推送至边缘节点" },
+        ]}
+      />
+      <GlassSteps
+        variant="dot"
+        current={1}
+        items={[
+          { key: "d1", title: "提交变更", description: "14:02" },
+          { key: "d2", title: "视觉巡检", description: "59 项断言校验中" },
+          { key: "d3", title: "合并发布", description: "等待通过" },
+        ]}
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ gap: 22 }}>
+          <GlassSteps
+            current={1}
+            percent={68}
+            items={[
+              { key: 'a', icon: '⚙', title: '环境校验', subTitle: '00:12', description: '锁文件与依赖检查' },
+              { key: 'b', icon: '◈', title: '构建静态产物', subTitle: '进行中', description: 'Next.js 预渲染 63 个页面' },
+              { key: 'c', icon: '🚀', title: '发布上线', description: '推送至边缘节点' },
+            ]}
+          />
+          <GlassSteps
+            variant="dot"
+            current={1}
+            items={[
+              { key: 'd1', title: '提交变更', description: '14:02' },
+              { key: 'd2', title: '视觉巡检', description: '59 项断言校验中' },
+              { key: 'd3', title: '合并发布', description: '等待通过' },
+            ]}
+          />
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -1404,6 +1619,39 @@ export function DeepPathBreadcrumb() {
         <GlassCard variant="regular" size="sm" style={{ width: '100%' }}>
           <GlassBreadcrumb items={deepPathItems} separator="/" ariaLabel="源码仓库文件路径" />
         </GlassCard>
+      </DemoCase>
+
+      <DemoCase
+        title="前置图标（icon）与超长路径自动折叠（maxItems）"
+        description="当路径层级超过 maxItems 时自动折叠中间节点为 ••• 按钮，点击后一键展开完整路径。"
+        backdrop={backdrop}
+        code={`import { GlassBreadcrumb } from "@glassmorphic-ui/react"
+
+export function CollapsibleBreadcrumbDemo() {
+  return (
+    <GlassBreadcrumb
+      maxItems={3}
+      items={[
+        { key: "root", icon: "⌂", title: "工作区", href: "#root" },
+        { key: "pkg", title: "packages", href: "#pkg" },
+        { key: "react", title: "react", href: "#react" },
+        { key: "comp", title: "components", href: "#comp" },
+        { key: "crumb", icon: "◈", title: "GlassBreadcrumb" },
+      ]}
+    />
+  )
+}`}
+      >
+        <GlassBreadcrumb
+          maxItems={3}
+          items={[
+            { key: 'root', icon: '⌂', title: '工作区', href: '#root' },
+            { key: 'pkg', title: 'packages', href: '#pkg' },
+            { key: 'react', title: 'react', href: '#react' },
+            { key: 'comp', title: 'components', href: '#comp' },
+            { key: 'crumb', icon: '◈', title: 'GlassBreadcrumb' },
+          ]}
+        />
       </DemoCase>
     </div>
   )

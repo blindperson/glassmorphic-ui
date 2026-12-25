@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { createRef } from 'react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import {
   GlassAvatar,
   GlassButton,
+  GlassButtonGroup,
   GlassCard,
   GlassCheckbox,
   GlassFloatButton,
@@ -99,5 +100,68 @@ describe('Foundation primitives', () => {
     expect(provider.style.getPropertyValue('--gm-accent-override')).toBe('#c084fc')
     expect(provider.style.getPropertyValue('--gm-radius-lg')).toBe('22px')
     expect(screen.getByText('+1')).toBeInTheDocument()
+  })
+
+  it('supports extended GlassButton (shape/block/href/Group), GlassInput (allowClear/showCount/Password/Search), and structured GlassCard', () => {
+    const onSearch = vi.fn()
+    render(
+      <>
+        <GlassButton shape="round" block href="https://example.com" target="_blank">Docs Link</GlassButton>
+        <GlassButtonGroup>
+          <GlassButton>Left</GlassButton>
+          <GlassButton>Right</GlassButton>
+        </GlassButtonGroup>
+        <GlassInput label="Alias" defaultValue="abc" allowClear showCount maxLength={10} status="warning" />
+        <GlassInput.Password label="Secret" defaultValue="pass123" />
+        <GlassInput.Search label="Find" defaultValue="glass" onSearch={onSearch} />
+        <GlassCard title="Node" extra={<span>OK</span>} loading>Hidden body</GlassCard>
+      </>,
+    )
+    const link = screen.getByRole('link', { name: 'Docs Link' })
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(link).toHaveClass('gm-button-shape-round', 'gm-button-block')
+
+    expect(screen.getByText('3 / 10')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '清空 Alias' }))
+    expect(screen.getByText('0 / 10')).toBeInTheDocument()
+
+    const pwd = screen.getByLabelText('Secret')
+    expect(pwd).toHaveAttribute('type', 'password')
+    fireEvent.click(screen.getByRole('button', { name: '显示密码' }))
+    expect(pwd).toHaveAttribute('type', 'text')
+
+    fireEvent.click(screen.getByRole('button', { name: '执行搜索' }))
+    expect(onSearch).toHaveBeenCalledWith('glass')
+
+    expect(screen.getByText('Node')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toBeInTheDocument()
+  })
+
+  it('GlassTag supports checkable toggle button semantics, icon, and borderless style', () => {
+    const onCheckedChange = vi.fn()
+    render(
+      <GlassTag checkable defaultChecked={false} onCheckedChange={onCheckedChange} icon="✦" bordered={false}>
+        Filter Chip
+      </GlassTag>,
+    )
+    const chip = screen.getByRole('button', { name: 'Filter Chip' })
+    expect(chip).toHaveAttribute('aria-pressed', 'false')
+    expect(chip).toHaveClass('gm-tag-borderless')
+    fireEvent.click(chip)
+    expect(chip).toHaveAttribute('aria-pressed', 'true')
+    expect(onCheckedChange).toHaveBeenCalledWith(true)
+  })
+
+  it('GlassText supports copyable feedback, ellipsis, and inline decorators', () => {
+    const onCopy = vi.fn()
+    render(
+      <>
+        <GlassText copyable={{ text: 'npm i @glassmorphic-ui/react', onCopy }} code>install cmd</GlassText>
+        <GlassText ellipsis={{ rows: 2 }} data-testid="clamp-text">Long copy</GlassText>
+      </>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '复制文本' }))
+    expect(screen.getByTestId('clamp-text')).toHaveClass('gm-text-ellipsis-multi')
+    expect(screen.getByText('install cmd').tagName).toBe('CODE')
   })
 })

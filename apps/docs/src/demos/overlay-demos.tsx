@@ -254,6 +254,53 @@ export function ToolbarTooltipDemo() {
           <GlassTag size="sm" tone="neutral">最近工具栏操作：{lastTool}</GlassTag>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="悬停延迟（delay）、隐藏箭头（arrow={false}）、自定义宽度与禁用（disabled）"
+        description="delay 防止鼠标快速划过工具栏时误闪提示（键盘聚焦仍即时弹出）；maxWidth 支持长段落说明。"
+        backdrop={backdrop}
+        code={`import { GlassButton, GlassTooltip } from "@glassmorphic-ui/react"
+
+export function TooltipOptionsDemo() {
+  return (
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      <GlassTooltip content="悬停 300ms 后弹出，避免划过误触" delay={300}>
+        <GlassButton size="sm">延迟 300ms</GlassButton>
+      </GlassTooltip>
+      <GlassTooltip content="无小箭头极简提示（arrow={false}）" arrow={false}>
+        <GlassButton size="sm">无箭头</GlassButton>
+      </GlassTooltip>
+      <GlassTooltip
+        maxWidth={320}
+        content="通过 maxWidth=320 承载多行详细规则说明，在复杂背景下依然维持高对比度阅读。"
+      >
+        <GlassButton size="sm" variant="filled">宽气泡说明</GlassButton>
+      </GlassTooltip>
+      <GlassTooltip content="不会显示" disabled>
+        <GlassButton size="sm" variant="ghost">已禁用提示</GlassButton>
+      </GlassTooltip>
+    </div>
+  )
+}`}
+      >
+        <div className="demo-row" style={{ gap: 12 }}>
+          <GlassTooltip content="悬停 300ms 后弹出，避免划过误触" delay={300}>
+            <GlassButton size="sm">延迟 300ms</GlassButton>
+          </GlassTooltip>
+          <GlassTooltip content="无小箭头极简提示（arrow={false}）" arrow={false}>
+            <GlassButton size="sm">无箭头</GlassButton>
+          </GlassTooltip>
+          <GlassTooltip
+            maxWidth={320}
+            content="通过 maxWidth=320 承载多行详细规则说明，在复杂背景下依然维持高对比度阅读。"
+          >
+            <GlassButton size="sm" variant="filled">宽气泡说明</GlassButton>
+          </GlassTooltip>
+          <GlassTooltip content="不会显示" disabled>
+            <GlassButton size="sm" variant="ghost">已禁用提示</GlassButton>
+          </GlassTooltip>
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -610,7 +657,66 @@ export function ModalFormDemo() {
           </GlassModal>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="快捷异步确认（onOk）与防误关（maskClosable={false} / centered={false}）"
+        description="传入 onOk 即可自动生成标准确认/取消底栏，返回 Promise 自动进入 loading；设 maskClosable={false} 防止误点遮罩丢失表单。"
+        backdrop={backdrop}
+        code={`import { useState } from "react"
+import { GlassButton, GlassModal } from "@glassmorphic-ui/react"
+
+export function QuickConfirmModalDemo() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <GlassButton variant="filled" danger onClick={() => setOpen(true)}>
+        打开防误关异步确认弹窗
+      </GlassButton>
+      <GlassModal
+        isOpen={open}
+        onOpenChange={setOpen}
+        title="确认重置所有工作区 Token？"
+        okText="确认重置"
+        cancelText="再想想"
+        okDanger
+        maskClosable={false}
+        centered={false}
+        onOk={() => new Promise((resolve) => setTimeout(resolve, 600))}
+      >
+        点击外部遮罩不会关闭此弹窗；点击「确认重置」后按钮自动进入异步加载态并在完成后关闭。
+      </GlassModal>
+    </>
+  )
+}`}
+      >
+        <QuickConfirmModalPreview />
+      </DemoCase>
     </div>
+  )
+}
+
+function QuickConfirmModalPreview() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <GlassButton variant="filled" danger onClick={() => setOpen(true)}>
+        打开防误关异步确认弹窗
+      </GlassButton>
+      <GlassModal
+        isOpen={open}
+        onOpenChange={setOpen}
+        title="确认重置所有工作区 Token？"
+        okText="确认重置"
+        cancelText="再想想"
+        okDanger
+        maskClosable={false}
+        centered={false}
+        onOk={() => new Promise<void>((resolve) => window.setTimeout(resolve, 600))}
+      >
+        点击外部遮罩不会关闭此弹窗；点击「确认重置」后按钮自动进入异步加载态并在完成后关闭。
+      </GlassModal>
+    </>
   )
 }
 
@@ -872,7 +978,53 @@ export function SheetReadonlyDetailDemo() {
           </GlassSheet>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="标题栏快捷操作（extra）与防误关（maskClosable={false}）"
+        description="通过 extra 在标题栏右侧放置保存/复位按钮，配合 maskClosable={false} 防止编辑抽屉误点外部关闭。"
+        backdrop={backdrop}
+        code={`import { useState } from "react"
+import { GlassButton, GlassSheet } from "@glassmorphic-ui/react"
+
+export function SheetExtraDemo() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <GlassButton onClick={() => setOpen(true)}>打开带 extra 的防误关抽屉</GlassButton>
+      <GlassSheet
+        isOpen={open}
+        onOpenChange={setOpen}
+        title="编辑发布计划"
+        maskClosable={false}
+        extra={<GlassButton size="sm" variant="filled" onClick={() => setOpen(false)}>快速保存</GlassButton>}
+      >
+        此抽屉关闭了 maskClosable，需要点击标题栏「快速保存」或关闭按钮才会收起。
+      </GlassSheet>
+    </>
+  )
+}`}
+      >
+        <SheetExtraPreview />
+      </DemoCase>
     </div>
+  )
+}
+
+function SheetExtraPreview() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <GlassButton onClick={() => setOpen(true)}>打开带 extra 的防误关抽屉</GlassButton>
+      <GlassSheet
+        isOpen={open}
+        onOpenChange={setOpen}
+        title="编辑发布计划"
+        maskClosable={false}
+        extra={<GlassButton size="sm" variant="filled" onClick={() => setOpen(false)}>快速保存</GlassButton>}
+      >
+        此抽屉关闭了 maskClosable，需要点击标题栏「快速保存」或关闭按钮才会收起。
+      </GlassSheet>
+    </>
   )
 }
 

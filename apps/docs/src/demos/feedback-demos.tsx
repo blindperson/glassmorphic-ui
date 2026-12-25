@@ -217,6 +217,47 @@ export function AlertInteractiveDemo() {
           </div>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="顶部横幅模式（banner）、description 属性与 showIcon={false}"
+        description="banner 模式去除圆角与左右边框，适合页面顶部全宽公告；description 可替代 children 传结构化正文。"
+        backdrop={backdrop}
+        code={`import { GlassAlert } from "@glassmorphic-ui/react"
+
+export function BannerAlertDemo() {
+  return (
+    <div style={{ display: "grid", gap: 12, width: "100%" }}>
+      <GlassAlert
+        banner
+        tone="warning"
+        title="系统维护通知"
+        description="预计于本周六 02:00 – 03:00 进行边缘缓存节点升级。"
+        closable
+      />
+      <GlassAlert
+        tone="info"
+        showIcon={false}
+        description="使用 showIcon={false} 可快速隐藏左侧图标，适合极简行内说明。"
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack">
+          <GlassAlert
+            banner
+            tone="warning"
+            title="系统维护通知"
+            description="预计于本周六 02:00 – 03:00 进行边缘缓存节点升级。"
+            closable
+          />
+          <GlassAlert
+            tone="info"
+            showIcon={false}
+            description="使用 showIcon={false} 可快速隐藏左侧图标，适合极简行内说明。"
+          />
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -375,6 +416,35 @@ export function IndeterminateAndMinimalProgressDemo() {
             <p style={{ margin: '0 0 6px', fontSize: 12.5, opacity: 0.78 }}>下方进度条启用了 <code>hideLabel</code>（视觉隐藏标题，读屏仍可通过 aria-labelledby 朗读）：</p>
             <GlassProgress label="后台任务执行中" value={76} hideLabel tone="success" formatValue={(v) => `${v}%`} />
           </div>
+        </div>
+      </DemoCase>
+
+      <DemoCase
+        title="环形（circle）、仪表盘（dashboard）与分段步进（steps）"
+        description="支持 SVG 环形进度、270° 仪表盘弧形进度、自定义 strokeColor 以及线形分段步进条。"
+        backdrop={backdrop}
+        code={`import { GlassProgress } from "@glassmorphic-ui/react"
+
+export function CircularAndSteppedProgressDemo() {
+  return (
+    <div style={{ display: "grid", gap: 20 }}>
+      <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "center" }}>
+        <GlassProgress type="circle" label="缓存命中率" value={86} tone="success" />
+        <GlassProgress type="dashboard" label="CPU 负载" value={64} tone="warning" />
+        <GlassProgress type="circle" label="自定义色" value={72} strokeColor="#c084fc" size="sm" />
+      </div>
+      <GlassProgress label="密码强度（5 格步进）" value={80} steps={5} tone="success" formatValue={() => "强"} />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ gap: 20 }}>
+          <div className="demo-row" style={{ gap: 24 }}>
+            <GlassProgress type="circle" label="缓存命中率" value={86} tone="success" />
+            <GlassProgress type="dashboard" label="CPU 负载" value={64} tone="warning" />
+            <GlassProgress type="circle" label="自定义色" value={72} strokeColor="#c084fc" size="sm" />
+          </div>
+          <GlassProgress label="密码强度（5 格步进）" value={80} steps={5} tone="success" formatValue={() => '强'} />
         </div>
       </DemoCase>
     </div>

@@ -1,10 +1,12 @@
 'use client'
 
 import {
+  Fragment,
   forwardRef,
   useEffect,
   useMemo,
   useState,
+  type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
   type Ref,
@@ -20,6 +22,7 @@ export type GlassTableColumn<T> = {
   align?: 'left' | 'center' | 'right'
   sorter?: (a: T, b: T) => number
   defaultSortOrder?: 'ascend' | 'descend'
+  ellipsis?: boolean
 }
 
 export type GlassTablePagination = {
@@ -35,15 +38,29 @@ export type GlassTableRowSelection<T> = {
   onChange?: (selectedRowKeys: string[], selectedRows: T[]) => void
 }
 
+export type GlassTableExpandable<T> = {
+  expandedRowRender: (record: T, index: number) => ReactNode
+  expandedRowKeys?: string[]
+  defaultExpandedRowKeys?: string[]
+  onExpand?: (expanded: boolean, record: T) => void
+  onExpandedRowsChange?: (expandedKeys: string[]) => void
+  rowExpandable?: (record: T) => boolean
+}
+
 export type GlassTableProps<T> = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   columns: GlassTableColumn<T>[]
   dataSource: T[]
   rowKey: keyof T | ((record: T) => string)
   loading?: boolean
   rowSelection?: GlassTableRowSelection<T>
+  expandable?: GlassTableExpandable<T>
   pagination?: false | GlassTablePagination
   emptyText?: ReactNode
   size?: 'sm' | 'md' | 'lg'
+  striped?: boolean
+  stickyHeader?: boolean
+  scrollY?: number | string
+  onRowClick?: (record: T, index: number) => void
 }
 
 function getRowKey<T>(record: T, rowKey: keyof T | ((record: T) => string)): string {
@@ -80,9 +97,14 @@ function GlassTableInner<T>(
     rowKey,
     loading = false,
     rowSelection,
+    expandable,
     pagination,
     emptyText,
     size = 'md',
+    striped = false,
+    stickyHeader = false,
+    scrollY,
+    onRowClick,
     className,
     ...props
   }: GlassTableProps<T>,
@@ -92,6 +114,10 @@ function GlassTableInner<T>(
     const column = columns.find((col) => col.defaultSortOrder)
     return column ? { key: column.key, order: column.defaultSortOrder! } : null
   })
+
+  const isExpandControlled = expandable?.expandedRowKeys !== undefined
+  const [internalExpandedKeys, setInternalExpandedKeys] = useState<string[]>(expandable?.defaultExpandedRowKeys ?? [])
+  const expandedKeys = isExpandControlled ? expandable!.expandedRowKeys! : internalExpandedKeys
 
   const sortedData = useMemo(() => {
     if (!sort) return dataSource
@@ -128,8 +154,6 @@ function GlassTableInner<T>(
     : internalPage
   const currentPage = Math.min(Math.max(1, rawPage), pageCount)
 
-  // Only slice locally when dataSource actually holds more rows than one page;
-  // server-paginated tables pass only the current page's slice alongside a larger `total`.
   const pagedData = useMemo(() => {
     if (pagination === false) return sortedData
     if (sortedData.length <= pageSize && total > sortedData.length) return sortedData
@@ -151,6 +175,18 @@ function GlassTableInner<T>(
       }
       return { key, order: 'ascend' }
     })
+  }
+
+  const toggleExpand = (record: T) => {
+    if (!expandable) return
+    const key = getRowKey(record, rowKey)
+    const currentlyExpanded = expandedKeys.includes(key)
+    const nextKeys = currentlyExpanded
+      ? expandedKeys.filter((item) => item !== key)
+      : [...expandedKeys, key]
+    if (!isExpandControlled) setInternalExpandedKeys(nextKeys)
+    expandable.onExpand?.(!currentlyExpanded, record)
+    expandable.onExpandedRowsChange?.(nextKeys)
   }
 
   const toggleRow = (record: T) => {
@@ -182,14 +218,32 @@ function GlassTableInner<T>(
   }
 
   const pageItems = buildPageRange(currentPage, pageCount)
+  const totalColSpan = columns.length + (rowSelection ? 1 : 0) + (expandable ? 1 : 0)
+  const scrollStyle: CSSProperties | undefined = scrollY !== undefined
+    ? { maxHeight: typeof scrollY === 'number' ? `${scrollY}px` : scrollY }
+    : undefined
 
   return (
-    <div ref={ref} {...props} className={join('gm-table-wrapper', `gm-table-${size}`, loading && 'gm-table-is-loading', className)}>
+    <div
+      ref={ref}
+      {...props}
+      className={join(
+        'gm-table-wrapper',
+        `gm-table-${size}`,
+        striped && 'gm-table-striped',
+        (stickyHeader || scrollY !== undefined) && 'gm-table-sticky',
+        loading && 'gm-table-is-loading',
+        className,
+      )}
+    >
       <div className="gm-table-container">
-        <div className="gm-table-scroll">
+        <div className="gm-table-scroll" style={scrollStyle}>
           <table className="gm-table" aria-busy={loading || undefined}>
             <thead>
               <tr>
+                {expandable && (
+                  <th className="gm-table-cell gm-table-expand-col" scope="col" aria-label="展开操作" />
+                )}
                 {rowSelection && (
                   <th className="gm-table-cell gm-table-selection" scope="col">
                     <label className="gm-table-check-label">
@@ -242,33 +296,77 @@ function GlassTableInner<T>(
               {pagedData.map((record, index) => {
                 const key = getRowKey(record, rowKey)
                 const selected = selectedKeys.includes(key)
+                const canExpand = expandable ? (expandable.rowExpandable ? expandable.rowExpandable(record) : true) : false
+                const isExpanded = Boolean(expandable && canExpand && expandedKeys.includes(key))
                 return (
-                  <tr key={key} className={join('gm-table-row', selected && 'gm-table-row-selected')}>
-                    {rowSelection && (
-                      <td className="gm-table-cell gm-table-selection">
-                        <label className="gm-table-check-label">
-                          <input
-                            type="checkbox"
-                            aria-label={`选择行 ${key}`}
-                            checked={selected}
-                            onChange={() => toggleRow(record)}
-                          />
-                        </label>
-                      </td>
-                    )}
-                    {columns.map((column) => {
-                      const value = getCellValue(record, column.dataIndex)
-                      const content = column.render ? column.render(value, record, index) : String(value ?? '')
-                      return (
-                        <td
-                          key={column.key}
-                          className={join('gm-table-cell', `gm-table-align-${column.align ?? 'left'}`)}
-                        >
-                          {content}
+                  <Fragment key={key}>
+                    <tr
+                      className={join(
+                        'gm-table-row',
+                        selected && 'gm-table-row-selected',
+                        Boolean(onRowClick) && 'gm-table-row-clickable',
+                      )}
+                      onClick={onRowClick ? () => onRowClick(record, index) : undefined}
+                    >
+                      {expandable && (
+                        <td className="gm-table-cell gm-table-expand-col">
+                          {canExpand && (
+                            <button
+                              type="button"
+                              className={join('gm-table-expand-btn', isExpanded && 'gm-table-expand-btn-open')}
+                              aria-expanded={isExpanded}
+                              aria-label={isExpanded ? `收起行 ${key}` : `展开行 ${key}`}
+                              onClick={(event) => {
+                                event.stopPropagation()
+                                toggleExpand(record)
+                              }}
+                            >
+                              ▸
+                            </button>
+                          )}
                         </td>
-                      )
-                    })}
-                  </tr>
+                      )}
+                      {rowSelection && (
+                        <td className="gm-table-cell gm-table-selection" onClick={(event) => event.stopPropagation()}>
+                          <label className="gm-table-check-label">
+                            <input
+                              type="checkbox"
+                              aria-label={`选择行 ${key}`}
+                              checked={selected}
+                              onChange={() => toggleRow(record)}
+                            />
+                          </label>
+                        </td>
+                      )}
+                      {columns.map((column) => {
+                        const value = getCellValue(record, column.dataIndex)
+                        const content = column.render ? column.render(value, record, index) : String(value ?? '')
+                        const titleText = column.ellipsis && (typeof content === 'string' || typeof content === 'number')
+                          ? String(content)
+                          : undefined
+                        return (
+                          <td
+                            key={column.key}
+                            title={titleText}
+                            className={join(
+                              'gm-table-cell',
+                              `gm-table-align-${column.align ?? 'left'}`,
+                              column.ellipsis && 'gm-table-cell-ellipsis',
+                            )}
+                          >
+                            {content}
+                          </td>
+                        )
+                      })}
+                    </tr>
+                    {isExpanded && expandable && (
+                      <tr className="gm-table-expanded-row">
+                        <td colSpan={totalColSpan} className="gm-table-expanded-cell">
+                          {expandable.expandedRowRender(record, index)}
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 )
               })}
             </tbody>
@@ -320,7 +418,7 @@ function GlassTableInner<T>(
             下一页
           </button>
           <span className="gm-table-pagination-info">
-            共 {total} 条
+            第 {currentPage} / {pageCount} 页（共 {total} 条）
           </span>
         </nav>
       )}
@@ -330,4 +428,4 @@ function GlassTableInner<T>(
 
 export const GlassTable = forwardRef(GlassTableInner) as <T>(
   props: GlassTableProps<T> & { ref?: Ref<HTMLDivElement> },
-) => ReactNode
+) => ReturnType<typeof GlassTableInner>

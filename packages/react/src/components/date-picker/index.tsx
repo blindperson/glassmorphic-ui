@@ -15,6 +15,13 @@ import { createPortal } from 'react-dom'
 import { useGlass } from '../config-provider/index.js'
 import { computeFloatingPosition, join, mergeRefs } from '../../utils/internal.js'
 
+export type GlassDateRange = [string | null, string | null]
+
+export type GlassDatePickerPreset = {
+  label: string
+  value: string | GlassDateRange
+}
+
 export type GlassDatePickerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> & {
   label?: string
   hint?: string
@@ -22,6 +29,13 @@ export type GlassDatePickerProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChang
   value?: string | null
   defaultValue?: string | null
   onChange?: (value: string | null) => void
+  /** Enables start/end date-range picking mode */
+  range?: boolean
+  rangeValue?: GlassDateRange
+  defaultRangeValue?: GlassDateRange
+  onRangeChange?: (range: GlassDateRange) => void
+  /** Quick preset chips inside the calendar popover */
+  presets?: GlassDatePickerPreset[]
   placeholder?: string
   min?: string
   max?: string
@@ -89,7 +103,12 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
   value: controlledValue,
   defaultValue = null,
   onChange,
-  placeholder = '选择日期',
+  range = false,
+  rangeValue: controlledRange,
+  defaultRangeValue = [null, null],
+  onRangeChange,
+  presets,
+  placeholder,
   min,
   max,
   size: suppliedSize,
@@ -102,6 +121,8 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
   const { theme, reduceTransparency, tokenStyle, componentSize, componentDisabled } = useGlass()
   const size = suppliedSize ?? componentSize
   const disabled = suppliedDisabled ?? componentDisabled
+  const resolvedPlaceholder = placeholder ?? (range ? '选择起止日期' : '选择日期')
+
   const generatedId = useId()
   const id = suppliedId ?? `gm-datepicker-${generatedId}`
   const panelId = `${id}-panel`
@@ -110,11 +131,18 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
   const errorId = error ? `${id}-error` : undefined
   const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined
 
-  const isControlled = controlledValue !== undefined
+  const isSingleControlled = controlledValue !== undefined
   const [internalValue, setInternalValue] = useState<string | null>(defaultValue)
-  const selected = isControlled ? controlledValue : internalValue
+  const selected = isSingleControlled ? controlledValue : internalValue
 
-  const initialParsed = parseIsoDate(selected) ?? parseIsoDate(getTodayIso())!
+  const isRangeControlled = controlledRange !== undefined
+  const [internalRange, setInternalRange] = useState<GlassDateRange>(defaultRangeValue)
+  const selectedRange = isRangeControlled ? controlledRange : internalRange
+  const [draftStart, setDraftStart] = useState<string | null>(null)
+
+  const todayIso = useMemo(() => getTodayIso(), [])
+  const initialRefIso = range ? (selectedRange[0] ?? todayIso) : (selected ?? todayIso)
+  const initialParsed = parseIsoDate(initialRefIso) ?? parseIsoDate(todayIso)!
   const [viewYear, setViewYear] = useState(initialParsed.year)
   const [viewMonth, setViewMonth] = useState(initialParsed.month)
   const [open, setOpen] = useState(false)
@@ -123,7 +151,6 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
 
-  const todayIso = useMemo(() => getTodayIso(), [])
   const cells = useMemo(() => buildCalendarCells(viewYear, viewMonth), [viewYear, viewMonth])
 
   const isDisabledDate = useCallback((iso: string) => {
@@ -134,24 +161,63 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
 
   const openPanel = () => {
     if (disabled) return
-    const parsed = parseIsoDate(selected) ?? parseIsoDate(todayIso)!
+    const refIso = range ? (selectedRange[0] ?? todayIso) : (selected ?? todayIso)
+    const parsed = parseIsoDate(refIso) ?? parseIsoDate(todayIso)!
     setViewYear(parsed.year)
     setViewMonth(parsed.month)
+    setDraftStart(null)
     setOpen(true)
   }
 
   const closePanel = useCallback((restoreFocus = false) => {
     setOpen(false)
+    setDraftStart(null)
     if (restoreFocus) {
       queueMicrotask(() => triggerRef.current?.focus())
     }
   }, [])
 
+  const commitRange = (nextRange: GlassDateRange, shouldClose: boolean) => {
+    if (!isRangeControlled) setInternalRange(nextRange)
+    onRangeChange?.(nextRange)
+    if (shouldClose) closePanel(true)
+  }
+
   const selectIso = (iso: string | null) => {
     if (iso && isDisabledDate(iso)) return
-    if (!isControlled) setInternalValue(iso)
+    if (range) {
+      if (iso === null) {
+        commitRange([null, null], true)
+        return
+      }
+      if (!draftStart) {
+        setDraftStart(iso)
+        commitRange([iso, null], false)
+      } else {
+        const ordered: GlassDateRange = iso < draftStart ? [iso, draftStart] : [draftStart, iso]
+        setDraftStart(null)
+        commitRange(ordered, true)
+      }
+      return
+    }
+    if (!isSingleControlled) setInternalValue(iso)
     onChange?.(iso)
     closePanel(true)
+  }
+
+  const applyPreset = (preset: GlassDatePickerPreset) => {
+    if (Array.isArray(preset.value)) {
+      const [s, e] = preset.value
+      if ((s && isDisabledDate(s)) || (e && isDisabledDate(e))) return
+      commitRange([s, e], true)
+    } else {
+      if (isDisabledDate(preset.value)) return
+      if (range) {
+        commitRange([preset.value, preset.value], true)
+      } else {
+        selectIso(preset.value)
+      }
+    }
   }
 
   const shiftMonth = (delta: number) => {
@@ -165,7 +231,7 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
     if (!trigger) return
     const rect = trigger.getBoundingClientRect()
     const panelWidth = panelRef.current?.offsetWidth || 292
-    const panelHeight = panelRef.current?.offsetHeight || 328
+    const panelHeight = panelRef.current?.offsetHeight || 348
     const pos = computeFloatingPosition(rect, panelWidth, panelHeight, { offset: 8, margin: 12 })
     setPosition({ top: pos.top, left: pos.left })
   }, [])
@@ -202,6 +268,15 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
   }, [open, closePanel, updatePosition])
 
   const canSelectToday = !isDisabledDate(todayIso)
+  const hasValue = range ? Boolean(selectedRange[0] || selectedRange[1]) : Boolean(selected)
+  const displayLabel = range
+    ? (selectedRange[0] || selectedRange[1]
+        ? `${selectedRange[0] ?? '…'} → ${selectedRange[1] ?? '…'}`
+        : resolvedPlaceholder)
+    : (selected || resolvedPlaceholder)
+
+  const rangeStart = range ? (draftStart ?? selectedRange[0]) : null
+  const rangeEnd = range ? (draftStart ? null : selectedRange[1]) : null
 
   return (
     <div {...props} className={join('gm-input-field', 'gm-datepicker-field', className)}>
@@ -227,19 +302,22 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
             disabled && 'gm-input-wrap-disabled',
           )}
         >
-          <span className={join('gm-datepicker-value', !selected && 'gm-datepicker-placeholder')}>
-            {selected || placeholder}
+          <span className={join('gm-datepicker-value', !hasValue && 'gm-datepicker-placeholder')}>
+            {displayLabel}
           </span>
           <span className="gm-datepicker-icon" aria-hidden="true">📅</span>
         </button>
-        {clearable && selected && !disabled && (
+        {clearable && hasValue && !disabled && (
           <button
             type="button"
             className="gm-datepicker-clear"
             aria-label="清除日期"
             onClick={() => {
-              if (!isControlled) setInternalValue(null)
-              onChange?.(null)
+              if (range) commitRange([null, null], false)
+              else {
+                if (!isSingleControlled) setInternalValue(null)
+                onChange?.(null)
+              }
             }}
           >
             ×
@@ -277,7 +355,10 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
 
           <div className="gm-datepicker-grid" role="grid" aria-label={`${viewYear}年${viewMonth}月`}>
             {cells.map((cell) => {
-              const isSelected = selected === cell.iso
+              const isSelected = range
+                ? (cell.iso === rangeStart || cell.iso === rangeEnd)
+                : selected === cell.iso
+              const inRange = Boolean(range && rangeStart && rangeEnd && cell.iso > rangeStart && cell.iso < rangeEnd)
               const isToday = todayIso === cell.iso
               const cellDisabled = isDisabledDate(cell.iso)
               return (
@@ -292,6 +373,7 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
                     'gm-datepicker-day',
                     !cell.inMonth && 'gm-datepicker-day-outside',
                     isToday && 'gm-datepicker-day-today',
+                    inRange && 'gm-datepicker-day-in-range',
                     isSelected && 'gm-datepicker-day-selected',
                   )}
                 >
@@ -301,6 +383,21 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
             })}
           </div>
 
+          {presets && presets.length > 0 && (
+            <div className="gm-datepicker-presets">
+              {presets.map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  className="gm-datepicker-preset-btn"
+                  onClick={() => applyPreset(preset)}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="gm-datepicker-footer">
             <button
               type="button"
@@ -308,9 +405,9 @@ export const GlassDatePicker = forwardRef<HTMLButtonElement, GlassDatePickerProp
               disabled={!canSelectToday}
               onClick={() => selectIso(todayIso)}
             >
-              今天
+              {range ? (draftStart ? '选为结束日' : '今天') : '今天'}
             </button>
-            {selected && clearable && (
+            {hasValue && clearable && (
               <button
                 type="button"
                 className="gm-datepicker-clear-btn"

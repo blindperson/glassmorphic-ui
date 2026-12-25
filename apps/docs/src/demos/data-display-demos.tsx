@@ -353,6 +353,55 @@ export function ActivityFeedListDemo() {
           <GlassList items={filteredActivityItems} bordered aria-label="团队动态列表" />
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="头尾插槽（header / footer）、栅格卡片模式（grid）与骨架加载/空态"
+        description="支持 header / footer 包裹、grid 多列卡片布局以及 loading 骨架占位与空数据文案。"
+        backdrop={backdrop}
+        code={`import { GlassList, GlassTag } from "@glassmorphic-ui/react"
+
+export function GridAndShellListDemo() {
+  return (
+    <div style={{ display: "grid", gap: 16 }}>
+      <GlassList
+        bordered
+        header="已启用材质预设"
+        footer="共 2 项活跃配置"
+        items={[
+          { key: "1", title: "Aurora Dark", description: "深色极光高对比预设", actions: [<GlassTag key="a" size="sm" tone="success">默认</GlassTag>] },
+          { key: "2", title: "Frost Light", description: "浅色高透清晰预设" },
+        ]}
+      />
+      <GlassList
+        grid={{ columns: 2, gap: 12 }}
+        items={[
+          { key: "g1", title: "栅格卡片 A", description: "桌面端双列自动排布" },
+          { key: "g2", title: "栅格卡片 B", description: "窄屏自动折叠为单列" },
+        ]}
+      />
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ gap: 16 }}>
+          <GlassList
+            bordered
+            header="已启用材质预设"
+            footer="共 2 项活跃配置"
+            items={[
+              { key: '1', title: 'Aurora Dark', description: '深色极光高对比预设', actions: [<GlassTag key="a" size="sm" tone="success">默认</GlassTag>] },
+              { key: '2', title: 'Frost Light', description: '浅色高透清晰预设' },
+            ]}
+          />
+          <GlassList
+            grid={{ columns: 2, gap: 12 }}
+            items={[
+              { key: 'g1', title: '栅格卡片 A', description: '桌面端双列自动排布' },
+              { key: 'g2', title: '栅格卡片 B', description: '窄屏自动折叠为单列' },
+            ]}
+          />
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -573,6 +622,50 @@ export function BrandQRCodeDemo() {
           </div>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="中心品牌 Logo 与状态遮罩（expired / loading / scanned）"
+        description="支持叠加中心 Logo（自动绘制安全留白底框），以及过期点击刷新、加载中与已扫描三种业务状态遮罩。"
+        backdrop={backdrop}
+        code={`import { useState } from "react"
+import { GlassQRCode } from "@glassmorphic-ui/react"
+
+export function QRCodeStatusLogoDemo() {
+  const [status, setStatus] = useState<"active" | "expired" | "loading" | "scanned">("expired")
+
+  return (
+    <div style={{ display: "flex", gap: 18, flexWrap: "wrap", alignItems: "center" }}>
+      <GlassQRCode
+        value="https://blindperson.github.io/glassmorphic-ui/"
+        level="H"
+        logo="/brand/glassmorphic-ui-logo.svg"
+      />
+      <GlassQRCode
+        value="https://blindperson.github.io/glassmorphic-ui/"
+        status={status}
+        onRefresh={() => setStatus("active")}
+      />
+      <GlassQRCode value="https://blindperson.github.io/glassmorphic-ui/" status="scanned" size={140} />
+    </div>
+  )
+}`}
+      >
+        <QRCodeStatusPreview />
+      </DemoCase>
+    </div>
+  )
+}
+
+function QRCodeStatusPreview() {
+  const [status, setStatus] = useState<'active' | 'expired' | 'loading' | 'scanned'>('expired')
+  const brandDataUri = `data:image/svg+xml;utf8,${encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#162954"/><text x="32" y="42" text-anchor="middle" fill="#81e3df" font-family="system-ui,sans-serif" font-size="30" font-weight="900">G</text></svg>',
+  )}`
+  return (
+    <div className="demo-row" style={{ gap: 18 }}>
+      <GlassQRCode value="https://blindperson.github.io/glassmorphic-ui/" level="H" logo={brandDataUri} size={150} />
+      <GlassQRCode value="https://blindperson.github.io/glassmorphic-ui/" status={status} onRefresh={() => setStatus('active')} size={150} />
+      <GlassQRCode value="https://blindperson.github.io/glassmorphic-ui/" status="scanned" size={150} />
     </div>
   )
 }
@@ -834,6 +927,47 @@ export function ConfidentialReportWatermarkDemo() {
           </GlassWatermark>
         </div>
       </DemoCase>
+
+      <DemoCase
+        title="多行数组水印（content: string[]）与透明度控制（opacity）"
+        description="传入字符串数组即可绘制双行或多行对齐水印（如品牌名 + 审计编号），支持独立调节 opacity 与 fontWeight。"
+        backdrop={backdrop}
+        code={`import { GlassCard, GlassWatermark } from "@glassmorphic-ui/react"
+
+export function MultiLineWatermarkDemo() {
+  return (
+    <GlassWatermark
+      content={["Glassmorphic UI", "INTERNAL · 2026-12"]}
+      font={{ fontSize: 13, fontWeight: 700 }}
+      opacity={0.9}
+      gap={[80, 72]}
+    >
+      <GlassCard variant="thick" style={{ minHeight: 160 }}>
+        <strong>多行防泄密水印示例</strong>
+        <p style={{ margin: "8px 0 0", opacity: 0.78 }}>
+          适合同时标注系统名称、访问者账号与日期戳的内部报表容器。
+        </p>
+      </GlassCard>
+    </GlassWatermark>
+  )
+}`}
+      >
+        <div style={{ width: '100%' }}>
+          <GlassWatermark
+            content={['Glassmorphic UI', 'INTERNAL · 2026-12']}
+            font={{ fontSize: 13, fontWeight: 700 }}
+            opacity={0.9}
+            gap={[80, 72]}
+          >
+            <GlassCard variant="thick" style={{ minHeight: 160 }}>
+              <strong>多行防泄密水印示例</strong>
+              <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 13 }}>
+                适合同时标注系统名称、访问者账号与日期戳的内部报表容器。
+              </p>
+            </GlassCard>
+          </GlassWatermark>
+        </div>
+      </DemoCase>
     </div>
   )
 }
@@ -1001,6 +1135,45 @@ export function BadgeSizesAttachedDemo() {
             <GlassBadge content={4} size="sm" tone="accent" />
             <GlassBadge content={16} size="md" tone="success" />
             <GlassBadge content={88} size="lg" tone="danger" />
+          </div>
+        </div>
+      </DemoCase>
+
+      <DemoCase
+        title="行内状态点与呼吸脉冲（status / text / pulse / offset）"
+        description="对标 Ant Design Badge：支持行内状态点 + 文字（processing 自带呼吸光环），以及依附控件时的 offset 偏移微调。"
+        backdrop={backdrop}
+        code={`import { GlassBadge, GlassButton } from "@glassmorphic-ui/react"
+
+export function StatusBadgeDemo() {
+  return (
+    <div style={{ display: "grid", gap: 14 }}>
+      <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+        <GlassBadge status="processing" text="构建运行中" />
+        <GlassBadge status="success" text="已就绪" />
+        <GlassBadge status="warning" text="延迟波动" />
+        <GlassBadge status="error" text="节点离线" />
+        <GlassBadge status="default" text="已归档" />
+      </div>
+      <GlassBadge dot pulse tone="success" offset={[2, 4]} label="实时在线">
+        <GlassButton size="sm">监控面板</GlassButton>
+      </GlassBadge>
+    </div>
+  )
+}`}
+      >
+        <div className="demo-stack" style={{ gap: 14 }}>
+          <div className="demo-row" style={{ gap: 18 }}>
+            <GlassBadge status="processing" text="构建运行中" />
+            <GlassBadge status="success" text="已就绪" />
+            <GlassBadge status="warning" text="延迟波动" />
+            <GlassBadge status="error" text="节点离线" />
+            <GlassBadge status="default" text="已归档" />
+          </div>
+          <div>
+            <GlassBadge dot pulse tone="success" offset={[2, 4]} label="实时在线">
+              <GlassButton size="sm">监控面板</GlassButton>
+            </GlassBadge>
           </div>
         </div>
       </DemoCase>
@@ -1801,6 +1974,71 @@ export function TableDensityStateDemo({ data }: { data: Row[] }) {
                 }
               />
             }
+          />
+        </div>
+      </DemoCase>
+
+      <DemoCase
+        title="行展开详情（expandable）、斑马纹（striped）、固定表头（scrollY）与省略列（ellipsis）"
+        description="支持点击展开任意行详情面板、隔行斑马纹、纵向滚屏固定表头与超长文本自动省略。"
+        backdrop={backdrop}
+        code={`import { GlassTable, GlassTag } from "@glassmorphic-ui/react"
+
+const nodes = [
+  { id: "n1", name: "Edge CDN HK", region: "ap-east-1", endpoint: "https://edge-hk-01.glassmorphic-cloud.internal/v2/gateway", status: "正常", detail: "CPU 32% · 内存 4.2GB · 缓存命中率 99.1%" },
+  { id: "n2", name: "SSR Render EU", region: "eu-central-1", endpoint: "https://ssr-eu-02.glassmorphic-cloud.internal/v2/preview", status: "波动", detail: "CPU 78% · 内存 9.6GB · 正在扩容 2 台实例" },
+  { id: "n3", name: "Token Sync US", region: "us-west-2", endpoint: "https://tokens-us-03.glassmorphic-cloud.internal/v2/sync", status: "正常", detail: "CPU 18% · 内存 2.8GB · 延迟 24ms" },
+  { id: "n4", name: "Audit Worker JP", region: "ap-northeast-1", endpoint: "https://audit-jp-04.glassmorphic-cloud.internal/v2/run", status: "正常", detail: "CPU 25% · 内存 3.1GB · 今日巡检 47/47 通过" },
+]
+
+export function AdvancedTableDemo() {
+  return (
+    <GlassTable
+      dataSource={nodes}
+      rowKey="id"
+      striped
+      stickyHeader
+      scrollY={220}
+      pagination={false}
+      size="sm"
+      expandable={{
+        defaultExpandedRowKeys: ["n1"],
+        expandedRowRender: (row) => <span>节点详情：{row.detail}</span>,
+      }}
+      columns={[
+        { key: "name", title: "服务节点", dataIndex: "name" },
+        { key: "region", title: "区域", dataIndex: "region" },
+        { key: "endpoint", title: "接入地址（ellipsis）", dataIndex: "endpoint", ellipsis: true },
+        { key: "status", title: "状态", dataIndex: "status", render: (v) => <GlassTag size="sm" tone={v === "正常" ? "success" : "warning"}>{String(v)}</GlassTag> },
+      ]}
+    />
+  )
+}`}
+      >
+        <div style={{ width: '100%' }}>
+          <GlassTable
+            dataSource={[
+              { id: 'n1', name: 'Edge CDN HK', region: 'ap-east-1', endpoint: 'https://edge-hk-01.glassmorphic-cloud.internal/v2/gateway', status: '正常', detail: 'CPU 32% · 内存 4.2GB · 缓存命中率 99.1%' },
+              { id: 'n2', name: 'SSR Render EU', region: 'eu-central-1', endpoint: 'https://ssr-eu-02.glassmorphic-cloud.internal/v2/preview', status: '波动', detail: 'CPU 78% · 内存 9.6GB · 正在扩容 2 台实例' },
+              { id: 'n3', name: 'Token Sync US', region: 'us-west-2', endpoint: 'https://tokens-us-03.glassmorphic-cloud.internal/v2/sync', status: '正常', detail: 'CPU 18% · 内存 2.8GB · 延迟 24ms' },
+              { id: 'n4', name: 'Audit Worker JP', region: 'ap-northeast-1', endpoint: 'https://audit-jp-04.glassmorphic-cloud.internal/v2/run', status: '正常', detail: 'CPU 25% · 内存 3.1GB · 今日巡检 47/47 通过' },
+            ]}
+            rowKey="id"
+            striped
+            stickyHeader
+            scrollY={220}
+            pagination={false}
+            size="sm"
+            expandable={{
+              defaultExpandedRowKeys: ['n1'],
+              expandedRowRender: (row) => <span>节点详情：{row.detail}</span>,
+            }}
+            columns={[
+              { key: 'name', title: '服务节点', dataIndex: 'name' },
+              { key: 'region', title: '区域', dataIndex: 'region' },
+              { key: 'endpoint', title: '接入地址（ellipsis）', dataIndex: 'endpoint', ellipsis: true },
+              { key: 'status', title: '状态', dataIndex: 'status', render: (v) => <GlassTag size="sm" tone={v === '正常' ? 'success' : 'warning'}>{String(v)}</GlassTag> },
+            ]}
           />
         </div>
       </DemoCase>

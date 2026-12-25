@@ -99,3 +99,9 @@
 
 .gm-collapse-sm .gm-collapse-body { padding: 10px 12px 12px 28px; font-size: 12px; }
 .gm-collapse-lg .gm-collapse-body { padding: 16px 18px 18px 36px; font-size: 14px; }
+
+.gm-collapse-ghost { border: 0; background: transparent; border-radius: 0; }
+.gm-collapse-ghost .gm-collapse-panel { border-top: 0; }
+.gm-collapse-lead-icon { display: inline-flex; align-items: center; flex-shrink: 0; color: var(--gm-text-accent); }
+.gm-collapse-custom-icon { display: inline-flex; align-items: center; flex-shrink: 0; color: var(--muted); }
+.gm-collapse-icon-end .gm-collapse-title { flex: 1 1 auto; }

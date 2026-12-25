@@ -139,6 +139,11 @@
 
 .gm-datepicker-day-outside { color: var(--muted); opacity: .55; }
 .gm-datepicker-day-today { border-color: var(--gm-control-accent); color: var(--gm-text-accent); }
+.gm-datepicker-day-in-range {
+  background: color-mix(in srgb, var(--gm-control-accent-fill) 24%, transparent);
+  color: var(--ink);
+  border-radius: 6px;
+}
 .gm-datepicker-day-selected {
   background: var(--gm-control-accent-fill) !important;
   color: var(--gm-control-accent-ink) !important;
@@ -147,6 +152,29 @@
 }
 .gm-datepicker-day:disabled { opacity: .3; cursor: not-allowed; }
 .gm-datepicker-day:focus-visible { outline: 2px solid var(--gm-control-accent); outline-offset: 1px; }
+
+.gm-datepicker-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gm-border-subtle);
+}
+
+.gm-datepicker-preset-btn {
+  padding: 4px 9px;
+  border: 1px solid var(--gm-border-subtle);
+  border-radius: 999px;
+  background: var(--gm-control-surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.gm-datepicker-preset-btn:hover { background: var(--gm-control-hover); border-color: var(--gm-control-accent); }
 
 .gm-datepicker-footer {
   display: flex;

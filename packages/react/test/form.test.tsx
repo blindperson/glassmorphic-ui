@@ -342,4 +342,77 @@ describe('Form control components', () => {
     fireEvent.keyDown(document, { key: 'Escape' })
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
+
+  it('GlassSelect supports searchable filtering, grouped options, and multiple tag selection with maxTagCount', () => {
+    const onValuesChange = vi.fn()
+    render(
+      <GlassSelect
+        label="技术栈"
+        multiple
+        searchable
+        maxTagCount={1}
+        defaultValues={['react']}
+        onValuesChange={onValuesChange}
+        options={[
+          { value: 'react', label: 'React', group: '前端' },
+          { value: 'next', label: 'Next.js', group: '前端' },
+          { value: 'rust', label: 'Rust', group: '后端' },
+        ]}
+      />,
+    )
+    const combo = screen.getByRole('combobox', { name: '技术栈' })
+    fireEvent.click(combo)
+    const search = screen.getByPlaceholderText('搜索选项…')
+    fireEvent.change(search, { target: { value: 'next' } })
+    expect(screen.queryByRole('option', { name: 'Rust' })).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('option', { name: /Next\.js/ }))
+    expect(onValuesChange).toHaveBeenLastCalledWith(['react', 'next'])
+    expect(screen.getByText('+1')).toBeInTheDocument()
+  })
+
+  it('GlassSlider supports clickable marks, GlassUpload validates maxSize/maxCount, and GlassDatePicker supports range & presets', () => {
+    const onSlider = vi.fn()
+    const onReject = vi.fn()
+    const onRange = vi.fn()
+    render(
+      <>
+        <GlassSlider label="音量" defaultValue={20} marks={{ 0: '静音', 50: '一半', 100: '最大' }} onValueChange={onSlider} />
+        <GlassUpload
+          maxSize={5}
+          maxCount={2}
+          listType="picture"
+          onReject={onReject}
+          fileList={[{ uid: 'u1', name: 'ok.png', status: 'done' }]}
+        />
+        <GlassDatePicker
+          label="统计区间"
+          range
+          onRangeChange={onRange}
+          presets={[{ label: '固定周', value: ['2026-12-10', '2026-12-16'] }]}
+        />
+      </>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '一半' }))
+    expect(onSlider).toHaveBeenLastCalledWith(50)
+
+    const zone = screen.getByRole('button', { name: '点击或拖拽文件到此处上传' })
+    const bigFile = new File(['0123456789'], 'big.png', { type: 'image/png' })
+    fireEvent.drop(zone, { dataTransfer: { files: [bigFile] } })
+    expect(onReject).toHaveBeenCalledWith([{ file: bigFile, reason: 'size' }])
+
+    fireEvent.click(screen.getByRole('button', { name: /统计区间/ }))
+    fireEvent.click(screen.getByRole('button', { name: '固定周' }))
+    expect(onRange).toHaveBeenLastCalledWith(['2026-12-10', '2026-12-16'])
+  })
+
+  it('GlassSwitch disables interaction and marks aria-busy when loading is true', () => {
+    const onChange = vi.fn()
+    render(<GlassSwitch label="异步同步" checked loading onCheckedChange={onChange} />)
+    const sw = screen.getByRole('switch', { name: '异步同步' })
+    expect(sw).toBeDisabled()
+    expect(sw).toHaveAttribute('aria-busy', 'true')
+    fireEvent.click(sw)
+    expect(onChange).not.toHaveBeenCalled()
+  })
 })

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GlassInput
+   GlassInput, GlassInput.Password & GlassInput.Search
    ========================================================================== */
 
 .gm-input-field {
@@ -44,6 +44,15 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--gm-control-danger) 28%, transparent);
 }
 
+.gm-input-wrap-warning {
+  border-color: var(--gm-feedback-warning-border);
+}
+
+.gm-input-wrap-warning:focus-within {
+  border-color: var(--gm-feedback-warning-ink);
+  box-shadow: 0 0 0 3px var(--gm-feedback-warning-fill);
+}
+
 .gm-input-wrap-disabled {
   opacity: .55;
   cursor: not-allowed;
@@ -86,9 +95,85 @@
 }
 
 .gm-input-prefix { padding-left: 12px; }
-.gm-input-suffix { padding-right: 12px; }
+.gm-input-suffix-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 10px;
+  flex-shrink: 0;
+}
+.gm-input-suffix-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 .gm-input-has-prefix .gm-input { padding-left: 8px; }
 .gm-input-has-suffix .gm-input { padding-right: 8px; }
+
+.gm-input-clear {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gm-surface-inset);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gm-input-clear:hover { color: var(--ink); background: var(--gm-control-hover); }
+.gm-input-clear:focus-visible,
+.gm-input-action-btn:focus-visible,
+.gm-input-search-btn:focus-visible {
+  outline: 2px solid var(--gm-control-accent);
+  outline-offset: 2px;
+}
+
+.gm-input-count {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gm-input-action-btn {
+  padding: 4px 8px;
+  border: 1px solid var(--gm-border-subtle);
+  border-radius: 7px;
+  background: var(--gm-surface-inset);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gm-input-action-btn:hover:not(:disabled) { background: var(--gm-control-hover); }
+.gm-input-action-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.gm-input-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--gm-control-accent-fill);
+  color: var(--gm-control-accent-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.gm-input-search-btn:disabled { opacity: .5; cursor: not-allowed; }
 
 .gm-input-hint,
 .gm-input-error {

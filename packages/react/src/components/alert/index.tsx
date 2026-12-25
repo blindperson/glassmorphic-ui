@@ -7,13 +7,16 @@ export type GlassAlertTone = 'info' | 'success' | 'warning' | 'danger'
 export type GlassAlertVariant = 'tinted' | 'solid'
 export type GlassAlertSize = 'sm' | 'md' | 'lg'
 
-export type GlassAlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+export type GlassAlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
   tone?: GlassAlertTone
   variant?: GlassAlertVariant
   size?: GlassAlertSize
   title?: ReactNode
+  description?: ReactNode
   children?: ReactNode
   icon?: ReactNode | false
+  showIcon?: boolean
+  banner?: boolean
   action?: ReactNode
   closable?: boolean
   closeLabel?: string
@@ -35,8 +38,11 @@ export const GlassAlert = forwardRef<HTMLDivElement, GlassAlertProps>(function G
   variant = 'tinted',
   size = 'md',
   title,
+  description,
   children,
   icon,
+  showIcon = true,
+  banner = false,
   action,
   closable = false,
   closeLabel = '关闭提示',
@@ -58,6 +64,9 @@ export const GlassAlert = forwardRef<HTMLDivElement, GlassAlertProps>(function G
     onOpenChange?.(false)
   }
 
+  const body = description ?? children
+  const shouldShowIcon = showIcon && icon !== false
+
   const liveProps = live === 'off'
     ? {}
     : {
@@ -76,17 +85,18 @@ export const GlassAlert = forwardRef<HTMLDivElement, GlassAlertProps>(function G
         `gm-alert-${tone}`,
         `gm-alert-${variant}`,
         `gm-alert-${size}`,
+        banner && 'gm-alert-banner',
         className,
       )}
     >
-      {icon !== false && (
+      {shouldShowIcon && (
         icon === undefined
           ? <span className="gm-alert-icon" aria-hidden="true">{alertIcons[tone]}</span>
           : <span className="gm-alert-icon">{icon}</span>
       )}
       <div className="gm-alert-content">
         {title !== undefined && title !== null && <div className="gm-alert-title">{title}</div>}
-        {children !== undefined && children !== null && <div className="gm-alert-description">{children}</div>}
+        {body !== undefined && body !== null && <div className="gm-alert-description">{body}</div>}
       </div>
       {action !== undefined && action !== null && <div className="gm-alert-action">{action}</div>}
       {closable && (

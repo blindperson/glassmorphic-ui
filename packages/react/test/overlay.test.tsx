@@ -197,4 +197,60 @@ describe('Overlay components', () => {
     fireEvent.keyDown(screen.getByRole('dialog', { name: '命令面板' }), { key: 'Escape' })
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
+
+  it('GlassModal supports quick onOk confirmation and maskClosable=false; GlassSheet supports extra header slot', () => {
+    const onOpenChange = vi.fn()
+    const onOk = vi.fn()
+    const { rerender } = render(
+      <GlassModal isOpen onOpenChange={onOpenChange} title="Confirm" maskClosable={false} onOk={onOk} okText="Proceed">
+        Body
+      </GlassModal>,
+    )
+    fireEvent.mouseDown(screen.getByRole('presentation'))
+    expect(onOpenChange).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Proceed' }))
+    expect(onOk).toHaveBeenCalledTimes(1)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+
+    rerender(
+      <GlassSheet isOpen onOpenChange={onOpenChange} title="Settings" extra={<button type="button">Reset</button>}>
+        Sheet Body
+      </GlassSheet>,
+    )
+    expect(screen.getByRole('button', { name: 'Reset' })).toBeInTheDocument()
+  })
+
+  it('GlassTooltip supports disabled bypass, arrow toggle, and custom maxWidth', () => {
+    render(
+      <>
+        <GlassTooltip content="Wide tip" maxWidth={320} arrow={false}>
+          <button type="button">Tip Btn</button>
+        </GlassTooltip>
+        <GlassTooltip content="Hidden tip" disabled>
+          <button type="button">No Tip</button>
+        </GlassTooltip>
+      </>,
+    )
+    const tip = screen.getByRole('tooltip', { hidden: true })
+    expect(tip).toHaveStyle({ maxWidth: '320px' })
+    expect(tip).not.toHaveClass('gm-tooltip-has-arrow')
+    expect(screen.queryByText('Hidden tip')).not.toBeInTheDocument()
+  })
+
+  it('GlassPopover renders footer slot and custom maxWidth', () => {
+    render(
+      <GlassPopover
+        title="Info"
+        content="Body"
+        maxWidth={400}
+        footer={<button type="button">Got it</button>}
+      >
+        <button type="button">Open Pop</button>
+      </GlassPopover>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Open Pop' }))
+    const dialog = screen.getByRole('dialog', { name: 'Info' })
+    expect(dialog).toHaveStyle({ maxWidth: '400px' })
+    expect(screen.getByRole('button', { name: 'Got it' })).toBeInTheDocument()
+  })
 })

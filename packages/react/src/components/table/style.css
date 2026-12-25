@@ -134,3 +134,55 @@
 .gm-table-sm .gm-table-sort-button { padding: 8px 12px; }
 .gm-table-lg th, .gm-table-lg td { padding: 16px 20px; font-size: 14px; }
 .gm-table-lg .gm-table-sort-button { padding: 16px 20px; }
+
+.gm-table-striped tbody tr.gm-table-row:nth-child(even):not(.gm-table-row-selected) {
+  background: color-mix(in srgb, var(--gm-surface-inset) 65%, transparent);
+}
+
+.gm-table-sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--gm-control-surface-solid);
+}
+
+.gm-table-row-clickable {
+  cursor: pointer;
+}
+
+.gm-table-cell-ellipsis {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gm-table-expand-col {
+  width: 48px;
+  padding: 0 4px !important;
+  text-align: center;
+}
+
+.gm-table-expand-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform var(--gm-duration-fast) ease, background var(--gm-duration-fast) ease, color var(--gm-duration-fast) ease;
+}
+
+.gm-table-expand-btn:hover { background: var(--gm-control-hover); color: var(--ink); }
+.gm-table-expand-btn:focus-visible { outline: 2px solid var(--gm-control-accent); outline-offset: 2px; }
+.gm-table-expand-btn-open { transform: rotate(90deg); color: var(--gm-text-accent); }
+
+.gm-table-expanded-row { background: var(--gm-surface-inset); }
+.gm-table-expanded-row:hover { background: var(--gm-surface-inset) !important; }
+.gm-table-expanded-cell { padding: 14px 20px !important; color: var(--muted); font-size: 13px; white-space: normal; }

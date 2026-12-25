@@ -17,12 +17,25 @@ export type GlassUploadFile = {
   name: string
   status: 'ready' | 'uploading' | 'done' | 'error'
   percent?: number
+  thumbUrl?: string
+}
+
+export type GlassUploadRejectReason = 'size' | 'type' | 'count'
+
+export type GlassUploadRejection = {
+  file: File
+  reason: GlassUploadRejectReason
 }
 
 export type GlassUploadProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'className'> & {
   fileList?: GlassUploadFile[]
   onChange?: (files: File[]) => void
   onRemove?: (uid: string) => void
+  onReject?: (rejected: GlassUploadRejection[]) => void
+  maxCount?: number
+  /** Maximum file size in bytes */
+  maxSize?: number
+  listType?: 'text' | 'picture'
   dragText?: ReactNode
   hint?: ReactNode
   className?: string
@@ -52,6 +65,10 @@ export const GlassUpload = forwardRef<HTMLInputElement, GlassUploadProps>(functi
   fileList = [],
   onChange,
   onRemove,
+  onReject,
+  maxCount,
+  maxSize,
+  listType = 'text',
   dragText = '点击或拖拽文件到此处上传',
   hint,
   disabled,
@@ -66,16 +83,37 @@ export const GlassUpload = forwardRef<HTMLInputElement, GlassUploadProps>(functi
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragOver, setDragOver] = useState(false)
 
+  const reachedMax = maxCount !== undefined && maxCount > 0 && fileList.length >= maxCount
+  const zoneDisabled = Boolean(disabled || reachedMax)
+
   const handleFiles = (files: FileList | null, filterAccept: boolean) => {
-    if (!files || disabled) return
-    let next = Array.from(files)
-    if (filterAccept) {
-      next = next.filter((file) => matchesAccept(file, accept))
+    if (!files || zoneDisabled) return
+    const incoming = Array.from(files)
+    const accepted: File[] = []
+    const rejected: GlassUploadRejection[] = []
+
+    const remainingSlots = maxCount !== undefined && maxCount > 0
+      ? Math.max(0, maxCount - fileList.length)
+      : Infinity
+
+    for (const file of incoming) {
+      if (filterAccept && !matchesAccept(file, accept)) {
+        rejected.push({ file, reason: 'type' })
+        continue
+      }
+      if (maxSize !== undefined && maxSize > 0 && file.size > maxSize) {
+        rejected.push({ file, reason: 'size' })
+        continue
+      }
+      if ((!multiple && accepted.length >= 1) || accepted.length >= remainingSlots) {
+        rejected.push({ file, reason: 'count' })
+        continue
+      }
+      accepted.push(file)
     }
-    if (!multiple && next.length > 1) {
-      next = next.slice(0, 1)
-    }
-    if (next.length > 0) onChange?.(next)
+
+    if (rejected.length > 0) onReject?.(rejected)
+    if (accepted.length > 0) onChange?.(accepted)
   }
 
   const onInputChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -90,22 +128,22 @@ export const GlassUpload = forwardRef<HTMLInputElement, GlassUploadProps>(functi
   }
 
   return (
-    <div className={join('gm-upload', className)}>
+    <div className={join('gm-upload', `gm-upload-${listType}`, className)}>
       <div
-        className={join('gm-upload-zone', dragOver && 'gm-upload-zone-active', disabled && 'gm-upload-disabled')}
+        className={join('gm-upload-zone', dragOver && 'gm-upload-zone-active', zoneDisabled && 'gm-upload-disabled')}
         onDragOver={(event) => {
           event.preventDefault()
-          if (!disabled) setDragOver(true)
+          if (!zoneDisabled) setDragOver(true)
         }}
         onDragLeave={() => setDragOver(false)}
         onDrop={onDrop}
-        onClick={() => !disabled && inputRef.current?.click()}
+        onClick={() => !zoneDisabled && inputRef.current?.click()}
         role="button"
-        tabIndex={disabled ? -1 : 0}
-        aria-disabled={disabled || undefined}
+        tabIndex={zoneDisabled ? -1 : 0}
+        aria-disabled={zoneDisabled || undefined}
         aria-label={typeof dragText === 'string' ? dragText : '文件上传区域'}
         onKeyDown={(event) => {
-          if (disabled) return
+          if (zoneDisabled) return
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault()
             inputRef.current?.click()
@@ -119,20 +157,32 @@ export const GlassUpload = forwardRef<HTMLInputElement, GlassUploadProps>(functi
           type="file"
           className="gm-upload-input"
           onChange={onInputChange}
-          disabled={disabled}
+          disabled={zoneDisabled}
           accept={accept}
           multiple={multiple}
           tabIndex={-1}
           aria-hidden="true"
         />
         <div className="gm-upload-icon" aria-hidden="true">⬆</div>
-        <div className="gm-upload-text">{dragText}</div>
-        {hint && <div className="gm-upload-hint">{hint}</div>}
+        <div className="gm-upload-text">{reachedMax ? `已达上传上限（${fileList.length} / ${maxCount}）` : dragText}</div>
+        {(hint || maxCount !== undefined) && (
+          <div className="gm-upload-hint">
+            {hint}
+            {maxCount !== undefined && (
+              <span className="gm-upload-counter">{hint ? ' · ' : ''}已选 {fileList.length} / {maxCount}</span>
+            )}
+          </div>
+        )}
       </div>
       {fileList.length > 0 && (
-        <ul className="gm-upload-list" aria-label="已选文件">
+        <ul className={join('gm-upload-list', `gm-upload-list-${listType}`)} aria-label="已选文件">
           {fileList.map((file) => (
             <li key={file.uid} className={join('gm-upload-item', `gm-upload-item-${file.status}`)}>
+              {listType === 'picture' && (
+                <span className="gm-upload-thumb" aria-hidden="true">
+                  {file.thumbUrl ? <img src={file.thumbUrl} alt="" /> : '🖼'}
+                </span>
+              )}
               <span className="gm-upload-name">{file.name}</span>
               <span className="gm-upload-status">
                 {file.status === 'uploading' ? `${file.percent ?? 0}%` : statusLabels[file.status]}

@@ -10,9 +10,12 @@ export type GlassSheetProps = {
   onOpenChange: (isOpen: boolean) => void
   title: string
   children: ReactNode
+  extra?: ReactNode
   footer?: ReactNode
   side?: 'right' | 'left' | 'top' | 'bottom'
   size?: 'sm' | 'md' | 'lg'
+  closable?: boolean
+  maskClosable?: boolean
   className?: string
   closeLabel?: string
 }
@@ -22,9 +25,12 @@ export function GlassSheet({
   onOpenChange,
   title,
   children,
+  extra,
   footer,
   side = 'right',
   size = 'md',
+  closable = true,
+  maskClosable = true,
   className,
   closeLabel = '关闭侧栏',
 }: GlassSheetProps) {
@@ -51,6 +57,7 @@ export function GlassSheet({
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'Escape') {
+      if (!closable) return
       event.stopPropagation()
       onOpenChange(false)
       return
@@ -80,7 +87,7 @@ export function GlassSheet({
       style={tokenStyle}
       role="presentation"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onOpenChange(false)
+        if (maskClosable && event.target === event.currentTarget) onOpenChange(false)
       }}
     >
       <aside
@@ -93,9 +100,14 @@ export function GlassSheet({
       >
         <header className="gm-sheet-header">
           <h2 id={titleId}>{title}</h2>
-          <button type="button" className="gm-modal-close" aria-label={closeLabel} onClick={() => onOpenChange(false)}>
-            <span aria-hidden="true">×</span>
-          </button>
+          <div className="gm-sheet-header-actions">
+            {extra}
+            {closable && (
+              <button type="button" className="gm-modal-close" aria-label={closeLabel} onClick={() => onOpenChange(false)}>
+                <span aria-hidden="true">×</span>
+              </button>
+            )}
+          </div>
         </header>
         <div className="gm-sheet-body">{children}</div>
         {footer && <footer className="gm-sheet-footer">{footer}</footer>}

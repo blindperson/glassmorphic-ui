@@ -35,6 +35,15 @@
   color: var(--ink);
 }
 
+.gm-popover-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gm-border-subtle);
+}
+
 .gm-popconfirm {
   display: grid;
   gap: 14px;

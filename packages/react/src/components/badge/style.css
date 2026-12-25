@@ -10,3 +10,39 @@
 .gm-badge-dot.gm-badge-md { width: 9px; min-width: 9px; height: 9px; padding: 0; }
 .gm-badge-dot.gm-badge-lg { width: 11px; min-width: 11px; height: 11px; padding: 0; }
 .gm-badge-wrapper:not(.gm-badge-has-children) > .gm-badge { position: static; transform: none; }
+
+.gm-badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.gm-badge-status-sm { font-size: 12px; gap: 6px; }
+.gm-badge-status-lg { font-size: 14px; gap: 9px; }
+
+.gm-badge-status-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gm-feedback-ink);
+  flex-shrink: 0;
+}
+
+.gm-badge-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gm-feedback-ink);
+  animation: gm-badge-pulse 1.5s ease-out infinite;
+}
+
+@keyframes gm-badge-pulse {
+  0% { transform: scale(.8); opacity: .85; }
+  100% { transform: scale(2); opacity: 0; }
+}
